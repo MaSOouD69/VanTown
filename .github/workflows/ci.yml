@@ -1,0 +1,40 @@
+name: Python foundation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foundation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Standard public-repository runners are free. Private CI is an explicit opt-in.
+    if: github.event.repository.private == false || vars.LOADMAP_ENABLE_PRIVATE_CI == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install dependencies
+        run: python -m pip install --no-cache-dir -r requirements.txt
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Initialize and validate empty database
+        run: |
+          python -m scripts.init_db
+          python -m scripts.init_db
+          python -m scripts.validate_db
