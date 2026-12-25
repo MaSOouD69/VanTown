@@ -1,6 +1,6 @@
 # Downtown Vancouver source inventory (LM-002)
 
-Reviewed 2026-12-25. The first proposed acquisition is **five meter records**
+Reviewed 2026-12-25. LM-003 captured **five meter records**
 with an explicit `LOADING ZONE` restriction. They can help a reviewer
 find blocks to investigate. A meter point cannot establish the limits of a
 loading zone, a dock entrance, or permission to stop.
@@ -65,7 +65,7 @@ Keep the polygon separate from the Point and LineString location tables.
 
 For `local_area = 'Downtown'`, the [grouped API query][counts] returned the
 following values in `prohibition_1_zone`. Counts describe this snapshot and
-can change. No individual meter records were saved.
+can change. LM-002 used aggregates only.
 
 | Source label | Rows | Distinct meter IDs | Distinct non-null parking zone feature IDs |
 | --- | ---: | ---: | ---: |
@@ -94,8 +94,8 @@ and raw restriction fields. It has a documented meter key and a literal
 loading label. The other layers offer geographic context only. Starting with
 one explicit label avoids interpreting an undocumented abbreviation.
 
-If LM-003 is approved, request one JSON page from the following endpoint
-with these parameters. Keep all source fields.
+LM-003 [preserved one JSON page](../data/bronze/README.md) from the following
+endpoint with these parameters, retaining all source fields.
 
 `GET https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/parking-meters/records`
 

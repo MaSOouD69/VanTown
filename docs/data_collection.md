@@ -1,8 +1,9 @@
 # Data collection and review protocol
 
 The [LM-002 inventory](source_inventory.md) defines the Downtown study area,
-compares City sources and specifies the first proposed sample. Acquisition
-requires separate LM-003 approval. A meter restriction is a lead for review.
+compares City sources and specifies the first sample. LM-003 preserved that
+[sample in Bronze](../data/bronze/README.md) with its source and licence
+evidence. A meter restriction is a lead for review.
 Do not infer curb geometry or access from a nearby meter or address.
 
 ## Open-data acquisition (Phase 2)
