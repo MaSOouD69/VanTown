@@ -2,7 +2,8 @@
 
 ## LM-001 — Project initialization
 
-Status: implementation and local validation complete; GitHub delivery in progress.
+Status: complete (implementation, local validation and delivery review).
+Delivery: [PR #1](https://github.com/MaSOouD69/VanTown/pull/1) records the live merge state.
 Branch: `task/lm-001-project-initialization`.
 Base: existing `origin/main` initial commit; original MIT license preserved.
 
@@ -15,8 +16,8 @@ Base: existing `origin/main` initial commit; original MIT license preserved.
 - [x] Implement repeatable database initialization and read-only validation.
 - [x] Add synthetic database, privacy, CLI and geospatial environment tests.
 - [x] Complete final tests, setup validation and diff review.
-- [ ] Commit and push the task branch.
-- [ ] Open PR, inspect CI and satisfy required review/merge gates.
+- [x] Commit and push the task branch.
+- [x] Open PR, inspect CI and satisfy required review/merge gates.
 
 Validation on Windows with Python 3.13.5 and SQLite 3.45.3:
 
@@ -30,8 +31,13 @@ Validation on Windows with Python 3.13.5 and SQLite 3.45.3:
 GitHub repository: `MaSOouD69/VanTown` (private). CI is configured but remains
 disabled by default for private repositories to avoid unapproved usage charges.
 Local validation is the evidence for this task; hosted CI is not claimed as tested.
-The GitHub connector could not access this repository; local Git authentication
-and the GitHub API are available for delivery. No billing or visibility changes.
+GitHub confirmed PR #1 is mergeable, with the workflow completed as **skipped**
+under the private-repository cost guard. No status contexts or requested reviews
+were present at delivery review; local checks passed. The implementation commit is
+`d43d620`; this tracker is finalized by a documentation-only follow-up on the same
+task branch. The PR is the authoritative record of its eventual merge commit.
+The GitHub connector could not access this repository; delivery uses local Git
+authentication and the GitHub API. No billing or visibility changes.
 
 ## LM-002 — Source inventory and study-area definition
 
