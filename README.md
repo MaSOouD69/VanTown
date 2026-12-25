@@ -4,16 +4,15 @@ A static-first, mobile-friendly loading-location map for delivery drivers in
 downtown Vancouver. The repository is named **VanTown**; the product is
 **LoadMap Vancouver**.
 
-**LM-002 covers source selection and the Downtown study area.** The
-[source inventory](docs/source_inventory.md) compares six City datasets and
-defines a five-record sample for a future acquisition. The City's meter
-restrictions offer leads for review. They do not establish loading-zone
-extents or permission to stop.
+**LM-003 captured five Downtown parking meter records** from the City of
+Vancouver in [local Bronze storage](data/bronze/README.md). The
+[source inventory](docs/source_inventory.md) explains the selection and
+its limits. These meter restrictions offer leads for review. They cannot
+establish loading-zone extents or permission to stop.
 
-The Python/SQLite foundation is implemented. No sample has been acquired.
-The initialized database contains **zero real records**. Test records are
-synthetic and temporary. Ingestion, public exports, the map and deployment
-remain future work.
+The raw sample stays outside Git. SQLite still contains **zero real records**.
+Tests use temporary synthetic data. Transformation, database import, public
+exports, the map and deployment remain future work.
 
 ## Quick start
 
@@ -56,6 +55,10 @@ versions. Validation opens the database read-only and returns exit code `1` for
 errors, `0` for success. Neither command downloads data. The default database is
 `data/silver/loadmap.sqlite3` and is excluded from Git.
 
+To check an existing LM-003 capture offline, run
+`python -m scripts.bronze_sample verify` with the project interpreter. A
+fresh clone has no sample. Setup and tests do not contact the City.
+
 ## Repository layout
 
 ```text
@@ -88,17 +91,19 @@ VanTown/
 │   └── validation.py
 ├── scripts/
 │   ├── __init__.py
+│   ├── bronze_sample.py
 │   ├── init_db.py
 │   └── validate_db.py
 └── tests/
     ├── conftest.py
+    ├── test_bronze_sample.py
     ├── test_database.py
     ├── test_environment.py
     ├── test_publication.py
     └── test_validation.py
 ```
 
-`.venv/`, caches, databases, and future datasets are local and ignored. Only
+`.venv/`, caches, databases, and datasets are local and ignored. Only
 directory README files are tracked under `data/`. This folder currently sits in
 a synced workspace: Git ignore rules do not prevent cloud file synchronization.
 Choose appropriate storage before collecting private observations or photographs.

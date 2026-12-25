@@ -1,8 +1,9 @@
 # Incremental roadmap
 
-LM-001 established the foundation. LM-002 covers the
-[source inventory and study area](source_inventory.md). LM-003 and later
-tasks are proposals requiring separate approval before implementation.
+LM-001 established the foundation. LM-002 defined the
+[sources and study area](source_inventory.md). LM-003 captured the first
+[Bronze sample](../data/bronze/README.md). LM-004 and later tasks require
+separate approval before implementation.
 
 | Phase | Task | Acceptance boundary |
 | --- | --- | --- |

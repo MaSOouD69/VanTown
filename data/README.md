@@ -10,7 +10,9 @@ including generated public candidates. Do not force-add them to Git.
 | `gold/` | Future approved public GeoJSON/JSON candidates |
 | `private/` | Field observations, original photos, access details, review evidence |
 
-There are no real records or sample Vancouver locations in LM-001.
+LM-003 captured a [local Bronze sample](bronze/README.md) of five City meter
+records. They have not been imported into SQLite or approved for publication.
+
 These folders are not encryption or access controls. Use appropriate local
 permissions and backups. A synced workspace may sync ignored files too; review
 the storage location before collecting private data. Do not put credentials here.
