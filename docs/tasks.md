@@ -95,7 +95,8 @@ Public data work can resume separately after the team supplies its locations.
 
 ## LM-007 — First working map
 
-Implemented locally on `codex/lm-007-driver-map` from LM-003 at `fda152b`.
+Implemented on `codex/lm-007-driver-map`. [PR #4](https://github.com/MaSOouD69/VanTown/pull/4)
+targets LM-003 at `fda152b`. Retarget to `main` after PR #3 lands.
 The owner brought the map forward and requested manual entry. The first 20
 buildings will be supplied later. There is no fixed record limit.
 
@@ -109,6 +110,10 @@ buildings will be supplied later. There is no fixed record limit.
   reload persistence and removal. Remove the test entries.
 - [x] Pass four frontend tests, TypeScript and production build, 82 Python
   tests, repeat initialization, database validation and dependency checks.
+- [x] Check the staged files and build for real records. The app ships
+  without datasets. Frontend checks run locally. The Python workflow runs
+  manually on this branch while the PR targets LM-003. See the
+  [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-007-driver-map).
 
 The [map guide](../README.md#start-the-map) covers startup and storage limits.
 No GPS, shared access, public release or further collection has been added.
