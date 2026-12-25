@@ -1,7 +1,7 @@
 # Downtown Vancouver source inventory (LM-002)
 
-Reviewed 2026-12-25. The first proposed acquisition is **five Parking meters
-records** with an explicit `LOADING ZONE` restriction. They can help a reviewer
+Reviewed 2026-12-25. The first proposed acquisition is **five meter records**
+with an explicit `LOADING ZONE` restriction. They can help a reviewer
 find blocks to investigate. A meter point cannot establish the limits of a
 loading zone, a dock entrance, or permission to stop.
 
@@ -43,7 +43,7 @@ Do not use labels, coordinates or source IDs as LoadMap UUIDs.
 
 ## Downtown study area
 
-Use the City's [Downtown planning area][downtown] alone. The
+The agreed study area is the City's [Downtown planning area][downtown] alone. The
 [name check][area-count] returned one `name = 'Downtown'` feature. Use its
 entire `geom` polygon, including any holes, as the reference for future
 spatial checks. This definition keeps the separately listed West End outside
