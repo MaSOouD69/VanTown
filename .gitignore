@@ -1,0 +1,53 @@
+# Local environments, caches, and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+node_modules/
+
+# Credentials and machine configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# No datasets, databases, observations, or photographs in source control.
+# An approved public export path will be introduced in a later task.
+data/**
+!data/**/
+!data/**/README.md
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.csv
+*.tsv
+*.geojson
+*.gpkg
+*.parquet
+*.shp
+*.shx
+*.dbf
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.webp
+*.zip

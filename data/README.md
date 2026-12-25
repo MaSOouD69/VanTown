@@ -1,0 +1,16 @@
+# Local data workspace
+
+Only these directory instructions are tracked. All data files are ignored,
+including generated public candidates. Do not force-add them to Git.
+
+| Directory | Purpose |
+| --- | --- |
+| `bronze/` | Unmodified source files and acquisition metadata |
+| `silver/` | Validated working data and `loadmap.sqlite3` |
+| `gold/` | Future approved public GeoJSON/JSON candidates |
+| `private/` | Field observations, original photos, access details, review evidence |
+
+There are no real records or sample Vancouver locations in LM-001.
+These folders are not encryption or access controls. Use appropriate local
+permissions and backups. A synced workspace may sync ignored files too; review
+the storage location before collecting private data. Do not put credentials here.

@@ -1,2 +1,143 @@
-# VanTown
-A Loading zone finder for commercial and Everyday use in downtown Vancouver
+# LoadMap Vancouver
+
+A static-first, mobile-friendly loading-location map for delivery drivers in
+downtown Vancouver. The repository is named **VanTown**; the product is
+**LoadMap Vancouver**.
+
+**Current scope: LM-001, project initialization.** The Python/SQLite foundation
+is implemented. There is no frontend, backend, authentication, AI integration,
+dataset ingestion, export pipeline, or deployment yet. The initialized database
+contains **zero real records**. Test records are synthetic and temporary.
+
+## Quick start
+
+Use Python **3.13** (the tested baseline) with SQLite **3.38+** and JSON support.
+Git is required. Node.js is not required until frontend work begins.
+
+From the repository root, in PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m scripts.init_db
+.\.venv\Scripts\python.exe -m scripts.validate_db
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pip check
+```
+
+If `python` resolves to a nonfunctional Windows Store alias, use a working
+interpreter's full path for the first command. For an existing Anaconda install:
+
+```powershell
+& "$env:USERPROFILE\anaconda3\python.exe" -m venv .venv
+```
+
+Activation is optional; the explicit interpreter paths avoid PowerShell execution
+policy changes. On macOS/Linux, create the environment with `python3.13 -m venv
+.venv`, then substitute `.venv/bin/python` for `.\.venv\Scripts\python.exe`.
+Do not copy virtual environments between machines.
+
+To use a different local storage location, pass the same `--db` path to both
+commands:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.init_db --db C:\local-data\loadmap.sqlite3
+.\.venv\Scripts\python.exe -m scripts.validate_db --db C:\local-data\loadmap.sqlite3
+```
+
+Initialization is repeatable and preserves data. It refuses unknown schemas or
+versions. Validation opens the database read-only and returns exit code `1` for
+errors, `0` for success. Neither command downloads data. The default database is
+`data/silver/loadmap.sqlite3` and is excluded from Git.
+
+## Repository layout
+
+```text
+VanTown/
+├── .github/workflows/ci.yml
+├── .gitattributes
+├── .gitignore
+├── AGENTS.md
+├── LICENSE
+├── README.md
+├── requirements.txt
+├── pyproject.toml
+├── data/
+│   ├── README.md
+│   ├── bronze/README.md
+│   ├── silver/README.md
+│   ├── gold/README.md
+│   └── private/README.md
+├── docs/
+│   ├── architecture.md
+│   ├── data_dictionary.md
+│   ├── data_collection.md
+│   ├── roadmap.md
+│   └── tasks.md
+├── loadmap/
+│   ├── __init__.py
+│   ├── db.py
+│   ├── schema.sql
+│   └── validation.py
+├── scripts/
+│   ├── __init__.py
+│   ├── init_db.py
+│   └── validate_db.py
+└── tests/
+    ├── conftest.py
+    ├── test_database.py
+    ├── test_environment.py
+    ├── test_publication.py
+    └── test_validation.py
+```
+
+`.venv/`, caches, databases, and future datasets are local and ignored. Only
+directory README files are tracked under `data/`. This folder currently sits in
+a synced workspace: Git ignore rules do not prevent cloud file synchronization.
+Choose appropriate storage before collecting private observations or photographs.
+
+## Data and architecture
+
+The intended flow is **raw sources → Bronze → validated Silver/SQLite → reviewed
+Gold GeoJSON/JSON → static React map**. WGS 84 (`EPSG:4326`) is used for exchange,
+and `EPSG:26910` for local measurements. Dock entrances use Points; street zones
+use LineStrings when the source supplies their extent.
+
+Unknown restrictions mean **unknown**, never permission. Unverified observations
+are separate evidence and cannot automatically modify reviewed location records.
+Records start private, confidential, and unverified. Public candidate views use
+explicit fields and review gates; no exporter exists yet. Never publish the SQLite
+file, private notes, credentials, original photos, or unreviewed data.
+
+Read the [architecture decisions](docs/architecture.md),
+[data dictionary](docs/data_dictionary.md), [collection protocol](docs/data_collection.md),
+[roadmap](docs/roadmap.md), and [task tracker](docs/tasks.md).
+
+## Development and validation
+
+Follow [AGENTS.md](AGENTS.md). Work on one approved task per branch, use
+Conventional Commits, run the relevant checks, review the diff, push, and open a
+pull request. Merge only after validation and any required approvals.
+
+The database suite covers constraints, relationships, unknown values, observation
+isolation, publication gates, geometry, schema drift, transaction rollback, and CLI
+exit codes. A small synthetic CRS check verifies the installed geospatial stack.
+No test depends on live Vancouver data or network access.
+
+CI uses a single standard Ubuntu runner on pull requests and `main`, Python 3.13,
+and no uploaded artifacts or dependency cache. To preserve the zero-cost target,
+it runs automatically only for public repositories. For a private repository,
+confirm included usage and a spending limit before explicitly setting repository
+variable `LOADMAP_ENABLE_PRIVATE_CI=true`; otherwise use the local checks. No
+billing settings are changed by this project. See
+[GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+
+Direct Python dependencies are pinned to the tested baseline in `requirements.txt`;
+transitive versions are resolved by pip and are not yet fully locked. Review and
+test dependency updates as a separate task.
+
+## License
+
+The existing [MIT license](LICENSE) is preserved for this repository's software.
+External datasets and photographs retain their own licenses and permissions; the
+software license does not authorize their publication.

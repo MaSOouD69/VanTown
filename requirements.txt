@@ -1,0 +1,6 @@
+# Direct dependencies pinned to the tested LM-001 baseline.
+# SQLite, UUIDs, JSON, and the CLI use the Python standard library.
+pandas==2.3.3
+geopandas==1.1.1
+shapely==2.1.2
+pytest==8.4.2
