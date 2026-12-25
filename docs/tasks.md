@@ -66,7 +66,8 @@ complete. Delivery is tracked in
 ## LM-003 — Small Bronze acquisition
 
 Acquisition and local validation complete on `codex/lm-003-bronze-sample`.
-Based on LM-002 at `c60f579` while PR #2 is open.
+[PR #3](https://github.com/MaSOouD69/VanTown/pull/3) targets the LM-002
+branch at `c60f579` while PR #2 is open. Retarget to `main` after LM-002 lands.
 
 - [x] Capture one [approved page](source_inventory.md#first-sample-for-lm-003)
   on 2026-12-25 at 15:35:25.300 UTC. The City source was modified 2026-12-21.
@@ -81,6 +82,11 @@ Based on LM-002 at `c60f579` while PR #2 is open.
   records checksum. All 82 tests passed, including 13 synthetic acquisition
   checks. Repeat initialization, database validation and dependency checks
   passed. All five application tables remain empty.
+- [x] Check the diff and Git exclusions. The PR contains code, synthetic
+  tests and documentation only. No automatic CI ran because the workflow
+  only triggers on pull requests targeting `main`. The
+  [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-003-bronze-sample)
+  records manual runs separately.
 
 ## LM-004 — Silver transformation
 
