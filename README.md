@@ -4,20 +4,52 @@ A static-first, mobile-friendly loading-location map for delivery drivers in
 downtown Vancouver. The repository is named **VanTown**; the product is
 **LoadMap Vancouver**.
 
-**LM-003 captured five Downtown parking meter records** from the City of
-Vancouver in [local Bronze storage](data/bronze/README.md). The
-[source inventory](docs/source_inventory.md) explains the selection and
-its limits. These meter restrictions offer leads for review. They cannot
-establish loading-zone extents or permission to stop.
+**The first local map is ready for manual entry.** Start with the 20
+buildings your team knows and add more as needed. The map opens on Downtown
+Vancouver with an empty directory on first use.
 
-The raw sample stays outside Git. SQLite still contains **zero real records**.
-Tests use temporary synthetic data. Transformation, database import, public
-exports, the map and deployment remain future work.
+## Start the map
 
-## Quick start
+Use Node.js 22.12+ on the Node 22 line (tested with 22.23.2) and npm.
+From the repository root, run the following commands for the first launch.
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [LoadMap](http://127.0.0.1:5173/) and keep the terminal open. On
+Windows, double-click [Start-LoadMap.cmd](Start-LoadMap.cmd) for subsequent
+launches. Use the **same browser profile and URL** each time. The launcher
+opens the default browser, which may differ from an in-app preview.
+
+1. Zoom in and tap a building. Name it, optionally add its address and
+   business names, and save. You can also choose **Add building** and
+   **Pin map centre**.
+2. Open the building and tap each entrance separately. Drag the pin for
+   precision, add a label and optional driver notes, then save.
+3. Search your saved buildings, addresses, clients or entrance names. Open
+   a result to see the doors. **Edit** lets you move, rename or remove a
+   place. Remove child entrances before deleting the building.
+
+These unverified drafts live only in this browser. Anyone using that profile
+can read them. Clearing site data removes them. There is no shared directory
+or backup. Leave out personal details, access codes and confidential instructions.
+The [OpenStreetMap basemap](https://www.openstreetmap.org/copyright) needs
+internet access. Search is local and does not look up new street addresses.
+Run `npm run check` in `frontend/` for the offline tests, type check and build.
+
+## Separate data tools
+
+Python and SQLite are optional for using the map. The five City meter records
+in [local Bronze storage](data/bronze/README.md) remain separate and Git-ignored.
+The [source inventory](docs/source_inventory.md) explains why meter points
+cannot establish loading-zone extents or access. The database still contains
+zero real records. Silver transformation and public release remain on hold.
 
 Use Python **3.13** (the tested baseline) with SQLite **3.38+** and JSON support.
-Git is required. Node.js is not required until frontend work begins.
+Git is required for development.
 
 From the repository root, in PowerShell:
 
@@ -69,6 +101,8 @@ VanTown/
 ├── AGENTS.md
 ├── LICENSE
 ├── README.md
+├── Start-LoadMap.cmd
+├── frontend/                 # Vite app, manual directory and map tests
 ├── requirements.txt
 ├── pyproject.toml
 ├── data/
@@ -110,8 +144,8 @@ Choose appropriate storage before collecting private observations or photographs
 
 ## Data and architecture
 
-The intended flow is **raw sources → Bronze → validated Silver/SQLite → reviewed
-Gold GeoJSON/JSON → static React map**. WGS 84 (`EPSG:4326`) is used for exchange,
+The future public data flow is **raw sources → Bronze → validated Silver/SQLite →
+reviewed Gold GeoJSON/JSON → static React map**. WGS 84 (`EPSG:4326`) is used for exchange,
 and `EPSG:26910` for local measurements. Dock entrances use Points; street zones
 use LineStrings when the source supplies their extent.
 

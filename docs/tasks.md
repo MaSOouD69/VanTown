@@ -90,19 +90,38 @@ branch at `c60f579` while PR #2 is open. Retarget to `main` after LM-002 lands.
 
 ## LM-004 — Silver transformation
 
-Proposed only. Define and test field mapping, null handling, geometry and
-quarantine reasons after separate approval. Preserve meter evidence without
-inferring loading-zone boundaries, access rights or operating hours.
+On hold by owner request. Prioritize known Downtown buildings and entrances.
+Public data work can resume separately after the team supplies its locations.
+
+## LM-007 — First working map
+
+Implemented locally on `codex/lm-007-driver-map` from LM-003 at `fda152b`.
+The owner brought the map forward and requested manual entry. The first 20
+buildings will be supplied later. There is no fixed record limit.
+
+- [x] Open on Downtown Vancouver with OpenStreetMap attribution, zoom,
+  reset, fit, missing-tile recovery and an empty directory.
+- [x] Add and edit buildings, addresses, business names and distinct entrance
+  pins with optional notes. Search saved places. Keep drafts in one browser
+  with no automatic connection to Bronze, SQLite or public output.
+- [x] Verify desktop and phone-width layouts using synthetic entries on a
+  separate origin. Check placement, two entrances, search, dragging, editing,
+  reload persistence and removal. Remove the test entries.
+- [x] Pass four frontend tests, TypeScript and production build, 82 Python
+  tests, repeat initialization, database validation and dependency checks.
+
+The [map guide](../README.md#start-the-map) covers startup and storage limits.
+No GPS, shared access, public release or further collection has been added.
 
 ## Known limits and deferred decisions
 
-- No verified loading records, database import, exporter, frontend or deployment.
+- No verified loading records, database import, exporter or deployment.
 - No automatic observation promotion, comprehensive audit trail, holiday/exception
   evaluator, live availability, study-area validation or source freshness checks.
 - Public views require human evidence/privacy review; they do not verify licenses,
   public text, actual photo sanitization, asset existence, or accuracy.
 - Direct dependencies are pinned; transitive versions are not fully locked.
 - The working directory is synced; choose private-data storage before collection.
-- The public attribution layout, tile provider and evidence for actual loading
-  locations remain open. The source inventory records the City licence notice.
+- Before wider use, review tile capacity, public attribution and evidence for
+  actual loading locations. The source inventory records the City licence notice.
 - Private GitHub CI is opt-in after confirming free usage; no billing changes.
