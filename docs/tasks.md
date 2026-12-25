@@ -41,7 +41,8 @@ authentication and the GitHub API. No billing or visibility changes.
 
 ## LM-002 — Source inventory and study-area definition
 
-The [source inventory](source_inventory.md) is ready for review on
+The [source inventory](source_inventory.md) is ready for review in
+[PR #2](https://github.com/MaSOouD69/VanTown/pull/2) on
 `codex/lm-002-source-inventory`, based on `main` at `8c0e8b9` (LM-001).
 
 - [x] Compare six City datasets, keys, geometry, CRS, update cadence,
@@ -55,6 +56,10 @@ The [source inventory](source_inventory.md) is ready for review on
 - [x] Run local checks. All 69 tests passed, initialization left schema v1
   unchanged, and database validation and dependency checks passed. Local
   document links and section references resolved.
+- [x] Review the documentation-only diff, check whitespace and inspect CI.
+  The [GitHub Actions run](https://github.com/MaSOouD69/VanTown/actions/runs/51805744051)
+  for `f6815d4` was skipped under the private repository cost guard.
+- [ ] Confirm the proposed Downtown-only boundary and first sample in review.
 
 ## LM-003 — Small Bronze acquisition
 
