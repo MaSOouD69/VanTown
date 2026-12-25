@@ -4,10 +4,16 @@ A static-first, mobile-friendly loading-location map for delivery drivers in
 downtown Vancouver. The repository is named **VanTown**; the product is
 **LoadMap Vancouver**.
 
-**Current scope: LM-001, project initialization.** The Python/SQLite foundation
-is implemented. There is no frontend, backend, authentication, AI integration,
-dataset ingestion, export pipeline, or deployment yet. The initialized database
-contains **zero real records**. Test records are synthetic and temporary.
+**LM-002 covers source selection and the Downtown study area.** The
+[source inventory](docs/source_inventory.md) compares six City datasets and
+defines a five-record sample for a future acquisition. The City's meter
+restrictions offer leads for review. They do not establish loading-zone
+extents or permission to stop.
+
+The Python/SQLite foundation is implemented. No sample has been acquired.
+The initialized database contains **zero real records**. Test records are
+synthetic and temporary. Ingestion, public exports, the map and deployment
+remain future work.
 
 ## Quick start
 
@@ -72,6 +78,7 @@ VanTown/
 │   ├── architecture.md
 │   ├── data_dictionary.md
 │   ├── data_collection.md
+│   ├── source_inventory.md
 │   ├── roadmap.md
 │   └── tasks.md
 ├── loadmap/
