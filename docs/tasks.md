@@ -41,11 +41,27 @@ authentication and the GitHub API. No billing or visibility changes.
 
 ## LM-002 — Source inventory and study-area definition
 
-Status: proposed; not authorized or started. Depends on LM-001.
+The [source inventory](source_inventory.md) is ready for review on
+`codex/lm-002-source-inventory`, based on `main` at `8c0e8b9` (LM-001).
 
-Inventory official Vancouver sources, record licensing, geometry/CRS and coverage,
-agree a downtown study area, and select one small candidate acquisition. Do not
-build the frontend or bulk-download data in this task.
+- [x] Compare six City datasets, keys, geometry, CRS, update cadence,
+  coverage limits and attribution. Check the public catalogue and VanMap.
+- [x] Define the study area using the City's Downtown polygon, with a
+  review rule for features on its edge. The West End is a separate area.
+- [x] Specify how to sample five Downtown meter records labelled `LOADING ZONE`.
+  No source files were acquired or location records created.
+- [x] Verify one matching boundary and 24 distinct meter IDs with that label
+  using aggregate queries. No direct inventory of loading-zone extents found.
+- [x] Run local checks. All 69 tests passed, initialization left schema v1
+  unchanged, and database validation and dependency checks passed. Local
+  document links and section references resolved.
+
+## LM-003 — Small Bronze acquisition
+
+Proposed only. Separate approval is required before fetching the
+[sample](source_inventory.md#first-sample-for-lm-003). Preserve the original
+response, source identifiers, retrieval metadata, checksum and licence evidence.
+The meter sample cannot establish confirmed locations or rules.
 
 ## Known limits and deferred decisions
 
@@ -56,6 +72,6 @@ build the frontend or bulk-download data in this task.
   public text, actual photo sanitization, asset existence, or accuracy.
 - Direct dependencies are pinned; transitive versions are not fully locked.
 - The working directory is synced; choose private-data storage before collection.
-- Tile provider, source attribution format, downtown boundary and dataset selection
-  remain decisions for their relevant tasks.
+- The public attribution layout, tile provider and evidence for actual loading
+  locations remain open. The source inventory records the City licence notice.
 - Private GitHub CI is opt-in after confirming free usage; no billing changes.

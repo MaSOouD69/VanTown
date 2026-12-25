@@ -1,7 +1,9 @@
 # Data collection and review protocol
 
-Status: protocol only. LM-001 downloads no datasets and collects no observations.
-Do not populate missing facts from assumptions or plausible-looking map positions.
+The [LM-002 inventory](source_inventory.md) defines the Downtown study area,
+compares City sources and specifies the first proposed sample. Acquisition
+requires separate LM-003 approval. A meter restriction is a lead for review.
+Do not infer curb geometry or access from a nearby meter or address.
 
 ## Open-data acquisition (Phase 2)
 
