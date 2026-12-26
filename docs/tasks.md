@@ -116,7 +116,30 @@ buildings will be supplied later. There is no fixed record limit.
   [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-007-driver-map).
 
 The [map guide](../README.md#start-the-map) covers startup and storage limits.
-No GPS, shared access, public release or further collection has been added.
+Shared access, public release and further collection remain deferred.
+
+## LM-008 — Current position
+
+The owner selected the GPS portion of LM-008. The implementation is on
+`codex/lm-008-current-position` based on LM-007 at `dd62fa6`. Review against
+the LM-007 branch while [PR #4](https://github.com/MaSOouD69/VanTown/pull/4)
+is open. Retarget to `main` after LM-007 lands.
+
+- [x] Ask for location only after a tap. Show a live dot and estimated
+  accuracy. Allow panning, re-centring, cancellation and stopping.
+- [x] End updates when the page is hidden and keep the position separate
+  from saved buildings and entrance drafts. Explain denied access,
+  unavailable location, timeouts and insecure origins.
+- [x] Check desktop and phone layouts with a simulated position in a separate
+  local preview. Verify denial, retry, cancellation, the out-of-area pin
+  guard and returning Downtown. No real position was requested.
+- [x] Pass 17 frontend tests, TypeScript, production build, 82 Python tests,
+  repeat initialization, database validation and dependency checks.
+
+See [Show your position](../README.md#show-your-position). A physical phone
+test requires a trusted HTTPS page. Hosting, backup, routing and filters
+remain separate tasks. The repository workflow covers Python only and needs
+a manual run while the review targets LM-007.
 
 ## Known limits and deferred decisions
 
