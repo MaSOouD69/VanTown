@@ -120,9 +120,9 @@ Shared access, public release and further collection remain deferred.
 
 ## LM-008 — Current position
 
-The owner selected the GPS portion of LM-008. The implementation is on
-`codex/lm-008-current-position` based on LM-007 at `dd62fa6`. Review against
-the LM-007 branch while [PR #4](https://github.com/MaSOouD69/VanTown/pull/4)
+The owner selected the GPS portion of LM-008. [PR #5](https://github.com/MaSOouD69/VanTown/pull/5)
+on `codex/lm-008-current-position` targets LM-007 at `dd62fa6` while
+[PR #4](https://github.com/MaSOouD69/VanTown/pull/4)
 is open. Retarget to `main` after LM-007 lands.
 
 - [x] Ask for location only after a tap. Show a live dot and estimated
@@ -138,8 +138,8 @@ is open. Retarget to `main` after LM-007 lands.
 
 See [Show your position](../README.md#show-your-position). A physical phone
 test requires a trusted HTTPS page. Hosting, backup, routing and filters
-remain separate tasks. The repository workflow covers Python only and needs
-a manual run while the review targets LM-007.
+remain separate tasks. The [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-008-current-position)
+records manual Python checks while the review targets LM-007.
 
 ## Known limits and deferred decisions
 
