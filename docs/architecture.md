@@ -145,3 +145,20 @@ to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 The service is best effort. Review the [tile policy](https://operations.osmfoundation.org/policies/tiles/)
 and expected traffic before any wider rollout. The initial view is centred
 on Downtown. The viewport is not a study-area validation check.
+
+## ADR-009 — Foreground device location
+
+LM-008 uses the browser's [Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition)
+on a secure origin. The map requests high accuracy only after an explicit tap.
+One watch supplies fresh readings with a 15-second acquisition timeout.
+The device chooses the provider. Browser and OS permission still apply.
+Only the latest longitude-first Point and reported accuracy in metres reach
+the map. The first reading centres the camera. Subsequent readings move the
+dot, allowing the driver to inspect another part of the map.
+
+Stopping, hiding or leaving the page, a location error, or component removal
+ends the watch. Late readings are ignored. Location updates never write to
+the directory, URL, logs or database. Centring can disclose the viewed area
+through normal tile requests. The camera may leave the Vancouver viewport
+to show an approaching driver. Manual pins stay within the original map
+bounds, which do not define the City's Downtown planning area.

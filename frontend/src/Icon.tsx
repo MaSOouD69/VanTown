@@ -6,6 +6,7 @@ const paths = {
   building: 'M3 21h18M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h3a1 1 0 0 1 1 1v11M9 7h3m-3 4h3m-3 4h3m-2 6v-3h2v3',
   door: 'M3 21h18M5 21V4h14v17M5 8h14M5 12h14m-7 4v1',
   focus: 'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-8-7V2m0 20v-3M2 12h3m14 0h3m-8 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  locate: 'm21 3-7 18-3-8-8-3 18-7Z',
   fit: 'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m12-3a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   back: 'm15 5-7 7 7 7',
   next: 'm9 5 7 7-7 7',
