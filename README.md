@@ -10,8 +10,9 @@ The [GPS guide](#show-your-position) explains the blue dot and accuracy circle.
 The HTTPS pilot works over mobile data or Wi-Fi with the computer turned off.
 
 The app is public. It starts with an empty directory in a new browser.
-Pins saved on your computer or on the old Wi-Fi preview stay there. No
-directory or location history is published. Use nonconfidential test entries.
+Use [Send to phone](#send-to-phone) to copy one saved building and its
+entrances from another browser. No directory or location history is
+published. Use nonconfidential test entries.
 
 ## Start the map
 
@@ -38,12 +39,29 @@ opens the default browser, which may differ from an in-app preview.
    a result to see the doors. **Edit** lets you move, rename or remove a
    place. Remove child entrances before deleting the building.
 
-These unverified drafts live only in this browser. Anyone using that profile
+Each browser keeps its own unverified drafts. Anyone using that profile
 can read them. Clearing site data removes them. There is no shared directory
 or backup. Leave out personal details, access codes and confidential instructions.
 The [OpenStreetMap basemap](https://www.openstreetmap.org/copyright) needs
 internet access. Search is local and does not look up new street addresses.
 Run `npm run check` in `frontend/` for the offline tests, type check and build.
+
+### Send to phone
+
+1. On your computer, open the building in the browser where you saved it.
+   Choose **Send to phone**.
+2. Scan the code with your phone camera and open the LoadMap link in your
+   usual phone browser. Review the building and entrance names.
+3. Tap **Save and show on map**. If the computer shows more than one code,
+   choose **Next** and scan each remaining code. Tap **Add new entrances**
+   to add missing pins. Open the [phone map](https://masooud69.github.io/VanTown/)
+   in the same browser to find them again.
+
+Keep the code private. Anyone with the code or link can read the building
+name, address, entrance names and pin locations. The code leaves out the
+Clients and Driver notes fields and your GPS reading. The two copies are
+independent. Scanning again preserves existing edits and can add new doors
+when the building still matches. Clearing site data removes the phone copy.
 
 ### Show your position
 

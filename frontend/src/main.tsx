@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { StreetMap, type View } from './StreetMap'
 import { Icon } from './Icon'
+import { ReceiveBuilding, SendToPhone } from './PhoneTransfer'
 import {
   commit, matches, readBuildings, removePlace, storageKey,
   type Building, type Entrance, type Picked, type Point,
@@ -82,9 +83,10 @@ function App() {
     try {
       commit(localStorage, all, data)
     } catch (ex) {
-      setError(ex instanceof Error && ex.message.startsWith('Another tab') ? ex.message :
-        'Couldn’t save in this browser. Check site storage and available space.')
-      return
+      const message = ex instanceof Error && ex.message.startsWith('Another tab') ? ex.message :
+        'Couldn’t save in this browser. Check site storage and available space.'
+      setError(message)
+      return message
     }
     setAll(data)
     setQuery('')
@@ -102,7 +104,8 @@ function App() {
     const now = new Date().toISOString()
     const existing = form.kind === 'building' ? b : entrance
     const site = {
-      id: form.id ?? crypto.randomUUID(), name, point: form.point, source: 'manual_entry' as const,
+      id: form.id ?? crypto.randomUUID(), name, point: form.point,
+      source: form.id && existing ? existing.source : 'manual_entry' as const,
       createdAt: form.id && existing ? existing.createdAt : now, updatedAt: now,
     }
     if (form.kind === 'building') {
@@ -229,12 +232,13 @@ function App() {
           </div>
           {entrance && <p className="context">{b.name}</p>}
           {b.address && <p className="context">{b.address}</p>}
+          <SendToPhone building={b} />
           {b.clients && <div className="detail"><h2>Clients</h2><p>{b.clients}</p></div>}
           {entrance ? <>
             <div className="detail"><h2>Driver notes</h2><p>{entrance.notes || 'No notes added.'}</p></div>
             <button className="secondary wide" onClick={() => setView({ points: [entrance.point], zoom: 19 })}>
               <Icon name="focus" />Show entrance on map</button>
-            <p className="muted">Manually added · Access unverified</p>
+            <p className="muted">{entrance.source === 'qr_import' ? 'Scanned from QR' : 'Manually added'} · Access unverified</p>
           </> : <>
             <div className="detail">
               <h2>Entrances <span className="count">{b.entrances.length}</span></h2>
@@ -257,6 +261,10 @@ function App() {
         <Icon name="lock" size={15} />{initial.blocked ? 'Browser storage unavailable' : 'Stored in this browser only'}</button>
       </footer>
     </aside>
+    <ReceiveBuilding all={all} blocked={initial.blocked} editing={!!form} accept={(data, id) => {
+      if (data !== all) return save(data, { building: id })
+      goTo({ building: id })
+    }} />
     <dialog ref={help} aria-labelledby="help-heading">
       <div className="heading">
         <h1 id="help-heading">Using LoadMap</h1>
@@ -266,12 +274,14 @@ function App() {
       <p>Zoom in, tap a building on the map and give it a name. You can also choose Add building and pin the map centre.</p>
       <h2>Mark the doors separately</h2>
       <p>Open the building and tap the map for each entrance. Drag the pin to adjust it. Select a saved pin to view or edit its details.</p>
+      <h2>Send to phone</h2>
+      <p>Open a building, choose Send to phone and scan with your camera. Review and save each code. Scanning again can add new entrances. Keep codes private.</p>
       <h2>See your position</h2>
       <p>Tap the blue arrow and allow location. The dot shows your device’s position. The circle shows its approximate accuracy. Tap the arrow again to re-centre.</p>
       <p>Tap Stop or leave this tab to end updates. LoadMap never saves your position. On a phone, location requires HTTPS.</p>
       <h2>Keep your entries local</h2>
       <p>Anyone using this browser profile can see these drafts. They don’t sync to drivers or other devices. Clearing site data removes them. Leave out access codes and personal information.</p>
-      <p>Map tiles come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Tile requests reveal the viewed area. Saved names and notes stay in this browser.</p>
+      <p>Map tiles come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Tile requests reveal the viewed area. QR codes exclude clients and driver notes.</p>
     </dialog>
   </main>
 }

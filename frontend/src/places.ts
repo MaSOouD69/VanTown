@@ -3,7 +3,7 @@ type Site = {
   id: string
   name: string
   point: Point
-  source: 'manual_entry'
+  source: 'manual_entry' | 'qr_import'
   createdAt: string
   updatedAt: string
 }
@@ -13,6 +13,7 @@ export type Building = Site & { address: string; clients: string; entrances: Ent
 export type Picked = { building: string; entrance?: string }
 
 export const storageKey = 'loadmap.vancouver.drafts.v1'
+export const mapExtent = { south: 49.22, west: -123.24, north: 49.34, east: -123 }
 
 export function point(lng: number, lat: number): Point {
   return { type: 'Point', coordinates: [lng, lat] }
@@ -23,7 +24,8 @@ function validSite(value: unknown): value is Site {
   const site = value as Site | null
   const xy = site?.point?.coordinates
   return !!site && typeof site.id === 'string' && site.id.length > 0 &&
-    site.source === 'manual_entry' && typeof site.name === 'string' && !!site.name.trim() &&
+    (site.source === 'manual_entry' || site.source === 'qr_import') &&
+    typeof site.name === 'string' && !!site.name.trim() &&
     typeof site.createdAt === 'string' && Number.isFinite(Date.parse(site.createdAt)) &&
     typeof site.updatedAt === 'string' && Number.isFinite(Date.parse(site.updatedAt)) &&
     site.point?.type === 'Point' && Array.isArray(xy) && xy.length === 2 &&
