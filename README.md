@@ -40,6 +40,26 @@ The [OpenStreetMap basemap](https://www.openstreetmap.org/copyright) needs
 internet access. Search is local and does not look up new street addresses.
 Run `npm run check` in `frontend/` for the offline tests, type check and build.
 
+### Show your position
+
+Tap **Locate me** (the arrow at the top right) and allow location when
+prompted. The blue dot is your device's estimate. The circle and ± value
+show approximate accuracy in metres. The map centres on the first reading.
+You can pan while the dot updates. Tap the arrow again to re-centre.
+**Stop** or leaving the tab ends updates. Location stays off until you
+request it again.
+
+Try the [local map](http://127.0.0.1:5173/) in a browser on this computer.
+Phone browsers need a trusted HTTPS page for
+[location access](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition).
+A plain HTTP Wi-Fi preview cannot provide GPS. If blocked, check both
+device location services and the site's browser permission, then retry.
+You can always use the map without granting access.
+
+LoadMap keeps the current reading in memory only. It creates no pins or
+route history. Centring on you requests tiles for the surrounding area
+from OpenStreetMap. Confirm the actual entrance separately before saving a pin.
+
 ## Separate data tools
 
 Python and SQLite are optional for using the map. The five City meter records

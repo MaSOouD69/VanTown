@@ -266,6 +266,9 @@ function App() {
       <p>Zoom in, tap a building on the map and give it a name. You can also choose Add building and pin the map centre.</p>
       <h2>Mark the doors separately</h2>
       <p>Open the building and tap the map for each entrance. Drag the pin to adjust it. Select a saved pin to view or edit its details.</p>
+      <h2>See your position</h2>
+      <p>Tap the blue arrow and allow location. The dot shows your device’s position. The circle shows its approximate accuracy. Tap the arrow again to re-centre.</p>
+      <p>Tap Stop or leave this tab to end updates. LoadMap never saves your position. On a phone, location requires HTTPS.</p>
       <h2>Keep your entries local</h2>
       <p>Anyone using this browser profile can see these drafts. They don’t sync to drivers or other devices. Clearing site data removes them. Leave out access codes and personal information.</p>
       <p>Map tiles come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Tile requests reveal the viewed area. Saved names and notes stay in this browser.</p>
