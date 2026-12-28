@@ -2,15 +2,14 @@
 
 ## Scope and priorities
 
-- Execute only the task the user has approved. A roadmap entry is not authorization
-  to implement it. LM-001 initializes the project; frontend and data collection are
-  later tasks.
+- Execute only the task the user has approved. A roadmap entry does not authorize
+  implementation or publication.
 - Prefer accurate, traceable data and small, testable changes over feature count.
 - Keep the architecture simple and target zero initial and monthly infrastructure
   costs. Ask before major architectural changes or paid services.
 - Approved stack: React, TypeScript, Vite, Leaflet/React Leaflet; Python, Pandas,
   GeoPandas, Shapely; SQLite; GeoJSON/JSON/CSV; GitHub Pages and GitHub Actions;
-  Pytest and eventually Vitest.
+  Pytest and Vitest.
 - No backend server, authentication, AI features, or paid APIs in the initial MVP.
   PostgreSQL/PostGIS/Supabase are future options, not current dependencies.
 
@@ -49,29 +48,71 @@
 - Test material database, privacy, and geospatial behavior. Avoid tests that only
   repeat implementation details. Do not access real services from unit tests.
 
-## Per-task workflow
+## GitHub Flow with controlled releases
 
-1. Inspect workspace instructions, `git status --short --branch`, and remote state.
-2. Create a dedicated task/feature branch from the intended base; preserve user work.
-3. Implement only the approved scope and update `docs/tasks.md` and relevant docs.
-4. Run relevant tests and validations. For this foundation, from the repository root:
+Apply these rules to every approved change in this repository, including fixes.
 
-   ```powershell
-   .\.venv\Scripts\python.exe -m pytest -q
-   .\.venv\Scripts\python.exe -m scripts.init_db
-   .\.venv\Scripts\python.exe -m scripts.validate_db
-   .\.venv\Scripts\python.exe -m pip check
-   git diff --check
-   ```
+1. **One task, one branch.** Read the workspace instructions and
+   [tracker](docs/tasks.md). Check `git status --short --branch` and the remote.
+   Preserve user work. Use a unique ID and a short-lived branch from `origin/main`,
+   named `codex/<lowercase-id>-<description>`. Resume that branch for follow-ups
+   to the same task. Include the ID in the tracker, commits and pull request.
+2. **Keep development off main.** Never edit, commit or push directly to `main`.
+   Update documentation with the change. Review the full diff and staged paths
+   for privacy and publication risks. Use Conventional Commits, push the branch
+   and open a pull request targeting `main` when remote access is available.
+3. **Test the change.** Add or update relevant automated tests for every
+   feature and regression tests for fixes. Exercise failure cases and existing
+   behavior that could break. Run the applicable local checks below.
+4. **Require passing GitHub checks.** Keep the branch current with `main`.
+   Verify **Python validation** and **Frontend validation** passed on the latest
+   revision. A skipped or pending check does not count. Resolve review threads,
+   satisfy required approvals and complete rule 5 when applicable before merging.
+   Never bypass protection. Check the merged commit on `main` too.
+5. **Test user-facing changes in [Preview](https://masooud69.github.io/VanTown/preview/).**
+   Follow the [deployment procedure](docs/architecture.md#release-and-rollback).
+   Update only `preview/` on `gh-pages`. Verify the Preview badge, use synthetic
+   data, and give the owner the link and a short phone checklist. Record the
+   tested revision and results. Wait for the owner's phone test confirmation
+   before merging. Retest affected behavior after changes. Documentation-only
+   work needs no Preview deployment.
+6. **Get owner approval for production.** A merge leaves the live map unchanged.
+   Before tagging or publishing, confirm the owner explicitly approved the
+   release version and scope. Honor approval already given for that release.
+   A passing phone test alone does not authorize publication.
+7. **Version every release.** Use an annotated `vMAJOR.MINOR.PATCH` tag on
+   the approved, passing `main` commit. Never move a published tag. Build from
+   that tag and use GitHub Releases as the changelog. Record changes, known
+   limits, validation, the source tag and the production Pages commit.
+8. **Document rollback for every release.** Before publishing, identify the
+   last working version and Pages commit and check draft compatibility. Include
+   the rollback target, [revert steps](docs/architecture.md#release-and-rollback)
+   and verification in the release notes. Preserve `preview/` when updating
+   production. Verify both sites after deployment or rollback. Git cannot
+   recover browser drafts.
 
-   On POSIX use `.venv/bin/python`. The tested Python baseline is 3.13.
+Record results, blockers and remaining work in the tracker. Keep pending
+approvals and future tasks open. Never include private test data in reports.
 
-5. Review the complete diff and staged file list, including publication/privacy risks.
-6. Commit with a Conventional Commit message including the task ID where useful.
-7. Push when remote/authentication are available, open a PR, and inspect CI.
-8. Merge only after successful validation and required approvals. Respect protected
-   branches. Do not bypass required checks or reviews. Report blockers accurately.
-9. Record results and remaining work in the tracker. Do not mark future tasks done.
+### Local validation
+
+Run the following from the repository root with Python 3.13. On POSIX use
+`.venv/bin/python`.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m scripts.init_db
+.\.venv\Scripts\python.exe -m scripts.validate_db
+.\.venv\Scripts\python.exe -m pip check
+git diff --check
+git diff --cached --check
+```
+
+For app or release changes, run `npm ci --ignore-scripts` in a clean
+`frontend/` checkout, then `npm run check` for Vitest, TypeScript and both
+builds. From the repository root, use the project interpreter to run
+`-m scripts.prepare_pages` and `-m scripts.prepare_pages --preview` to
+validate both packages without publishing.
 
 Never force-push, overwrite existing user changes, or run destructive Git commands
 without explicit user approval. Do not enable paid services or change billing to
