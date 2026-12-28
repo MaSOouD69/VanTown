@@ -1,7 +1,7 @@
 # Architecture and decisions
 
-The foundation and a single local Bronze acquisition are implemented.
-Subsequent phases require separate approval.
+The first map supports manual drafts in one browser. The data pipeline
+below is separate and remains paused after the first Bronze acquisition.
 
 ## System boundary
 
@@ -18,7 +18,7 @@ flowchart LR
 LM-001 implements the directory boundaries, SQLite schema, initialization,
 validation, tests, and documentation. LM-003 adds a [single sample capture
 and offline verification](../data/bronze/README.md). It has no database
-writes. Transformation, review tooling, exports and the map remain planned.
+writes. Transformation, review tooling and public exports remain planned.
 
 ## ADR-001: static first, no application server
 
@@ -120,7 +120,28 @@ CI has one Ubuntu job, read-only repository permissions, a ten-minute limit, no
 uploaded artifacts, and no dependency cache. Private CI is opt-in after checking
 free usage. No hosting, billing, or repository visibility settings are changed.
 
-The future frontend uses React/TypeScript/Vite, Leaflet/React Leaflet, and an
-OpenStreetMap-compatible provider. Provider terms, attribution, usage limits, and
-GitHub Pages availability must be checked before deployment; no provider is chosen
-or tile request made now. PostgreSQL/PostGIS/Supabase remain migration options.
+## ADR-008 — Browser-local map
+
+LM-007 uses React and React DOM for the directory and editors, Leaflet and
+React Leaflet for map interactions, TypeScript and the React/Leaflet types
+for field and coordinate checks, Vite with its React plugin for local serving
+and static builds, and Vitest for offline tests. Direct versions are pinned
+in `frontend/package.json` with a lockfile. The Vite root is limited to
+`frontend/` and the server listens on loopback at a fixed port.
+
+The directory uses one versioned localStorage key under the current origin.
+Each manually placed draft has a UUID, UTC creation and update times, manual
+provenance and its own EPSG:4326 Point. A building pin is a navigation reference.
+An entrance requires independent placement. Drafts are unverified and never
+promoted, exported, synced or loaded into SQLite. The UI refuses to overwrite
+unreadable drafts or a changed snapshot from another tab. Use one editing
+tab at a time. Browser storage has no encryption or recovery provided by the app.
+
+For local interactive use, the browser requests visible raster tiles from
+`https://tile.openstreetmap.org/{z}/{x}/{y}.png` with normal caching and an
+origin referrer. No bulk downloads, prefetch, geocoding or offline tile store.
+Tile requests disclose the viewed map area to the provider. Attribution links
+to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+The service is best effort. Review the [tile policy](https://operations.osmfoundation.org/policies/tiles/)
+and expected traffic before any wider rollout. The initial view is centred
+on Downtown. The viewport is not a study-area validation check.

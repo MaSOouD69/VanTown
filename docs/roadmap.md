@@ -2,8 +2,10 @@
 
 LM-001 established the foundation. LM-002 defined the
 [sources and study area](source_inventory.md). LM-003 captured the first
-[Bronze sample](../data/bronze/README.md). LM-004 and later tasks require
-separate approval before implementation.
+[Bronze sample](../data/bronze/README.md). The owner prioritized the working
+map (LM-007) next. Start with the team's 20 Downtown buildings and manually
+pin their entrances. The list can grow. LM-004 through LM-006 are on hold.
+Additional data gathering, GPS, sharing and deployment require separate approval.
 
 | Phase | Task | Acceptance boundary |
 | --- | --- | --- |
@@ -13,8 +15,8 @@ separate approval before implementation.
 | 2: data | LM-004 Silver transformation | Tested mapping, units/null handling, CRS transformation, validation and quarantine report |
 | 2: data | LM-005 Reviewed database integration | Repeatable ID/deduplication policy, conflict review, transactional import without overwriting verified facts |
 | 2: data | LM-006 Gold export contract | Tested allowlists, parent gates, attribution, staleness, unknown values and approved GeoJSON/JSON output |
-| 3: map | LM-007 Static map foundation | React/TypeScript/Vite, Leaflet, reviewed tile provider/attribution, mobile layout, honest empty/error states |
-| 3: map | LM-008 Search, filters and GPS | Loading-type/status filters, search, explicit location permission, usable GPS failure states; Vitest checks |
+| 3: map | LM-007 First working map | React/TypeScript/Vite, Leaflet, mobile layout, manual building and entrance pins, local search, browser storage, attribution and error handling |
+| 3: map | LM-008 Filters and GPS | Extend local search with loading-type/status filters, explicit location permission and usable GPS failure states |
 | 4: field validation | LM-009 Mobile collection workflow | Small private field trial, photo/privacy review, documented corrections and review process |
 | 4: release | LM-010 Accessibility, testing and Pages deployment | Mobile/accessibility checks, documented release and rollback, approved static public artifacts, verified free hosting eligibility |
 | 5: future | Unscheduled | Community contributions, backend/auth, PostgreSQL/PostGIS/Supabase, intelligent logistics only after demonstrated need and architectural approval |

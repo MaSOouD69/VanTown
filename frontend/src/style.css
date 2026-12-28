@@ -1,0 +1,169 @@
+* { box-sizing: border-box }
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #152e31;
+  background: #e1eceb;
+  --teal: #076c5c;
+  --line: #dfe6e5;
+  --sub: #586d70;
+  --shadow: 0 2px 7px #12363f21, 0 1px 2px #12363f18;
+}
+body, h1, h2, p { margin: 0 }
+button, input, textarea { color: inherit; font: inherit }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: transparent; border: 0; padding: 0; font-weight: 600; cursor: pointer;
+  font-size: .9rem; touch-action: manipulation; transition: background-color .15s;
+}
+button:disabled { opacity: .55; cursor: default }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #168575; outline-offset: 3px;
+}
+svg { flex-shrink: 0 }
+main { display: grid; grid-template-columns: clamp(364px, 29vw, 424px) 1fr; height: 100vh; height: 100dvh }
+aside {
+  grid-area: 1 / 1; display: flex; min-height: 0; min-width: 0; flex-direction: column;
+  background: white; z-index: 2; box-shadow: 3px 0 13px #193c4217; --pad: 24px;
+}
+header, .brand, .heading, .search, .instruction, .layer-options label, .layer-options > div { display: flex; align-items: center }
+header { padding: 22px var(--pad); border-bottom: 1px solid var(--line); gap: 4px }
+.brand { gap: 11px; font-size: 1.6rem; letter-spacing: -.055em; font-weight: 750; flex: 1 }
+.icon-button, .square { height: 42px; width: 42px; flex-shrink: 0; border-radius: 10px }
+.icon-button { color: var(--sub); margin-right: -8px }
+.sheet-toggle, .mobile-save { display: none }
+.icon-button:hover, .square:hover, .downtown:hover, .secondary:hover, .row:hover, .center-pin:hover { background: #eef6f3 }
+.content { flex: 1; min-height: 0; padding: 24px var(--pad); overflow: auto; overscroll-behavior: contain }
+.directory { display: flex; flex-direction: column; min-height: 100% }
+h1, h2, .brand { line-height: 1.22; overflow-wrap: anywhere }
+h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.035em }
+h2 { font-size: 1.1rem; letter-spacing: -.025em }
+.heading { justify-content: space-between; gap: 10px; flex-wrap: wrap }
+.heading button { flex-shrink: 0 }
+.count {
+  font-size: .82rem; line-height: 1; vertical-align: middle; background: #edf3f1;
+  color: #45605d; display: inline-block; padding: 5px 8px; border-radius: 8px;
+  font-weight: 650; letter-spacing: 0; margin-left: 3px;
+}
+.primary, .secondary { border-radius: 10px; min-height: 42px; padding: 10px 14px; white-space: nowrap }
+.primary { background: var(--teal); color: white; box-shadow: 0 1px 2px #0a3f3526 }
+.primary:hover { background: #055749 }
+.secondary { border: 1px solid #becfcb; color: var(--teal) }
+.wide { width: 100%; margin-top: 22px; min-height: 46px; font-size: 1rem }
+.search { background: #f6f8f8; border-radius: 10px; border: 1px solid var(--line); color: var(--sub);
+  margin: 17px 0 8px; padding: 0 13px; gap: 9px; min-height: 46px }
+.search:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px #11765f1c }
+.search input { border: 0; outline: none; background: transparent; font-size: .9rem; width: 100%; min-width: 0; padding: 0; color: #173532 }
+input::placeholder, textarea::placeholder { color: #667a7d; opacity: 1 }
+.empty { margin: auto 0; text-align: center; padding: 22px 0 60px }
+.empty img { width: min(214px, 78%); display: block; margin: 0 auto 17px }
+.empty h2 { font-size: 1.2rem }
+.empty p { max-width: 270px; margin: 9px auto 0; color: var(--sub); line-height: 1.55; font-size: .96rem }
+footer { padding: 16px var(--pad); border-top: 1px solid var(--line) }
+footer button { font-size: .83rem; font-weight: 450; color: var(--sub); min-height: 25px }
+footer button:hover { text-decoration: underline }
+.text-button, a { color: var(--teal) }
+.text-button { min-height: 38px }
+.text-button:hover { text-decoration: underline }
+.back { margin: -10px 0 12px -4px }
+.row { text-align: left; width: 100%; border-bottom: 1px solid var(--line); padding: 17px 2px; gap: 12px }
+.row-text { flex: 1; min-width: 0; font-size: 1rem; overflow-wrap: anywhere }
+.row-text small { overflow: hidden; display: block; text-overflow: ellipsis; white-space: nowrap }
+.row > svg { color: var(--sub) }
+.badge { border-radius: 12px; display: grid; place-items: center; width: 40px; height: 40px; color: var(--teal); background: #e4f4ed }
+.badge.door { background: #ffeee2; color: #b9470b }
+small, .muted { font-size: .875rem; color: var(--sub); font-weight: 400; line-height: 1.5; display: block; margin-top: 3px }
+.muted { margin-top: 18px }
+.context, .detail p, dialog p { margin-top: 7px; line-height: 1.55; overflow-wrap: anywhere; color: var(--sub); white-space: pre-wrap }
+.detail { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px }
+.instruction, .alert { gap: 11px; background: #fff3e5; color: #713816; font-size: .94rem; font-weight: 600; margin-top: 18px; padding: 13px; border-radius: 10px }
+.instruction.ready { background: #e9f6f1; color: #085d52 }
+.instruction small { color: inherit }
+form label { display: block; margin-top: 18px; font-size: .9rem; font-weight: 600 }
+form label span { float: right; color: var(--sub); font-size: .8rem; font-weight: 400 }
+form input, textarea { display: block; margin-top: 7px; width: 100%; font-size: 1rem; font-weight: 400; padding: 11px; border: 1px solid #c6d3d2; border-radius: 9px; resize: vertical }
+.danger { margin-top: 24px; border-top: 1px solid var(--line); padding: 12px 0 }
+.danger .text-button + button { margin-left: 20px }
+.red { color: #b43927 }
+dialog { color: inherit; width: min(435px, 94%); max-height: 90dvh; padding: 24px; border: 0; border-radius: 18px }
+dialog::backdrop { background: #03292966 }
+dialog h2 { margin-top: 21px }
+dialog p { font-size: .95rem }
+
+.map { grid-area: 1 / 2; position: relative; isolation: isolate; min-height: 0; min-width: 0; --gap: 20px }
+.leaflet-container { height: 100%; width: 100%; z-index: 0; background: #d5e2e5; font-family: inherit }
+.leaflet-tile-pane { filter: saturate(.65) contrast(.96) brightness(1.02) }
+.leaflet-container .leaflet-control-attribution { background: #ffffffeb; color: #35484a; font-size: .75rem }
+.leaflet-container .leaflet-control-attribution a { color: #154e56 }
+.leaflet-control-scale { margin: 0 0 12px 14px !important }
+.leaflet-control-scale-line { font-size: .75rem; border-width: 0 2px 2px }
+.placing .leaflet-container { cursor: crosshair }
+.reticle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex;
+  color: #13443e; filter: drop-shadow(0 0 2px white); pointer-events: none }
+.placing .marker:not(.draft) { pointer-events: none; opacity: .6 }
+.marker div { background: var(--teal); height: 36px; width: 36px; transform: rotate(-45deg);
+  border: 2px solid white; border-radius: 50% 50% 50% 0; display: grid; place-items: center; box-shadow: -2px 2px 6px #102b3259 }
+.marker svg { transform: rotate(45deg); width: 23px }
+.marker.entrance div, .orange { background: #cd5319 }
+.marker.draft div { background: #173344; outline: 5px solid #ffffff8c }
+.marker.selected div { outline: 5px solid #00463e44; box-shadow: 0 0 0 2px #153e3a }
+.leaflet-tooltip { font-size: .875rem; font-weight: 600; max-width: 210px; white-space: normal; overflow-wrap: anywhere }
+.float { background: white; color: #203a3d; border-radius: 11px; box-shadow: var(--shadow) }
+.downtown, .layers, .zoom, .center-pin, .tile-alert { position: absolute }
+.downtown { top: var(--gap); left: var(--gap); min-height: 42px; padding: 0 15px; gap: 9px }
+.downtown svg { color: var(--teal) }
+.layers { right: var(--gap); top: var(--gap); text-align: right }
+.layer-options { position: absolute; right: 0; top: 50px; width: 220px; padding: 10px 16px; text-align: left; font-size: .92rem }
+.layer-options label, .layer-options > div { gap: 10px; min-height: 38px }
+.layer-options input { accent-color: var(--teal); height: 18px; width: 18px; cursor: pointer; margin-left: auto }
+.dot { width: 12px; height: 12px; border: 2px solid #ffffff80; border-radius: 50% }
+.teal { background: var(--teal) }
+.zoom { right: var(--gap); bottom: 38px; display: grid; gap: 10px }
+.zoom div { display: grid; overflow: hidden }
+.zoom div button { border-radius: 0 }
+.zoom div button + button { border-top: 1px solid var(--line) }
+.center-pin, .tile-alert { left: 50%; transform: translateX(-50%); padding: 12px 16px; white-space: nowrap; font-size: .9rem }
+.center-pin { bottom: 35px; color: var(--teal) }
+.tile-alert { top: 77px; display: flex; align-items: center; gap: 12px; padding: 6px 14px; z-index: 1 }
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto }
+  .map { grid-area: 1 / 1; --gap: 12px }
+  aside { grid-area: 2 / 1; --pad: 17px; height: min(48dvh, 390px); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -3px 16px #19413418 }
+  aside:has(form), aside:has(.details) { height: 55dvh }
+  aside.collapsed { height: auto }
+  .collapsed .content, footer { display: none }
+  header { padding: 6px var(--pad); gap: 12px }
+  .brand { font-size: 1.28rem; gap: 8px }
+  .brand img { width: 32px; height: 32px }
+  .sheet-toggle { display: inline-flex }
+  .content { padding: 13px var(--pad) 24px }
+  .heading h1, h1 { font-size: 1.2rem }
+  .primary { padding: 9px 13px; min-height: 42px }
+  .search { margin-top: 12px; min-height: 44px }
+  .search input { font-size: 1rem }
+  .empty { display: grid; grid-template-columns: 34% 1fr; align-items: center; text-align: left; padding: 9px 0; gap: 5px 12px }
+  .empty img { width: 100%; margin: 0; grid-row: 1/3 }
+  .empty h2 { align-self: end; font-size: 1.04rem }
+  .empty p { margin: 0; align-self: start; font-size: .88rem; line-height: 1.45 }
+  .empty:not(:has(img)) { display: flex; justify-content: space-between; flex-wrap: wrap }
+  .empty:not(:has(img)) h2 { align-self: center }
+  .leaflet-control-scale { display: none }
+  .downtown { font-size: .83rem; padding: 0 12px; gap: 7px }
+  .tile-alert { top: 62px; font-size: .8rem }
+  .zoom { bottom: 29px }
+  .center-pin { bottom: 28px }
+  .back { margin-bottom: 3px }
+  .instruction { margin-top: 12px; padding: 10px }
+  .instruction small { margin: 0 }
+  form label { margin-top: 13px }
+  form .wide { display: none }
+  aside:not(.collapsed) .mobile-save { display: block; padding: 9px var(--pad); border-top: 1px solid var(--line) }
+  .mobile-save .wide { margin: 0 }
+}
+@media (max-height: 530px) and (max-width: 760px) {
+  .zoom { display: flex; top: 8px; bottom: auto; right: 7px }
+  .zoom div { display: flex }
+  .layers { top: 59px }
+  .downtown { max-width: 172px; font-size: .8rem; padding: 0 8px }
+  .layer-options { top: 0; right: 46px }
+  .center-pin { padding: 8px }
+}
