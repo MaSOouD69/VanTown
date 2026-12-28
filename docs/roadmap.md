@@ -5,8 +5,8 @@ LM-001 established the foundation. LM-002 defined the
 [Bronze sample](../data/bronze/README.md). The owner prioritized the working
 map (LM-007) next. Start with the team's 20 Downtown buildings and manually
 pin their entrances. The list can grow. LM-004 through LM-006 are on hold.
-The owner selected foreground device location next. Additional data gathering,
-filters, sharing and deployment require separate approval.
+The owner selected foreground device location and an HTTPS phone pilot next.
+Additional data gathering, filters, shared records and wider rollout remain deferred.
 
 | Phase | Task | Acceptance boundary |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ filters, sharing and deployment require separate approval.
 | 3: map | LM-007 First working map | React/TypeScript/Vite, Leaflet, mobile layout, manual building and entrance pins, local search, browser storage, attribution and error handling |
 | 3: map | LM-008 Filters and GPS | Opt-in live position, accuracy, stop and recovery controls. Loading-type and status filters remain deferred |
 | 4: field validation | LM-009 Mobile collection workflow | Small private field trial, photo/privacy review, documented corrections and review process |
-| 4: release | LM-010 Accessibility, testing and Pages deployment | Mobile/accessibility checks, documented release and rollback, approved static public artifacts, verified free hosting eligibility |
+| 4: release | LM-010 Accessibility, testing and Pages deployment | HTTPS pilot deployed with an empty directory and documented rollback. Physical phone and full accessibility checks remain open |
 | 5: future | Unscheduled | Community contributions, backend/auth, PostgreSQL/PostGIS/Supabase, intelligent logistics only after demonstrated need and architectural approval |
 
 Every task includes documentation, relevant tests, a dedicated branch,
