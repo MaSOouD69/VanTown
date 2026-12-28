@@ -28,6 +28,7 @@ aside {
 header, .brand, .heading, .search, .instruction, .layer-options label, .layer-options > div { display: flex; align-items: center }
 header { padding: 22px var(--pad); border-bottom: 1px solid var(--line); gap: 4px }
 .brand { gap: 11px; font-size: 1.6rem; letter-spacing: -.055em; font-weight: 750; flex: 1 }
+.preview-label { font-size: .75rem; letter-spacing: 0; color: #70310a; background: #ffe6bf; border-radius: 5px; padding: 4px 6px }
 .icon-button, .square { height: 42px; width: 42px; flex-shrink: 0; border-radius: 10px }
 .icon-button { color: var(--sub); margin-right: -8px }
 .sheet-toggle, .mobile-save { display: none }

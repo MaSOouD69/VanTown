@@ -9,6 +9,7 @@ htmlcov/
 *.egg-info/
 build/
 dist/
+/frontend/dist-preview/
 node_modules/
 
 # Credentials and machine configuration

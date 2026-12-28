@@ -1,7 +1,9 @@
-import { mapExtent, point, type Building, type Entrance } from './places'
+import { mapExtent, point, preview, type Building, type Entrance } from './places'
 
 // The version query refreshes the original pilot. Only the fragment carries data.
-const page = 'https://masooud69.github.io/VanTown/?v=11'
+const page = preview
+  ? 'https://masooud69.github.io/VanTown/preview/?v=11'
+  : 'https://masooud69.github.io/VanTown/?v=11'
 export const transferPrefix = '#pin1='
 const maxUrlLength = 1900
 
