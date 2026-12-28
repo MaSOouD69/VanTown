@@ -116,7 +116,7 @@ buildings will be supplied later. There is no fixed record limit.
   [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-007-driver-map).
 
 The [map guide](../README.md#start-the-map) covers startup and storage limits.
-Shared access, public release and further collection remain deferred.
+Shared records and further collection remain deferred.
 
 ## LM-008 — Current position
 
@@ -136,14 +136,34 @@ is open. Retarget to `main` after LM-007 lands.
 - [x] Pass 17 frontend tests, TypeScript, production build, 82 Python tests,
   repeat initialization, database validation and dependency checks.
 
-See [Show your position](../README.md#show-your-position). A physical phone
-test requires a trusted HTTPS page. Hosting, backup, routing and filters
-remain separate tasks. The [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-008-current-position)
+See [Show your position](../README.md#show-your-position). LM-010 adds
+HTTPS for phone testing. Backup, routing and filters remain separate tasks.
+The [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-008-current-position)
 records manual Python checks while the review targets LM-007.
+
+## LM-010 — HTTPS phone pilot
+
+The owner approved hosting for GPS testing. Source branch
+`codex/lm-010-https-phone-test` builds on LM-008 at `9742ea6` while
+[PR #5](https://github.com/MaSOouD69/VanTown/pull/5) is open.
+
+- [x] Confirm public repository eligibility for free Pages and no previous
+  site. Deploy [the pilot](https://masooud69.github.io/VanTown/) on
+  [gh-pages at 3fb04f3](https://github.com/MaSOouD69/VanTown/commit/3fb04f3fa405065fdcbcad67dca231641a826172).
+  No billing, visibility or default branch changes.
+- [x] Check the eight staged files and [document rollback](architecture.md#release-and-rollback).
+  No drafts, observations, datasets, database or simulated provider shipped.
+- [x] Pass 17 frontend tests, TypeScript, production build, 89 Python tests,
+  database checks and dependency validation. Confirm the Pages build SHA,
+  HTTPS enforcement and byte-for-byte matches for all seven served files.
+- [x] Check live tiles, visible attribution, empty directory and enabled
+  Locate me control at 390 × 844. No actual device location requested.
+- [ ] Test an actual GPS fix on a phone and complete the wider accessibility
+  review before expanding the pilot.
 
 ## Known limits and deferred decisions
 
-- No verified loading records, database import, exporter or deployment.
+- No verified loading records, database import, exporter or shared directory.
 - No automatic observation promotion, comprehensive audit trail, holiday/exception
   evaluator, live availability, study-area validation or source freshness checks.
 - Public views require human evidence/privacy review; they do not verify licenses,

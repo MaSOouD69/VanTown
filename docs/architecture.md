@@ -118,7 +118,7 @@ Pandas/GeoPandas/Shapely/Pytest dependencies. Direct versions are pinned; comple
 transitive locking is deferred. Tests are offline and use temporary synthetic data.
 CI has one Ubuntu job, read-only repository permissions, a ten-minute limit, no
 uploaded artifacts, and no dependency cache. Private CI is opt-in after checking
-free usage. No hosting, billing, or repository visibility settings are changed.
+free usage. The Python workflow does not publish the map or change billing.
 
 ## ADR-008 — Browser-local map
 
@@ -162,3 +162,38 @@ the directory, URL, logs or database. Centring can disclose the viewed area
 through normal tile requests. The camera may leave the Vancouver viewport
 to show an approaching driver. Manual pins stay within the original map
 bounds, which do not define the City's Downtown planning area.
+
+## ADR-010 — HTTPS phone pilot
+
+[LoadMap](https://masooud69.github.io/VanTown/) runs on the public repository's
+[GitHub Pages branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+GitHub serves the root of `gh-pages` with HTTPS enforced. The branch has
+separate history. Pushing a feature branch or merging to `main` does not
+deploy anything. The page asks search engines to skip indexing. Anyone
+with the link can open it. Browser storage belongs to the site's origin
+and is separate from localhost. Do not store confidential information.
+
+### Release and rollback
+
+1. Run `npm ci` and `npm run check` in `frontend/` on the reviewed source.
+   From the repository root, run `python -m scripts.prepare_pages` with
+   the project environment. It prints a new temporary release directory.
+2. Inspect that directory and the changes against the last deployment.
+   Only the entry page, one JS bundle, one stylesheet, two SVGs, two
+   licence files and the empty `.nojekyll` marker belong in the release.
+   The staging checks cover file selection and the artwork. Review bundle
+   contents separately for unintended records, test providers and secrets.
+3. For an approved update, start from current `origin/gh-pages` in a
+   separate checkout. Replace the previous release files with the reviewed
+   set, including removal of obsolete bundles. Check the staged paths,
+   commit and push normally. Keep all application data out of Git.
+4. Check the Pages build commit and HTTPS enforcement. Compare the live
+   files against the release, open the phone layout and verify tiles,
+   attribution and the location control. Test an actual fix on a device
+   with consent. Review [tile usage](https://operations.osmfoundation.org/policies/tiles/)
+   before expanding beyond the pilot.
+
+To roll back an update, revert its deployment commit on `gh-pages`, push
+the resulting commit and repeat the live checks. To withdraw the first
+pilot, unpublish the site in repository Pages settings. Neither action
+removes existing browser drafts.

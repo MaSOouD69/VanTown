@@ -4,13 +4,18 @@ A static-first, mobile-friendly loading-location map for delivery drivers in
 downtown Vancouver. The repository is named **VanTown**; the product is
 **LoadMap Vancouver**.
 
-**The first local map is ready for manual entry.** Start with the 20
-buildings your team knows and add more as needed. The map opens on Downtown
-Vancouver with an empty directory on first use.
+**[Open LoadMap on your phone](https://masooud69.github.io/VanTown/)** in
+Safari or Chrome. Tap the blue arrow at the top right, then allow location.
+The [GPS guide](#show-your-position) explains the blue dot and accuracy circle.
+The HTTPS pilot works over mobile data or Wi-Fi with the computer turned off.
+
+The app is public. It starts with an empty directory in a new browser.
+Pins saved on your computer or on the old Wi-Fi preview stay there. No
+directory or location history is published. Use nonconfidential test entries.
 
 ## Start the map
 
-Use Node.js 22.12+ on the Node 22 line (tested with 22.23.2) and npm.
+For local development, use Node.js 22.12+ on the Node 22 line (tested with 22.23.2) and npm.
 From the repository root, run the following commands for the first launch.
 
 ```powershell
@@ -66,7 +71,8 @@ Python and SQLite are optional for using the map. The five City meter records
 in [local Bronze storage](data/bronze/README.md) remain separate and Git-ignored.
 The [source inventory](docs/source_inventory.md) explains why meter points
 cannot establish loading-zone extents or access. The database still contains
-zero real records. Silver transformation and public release remain on hold.
+zero real records. Silver transformation and publication of records remain on hold.
+See the [HTTPS release and rollback guide](docs/architecture.md#adr-010--https-phone-pilot).
 
 Use Python **3.13** (the tested baseline) with SQLite **3.38+** and JSON support.
 Git is required for development.
