@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "check": "npm run test && npm run build"
+    "build:preview": "vite build --mode preview --outDir dist-preview",
+    "check": "npm run test && npm run build && npm run build:preview"
   },
   "dependencies": {
     "leaflet": "1.9.4",

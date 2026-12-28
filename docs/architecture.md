@@ -174,30 +174,51 @@ deploy anything. The page asks search engines to skip indexing. Anyone
 with the link can open it. Browser storage belongs to the site's origin
 and is separate from localhost. Do not store confidential information.
 
+The [preview](https://masooud69.github.io/VanTown/preview/) uses the same
+public origin and a separate path. Its build displays a Preview badge, stores
+drafts under `loadmap.vancouver.preview.drafts.v1` and generates QR links to
+the preview. The stable key remains `loadmap.vancouver.drafts.v1`. This
+separates normal use only. Scripts on the origin can access both keys and
+clearing site data can erase both. Deploy only reviewed code. Use synthetic
+test pins and never place private data in the repository or Pages packages.
+
 ### Release and rollback
 
-1. Run `npm ci` and `npm run check` in `frontend/` on the reviewed source.
-   From the repository root, run `python -m scripts.prepare_pages` with
-   the project environment. It prints a new temporary release directory.
-2. Inspect that directory and the changes against the last deployment.
-   Only the entry page, one JS bundle, one stylesheet, two SVGs, two
-   licence files and the empty `.nojekyll` marker belong in the release.
-   The staging checks cover file selection and the artwork. Review bundle
-   contents separately for unintended records, test providers and secrets.
-3. For an approved update, start from current `origin/gh-pages` in a
-   separate checkout. Replace the previous release files with the reviewed
-   set, including removal of obsolete bundles. Check the staged paths,
-   commit and push normally. Keep all application data out of Git.
-4. Check the Pages build commit and HTTPS enforcement. Compare the live
-   files against the release, open the phone layout and verify tiles,
-   attribution and the location control. Test an actual fix on a device
-   with consent. Review [tile usage](https://operations.osmfoundation.org/policies/tiles/)
-   before expanding beyond the pilot.
+1. Start a short-lived task branch from current `main`. Review the changes,
+   run the checks in [AGENTS.md](../AGENTS.md) and open a pull request to
+   `main`. In a clean checkout of the candidate, run `npm ci --ignore-scripts`
+   then `npm run check` in `frontend/`. This builds `dist` and `dist-preview`.
+2. From the repository root, use Python 3.13 to run
+   `python -m scripts.prepare_pages --preview`. Inspect the new temporary
+   directory. Each site has one entry page, one JS bundle, one stylesheet,
+   two SVGs and two licence files. The stable root also has an empty
+   `.nojekyll` marker. The staging checks cover file selection, artwork,
+   storage keys and QR destinations. Check the contents for unintended
+   records, test providers and secrets separately.
+3. For an approved preview update, start a separate checkout of the latest
+   `origin/gh-pages`. Replace only `preview/` with that package, removing
+   obsolete preview bundles. Check that the staged diff leaves stable files
+   untouched. Commit and push normally. Verify the Pages build SHA, HTTPS
+   and served bytes. Test the badge, tiles, attribution, GPS and a synthetic
+   QR round trip on a phone. Check for duplicates and reload the directory.
+4. Resolve review conversations and meet the required reviews and checks.
+   Merge the current pull request after **Python validation** and **Frontend
+   validation** pass. Verify the checks on the merged commit. For an approved
+   release, use an annotated `vMAJOR.MINOR.PATCH` tag on that exact commit.
+   Keep published tags fixed. Use a new patch version for a correction.
+5. Rebuild from the tag, run `python -m scripts.prepare_pages` without
+   `--preview` and inspect as above. Update only the stable root and its
+   assets in a fresh Pages checkout, keeping `preview/` intact. Check the
+   staged paths, commit and push. Verify the build SHA, HTTPS, served bytes
+   and both phone layouts. Publish GitHub release notes linking the source
+   tag, Pages commit, test results and known limits. Review
+   [tile usage](https://operations.osmfoundation.org/policies/tiles/) before
+   expanding beyond the pilot.
 
-To roll back an update, revert its deployment commit on `gh-pages`, push
-the resulting commit and repeat the live checks. To withdraw the first
-pilot, unpublish the site in repository Pages settings. Neither action
-removes existing browser drafts.
+To roll back, check that the previous version reads the current draft format.
+In the Pages checkout use `git revert <deployment-commit>`, inspect the diff,
+push normally and repeat the live checks. Fix the source through a new pull
+request. A code rollback cannot recover deleted browser data.
 
 ## ADR-011 — Copy one building by QR
 

@@ -1,4 +1,4 @@
-name: Python foundation
+name: LoadMap checks
 
 on:
   pull_request:
@@ -11,11 +11,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: foundation-${{ github.workflow }}-${{ github.ref }}
+  group: checks-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   test:
+    name: Python validation
     # Standard public-repository runners are free. Private CI is an explicit opt-in.
     if: github.event.repository.private == false || vars.LOADMAP_ENABLE_PRIVATE_CI == 'true'
     runs-on: ubuntu-latest
@@ -38,3 +39,32 @@ jobs:
           python -m scripts.init_db
           python -m scripts.init_db
           python -m scripts.validate_db
+
+  frontend:
+    name: Frontend validation
+    if: github.event.repository.private == false || vars.LOADMAP_ENABLE_PRIVATE_CI == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test, type-check and build both sites
+        run: npm run check
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Validate both Pages packages without publishing
+        working-directory: .
+        run: |
+          python -m scripts.prepare_pages
+          python -m scripts.prepare_pages --preview

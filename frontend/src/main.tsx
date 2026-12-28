@@ -4,7 +4,7 @@ import { StreetMap, type View } from './StreetMap'
 import { Icon } from './Icon'
 import { ReceiveBuilding, SendToPhone } from './PhoneTransfer'
 import {
-  commit, matches, readBuildings, removePlace, storageKey,
+  commit, matches, preview, readBuildings, removePlace, storageKey,
   type Building, type Entrance, type Picked, type Point,
 } from './places'
 import 'leaflet/dist/leaflet.css'
@@ -138,7 +138,9 @@ function App() {
       place={point => { if (form) { setForm({ ...form, point }); setError(''); setCollapsed(false) } }} />
     <aside className={collapsed ? 'collapsed' : ''} aria-label="Building directory">
       <header>
-        <div className="brand"><img src="./mark.svg" alt="" width="42" height="42" />LoadMap</div>
+        <div className="brand"><img src="./mark.svg" alt="" width="42" height="42" />LoadMap
+          {preview && <span className="preview-label">Preview</span>}
+        </div>
         <button className="icon-button help" aria-label="How to use LoadMap" onClick={() => help.current?.showModal()}>
           <Icon name="help" size={22} />
         </button>

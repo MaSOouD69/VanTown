@@ -12,7 +12,9 @@ export type Entrance = Site & { notes: string }
 export type Building = Site & { address: string; clients: string; entrances: Entrance[] }
 export type Picked = { building: string; entrance?: string }
 
-export const storageKey = 'loadmap.vancouver.drafts.v1'
+// The two Pages paths share an origin. Never read the stable key in the preview.
+export const preview = import.meta.env.MODE === 'preview'
+export const storageKey = preview ? 'loadmap.vancouver.preview.drafts.v1' : 'loadmap.vancouver.drafts.v1'
 export const mapExtent = { south: 49.22, west: -123.24, north: 49.34, east: -123 }
 
 export function point(lng: number, lat: number): Point {

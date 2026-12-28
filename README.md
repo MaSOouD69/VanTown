@@ -9,6 +9,11 @@ Safari or Chrome. Tap the blue arrow at the top right, then allow location.
 The [GPS guide](#show-your-position) explains the blue dot and accuracy circle.
 The HTTPS pilot works over mobile data or Wi-Fi with the computer turned off.
 
+Use the [phone preview](https://masooud69.github.io/VanTown/preview/) to
+test changes. Look for **Preview** next to LoadMap. The preview has its own
+directory and its QR codes open the preview. Both sites are public and share
+one browser origin. Clearing site data can erase drafts in both directories.
+
 The app is public. It starts with an empty directory in a new browser.
 Use [Send to phone](#send-to-phone) to copy one saved building and its
 entrances from another browser. No directory or location history is
@@ -44,7 +49,7 @@ can read them. Clearing site data removes them. There is no shared directory
 or backup. Leave out personal details, access codes and confidential instructions.
 The [OpenStreetMap basemap](https://www.openstreetmap.org/copyright) needs
 internet access. Search is local and does not look up new street addresses.
-Run `npm run check` in `frontend/` for the offline tests, type check and build.
+Run `npm run check` in `frontend/` for offline tests, type checking and both builds.
 
 ### Send to phone
 
@@ -214,8 +219,11 @@ isolation, publication gates, geometry, schema drift, transaction rollback, and 
 exit codes. A small synthetic CRS check verifies the installed geospatial stack.
 No test depends on live Vancouver data or network access.
 
-CI uses a single standard Ubuntu runner on pull requests and `main`, Python 3.13,
-and no uploaded artifacts or dependency cache. To preserve the zero-cost target,
+GitHub Actions runs **Python validation** and **Frontend validation** on pull
+requests targeting `main` and pushes to `main`. The two jobs use standard Ubuntu
+runners, Python 3.13 and Node 22. They validate the packages without deploying.
+See the [release and rollback procedure](docs/architecture.md#release-and-rollback).
+To preserve the zero-cost target,
 it runs automatically only for public repositories. For a private repository,
 confirm included usage and a spending limit before explicitly setting repository
 variable `LOADMAP_ENABLE_PRIVATE_CI=true`; otherwise use the local checks. No

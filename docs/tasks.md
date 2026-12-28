@@ -1,5 +1,28 @@
 # Project task tracker
 
+## VC-001 — LoadMap v0.1.0
+
+The [release record](https://github.com/MaSOouD69/VanTown/releases/tag/v0.1.0)
+tracks the tagged source, production deployment and final validation.
+Earlier branch and CI notes below describe their state at the time of each task.
+
+- [x] Review and merge PRs #2 through #7 in dependency order. Confirm each
+  merge produced the reviewed source tree. The combined baseline passed
+  [GitHub checks](https://github.com/MaSOouD69/VanTown/actions/runs/52219605895).
+- [x] Add Python and frontend checks for pull requests to `main` and pushes
+  to `main`. Test the stable and preview builds and reject mixed packages.
+  Local validation passed 91 Python and 23 frontend tests, TypeScript,
+  dependency and database checks.
+- [x] Publish the [preview](https://masooud69.github.io/VanTown/preview/)
+  at [2bde6f5](https://github.com/MaSOouD69/VanTown/commit/2bde6f538da0aed04f75753d21430532fee712b8).
+  Match all 14 served files. At phone width, confirm a synthetic building
+  and two doors persist after reload, rescan without duplicates and stay
+  out of the live directory. Remove the synthetic records.
+- [x] Document the [release and rollback procedure](architecture.md#release-and-rollback).
+
+The release requires a pull request, both passing checks and resolved
+conversations on `main`. Browser data backup remains separate work.
+
 ## LM-001 — Project initialization
 
 Status: complete (implementation, local validation and delivery review).
@@ -179,7 +202,8 @@ pins. `codex/lm-011-send-to-phone` builds on LM-010 at `ba0ab58` while
 - [x] Deploy [the app update](https://github.com/MaSOouD69/VanTown/commit/b426caff1976abb03f2582ce90647f9cfb1fb57f)
   and match all seven served files to the reviewed build. Check HTTPS,
   review and cancellation at 390 × 844 on the live site. No records shipped.
-- [ ] Confirm a physical camera scan and reopen the pins on the owner's phone.
+- [x] The owner confirmed a physical scan displayed the building and entrance.
+- [ ] Reopen the phone browser to check persistence on the physical device.
 
 The [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-011-send-to-phone)
 records the Python checks. Backup and automatic sync remain separate work.
