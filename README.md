@@ -210,9 +210,10 @@ Read the [architecture decisions](docs/architecture.md),
 
 ## Development and validation
 
-Follow [AGENTS.md](AGENTS.md). Work on one approved task per branch, use
-Conventional Commits, run the relevant checks, review the diff, push, and open a
-pull request. Merge only after validation and any required approvals.
+Follow [GitHub Flow with controlled releases](AGENTS.md#github-flow-with-controlled-releases).
+Each task has its own ID, branch and pull request to `main`. Test user-facing
+changes in Preview with the owner before merging. Production releases require
+explicit owner approval. GitHub Releases serves as the [changelog](https://github.com/MaSOouD69/VanTown/releases).
 
 The database suite covers constraints, relationships, unknown values, observation
 isolation, publication gates, geometry, schema drift, transaction rollback, and CLI

@@ -184,7 +184,8 @@ test pins and never place private data in the repository or Pages packages.
 
 ### Release and rollback
 
-1. Start a short-lived task branch from current `main`. Review the changes,
+1. Follow [GitHub Flow](../AGENTS.md#github-flow-with-controlled-releases)
+   on a short-lived task branch from current `main`. Review the changes,
    run the checks in [AGENTS.md](../AGENTS.md) and open a pull request to
    `main`. In a clean checkout of the candidate, run `npm ci --ignore-scripts`
    then `npm run check` in `frontend/`. This builds `dist` and `dist-preview`.
@@ -201,17 +202,22 @@ test pins and never place private data in the repository or Pages packages.
    untouched. Commit and push normally. Verify the Pages build SHA, HTTPS
    and served bytes. Test the badge, tiles, attribution, GPS and a synthetic
    QR round trip on a phone. Check for duplicates and reload the directory.
+   Record the candidate commit and the owner's phone test confirmation for
+   user-facing changes before merging.
 4. Resolve review conversations and meet the required reviews and checks.
    Merge the current pull request after **Python validation** and **Frontend
-   validation** pass. Verify the checks on the merged commit. For an approved
-   release, use an annotated `vMAJOR.MINOR.PATCH` tag on that exact commit.
+   validation** pass. Verify the checks on the merged commit. Confirm explicit
+   owner approval for the production version and scope before tagging or
+   deploying. Use an annotated `vMAJOR.MINOR.PATCH` tag on that exact commit.
    Keep published tags fixed. Use a new patch version for a correction.
 5. Rebuild from the tag, run `python -m scripts.prepare_pages` without
    `--preview` and inspect as above. Update only the stable root and its
-   assets in a fresh Pages checkout, keeping `preview/` intact. Check the
+   assets in a fresh Pages checkout, keeping `preview/` intact. Before publishing,
+   identify the previous working version and Pages commit, check browser draft
+   compatibility and document the rollback and verification steps. Check the
    staged paths, commit and push. Verify the build SHA, HTTPS, served bytes
    and both phone layouts. Publish GitHub release notes linking the source
-   tag, Pages commit, test results and known limits. Review
+   tag, Pages commit, changes, test results, known limits and rollback plan. Review
    [tile usage](https://operations.osmfoundation.org/policies/tiles/) before
    expanding beyond the pilot.
 

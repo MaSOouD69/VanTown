@@ -1,5 +1,22 @@
 # Project task tracker
 
+## VC-002 — GitHub Flow with controlled releases
+
+Branch `codex/vc-002-github-flow` starts at `719ec08`. The owner selected
+[eight repository rules](../AGENTS.md#github-flow-with-controlled-releases).
+
+- [x] Record task IDs, short-lived branches, tests, protected pull requests,
+  Preview phone checks, owner release approval, versioned release notes and
+  rollback instructions. Align the README and release guide.
+- [x] Confirm that GitHub requires a current pull request, both validation jobs
+  and resolved conversations on `main`. The owner confirms phone testing and
+  authorizes production separately.
+- [x] Pass 91 Python tests, 23 frontend tests, database and dependency checks,
+  TypeScript, both builds and staging checks. No app or deployment changes.
+
+The [pull request history](https://github.com/MaSOouD69/VanTown/pulls?q=is%3Apr+head%3Acodex%2Fvc-002-github-flow)
+records review, CI and merge status.
+
 ## VC-001 — LoadMap v0.1.0
 
 The [release record](https://github.com/MaSOouD69/VanTown/releases/tag/v0.1.0)
