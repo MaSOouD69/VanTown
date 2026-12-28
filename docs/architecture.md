@@ -132,8 +132,9 @@ in `frontend/package.json` with a lockfile. The Vite root is limited to
 The directory uses one versioned localStorage key under the current origin.
 Each manually placed draft has a UUID, UTC creation and update times, manual
 provenance and its own EPSG:4326 Point. A building pin is a navigation reference.
-An entrance requires independent placement. Drafts are unverified and never
-promoted, exported, synced or loaded into SQLite. The UI refuses to overwrite
+An entrance requires independent placement. Drafts stay unverified and separate
+from SQLite and public data. An explicit QR scan can copy one building between
+browsers (ADR-011). There is no automatic sync. The UI refuses to overwrite
 unreadable drafts or a changed snapshot from another tab. Use one editing
 tab at a time. Browser storage has no encryption or recovery provided by the app.
 
@@ -197,3 +198,24 @@ To roll back an update, revert its deployment commit on `gh-pages`, push
 the resulting commit and repeat the live checks. To withdraw the first
 pilot, unpublish the site in repository Pages settings. Neither action
 removes existing browser drafts.
+
+## ADR-011 — Copy one building by QR
+
+The pinned `qrcode.react` dependency renders an SVG in the sending browser
+without contacting a QR service. The HTTPS pilot URL carries a versioned
+[fragment](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment)
+containing base64url-encoded UTF-8 JSON. Only pin UUIDs, display names,
+longitude, latitude and the building address are included. Each code in a
+large transfer repeats the parent and contains a subset of its entrances.
+The fragment stays out of the HTTP request. The receiver removes it from
+the visible URL before review. Anyone with the code or link can read the
+contents, and scanners may retain links. Keep confidential data out of labels.
+
+The receiver validates the structure, sizes, UUIDs, coordinate bounds and
+parent associations. Only explicit confirmation saves new local drafts with
+`qr_import` provenance and local UTC timestamps. A rescan skips known IDs
+and adds doors only if the existing parent still matches. The storage
+snapshot check prevents overwriting edits made in another tab. No clients,
+driver notes, GPS readings, database rows or observations are transferred.
+After a rollback to a version predating QR support, that version may refuse
+to read imported drafts. Preserve site data and restore a compatible build.

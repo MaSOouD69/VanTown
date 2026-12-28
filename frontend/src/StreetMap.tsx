@@ -3,10 +3,10 @@ import { divIcon, latLng as leafletLatLng, latLngBounds, point as pixels, type M
 import { Circle, CircleMarker, MapContainer, Marker, ScaleControl, TileLayer, Tooltip, useMapEvents } from 'react-leaflet'
 import { Icon } from './Icon'
 import { watchLocation, type Fix } from './location'
-import { point, type Building, type Picked, type Point } from './places'
+import { mapExtent, point, type Building, type Picked, type Point } from './places'
 
 const downtown: [number, number] = [49.2821, -123.1158]
-const mapBounds = latLngBounds([49.22, -123.24], [49.34, -123.00])
+const mapBounds = latLngBounds([mapExtent.south, mapExtent.west], [mapExtent.north, mapExtent.east])
 const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 
 function latLng(p: Point): [number, number] {

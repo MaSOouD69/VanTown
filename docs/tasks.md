@@ -158,8 +158,31 @@ The owner approved hosting for GPS testing. Source branch
   HTTPS enforcement and byte-for-byte matches for all seven served files.
 - [x] Check live tiles, visible attribution, empty directory and enabled
   Locate me control at 390 × 844. No actual device location requested.
-- [ ] Test an actual GPS fix on a phone and complete the wider accessibility
-  review before expanding the pilot.
+- [x] Owner confirmed GPS works on their phone.
+- [ ] Complete the wider accessibility review before expanding the pilot.
+
+## LM-011 — Send to phone
+
+The owner requested a QR code for one saved building and its entrance
+pins. `codex/lm-011-send-to-phone` builds on LM-010 at `ba0ab58` while
+[PR #6](https://github.com/MaSOouD69/VanTown/pull/6) is open.
+
+- [x] Generate the QR locally and [explain the transfer](../README.md#send-to-phone).
+  Leave out client fields, notes and device location. Require confirmation
+  before saving. Preserve the original and existing phone edits.
+- [x] Test malformed codes, duplicate scans, conflicting IDs, exact coordinates,
+  Unicode and adding new entrances. All 23 frontend tests, TypeScript,
+  production build, 89 Python tests, database and dependency checks passed.
+- [x] Decode synthetic QR images at three sizes, including a 12-entrance
+  transfer in four parts. Verify review, save, two entrance pins and rescan
+  in an isolated browser with synthetic records. Remove the test drafts.
+- [x] Deploy [the app update](https://github.com/MaSOouD69/VanTown/commit/b426caff1976abb03f2582ce90647f9cfb1fb57f)
+  and match all seven served files to the reviewed build. Check HTTPS,
+  review and cancellation at 390 × 844 on the live site. No records shipped.
+- [ ] Confirm a physical camera scan and reopen the pins on the owner's phone.
+
+The [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-011-send-to-phone)
+records the Python checks. Backup and automatic sync remain separate work.
 
 ## Known limits and deferred decisions
 

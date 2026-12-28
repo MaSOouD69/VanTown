@@ -88,6 +88,17 @@ dialog { color: inherit; width: min(435px, 94%); max-height: 90dvh; padding: 24p
 dialog::backdrop { background: #03292966 }
 dialog h2 { margin-top: 21px }
 dialog p { font-size: .95rem }
+.share-button { margin-top: 14px; gap: 9px }
+.transfer { width: min(464px, 94%); padding: 18px 22px 22px }
+.transfer-qr svg { display: block; margin: 5px auto; max-width: 100%; height: auto; shape-rendering: crispEdges }
+.transfer-summary {
+  background: #eff6f4; padding: 13px 16px; border-radius: 12px; margin: 12px 0;
+  overflow-wrap: anywhere; max-height: 25dvh; overflow: auto;
+}
+.transfer-summary ul { padding-left: 19px; margin: 6px 0 0; font-size: .93rem; line-height: 1.55 }
+.transfer-summary li::marker { color: #bd501c }
+.pager { display: flex; align-items: center; justify-content: space-between; font-size: .92rem }
+.cancel-transfer { width: 100%; margin-top: 5px }
 
 .map { grid-area: 1 / 2; position: relative; isolation: isolate; min-height: 0; min-width: 0; --gap: 20px }
 .leaflet-container { height: 100%; width: 100%; z-index: 0; background: #d5e2e5; font-family: inherit }
