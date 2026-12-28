@@ -61,18 +61,42 @@ complete. Delivery is tracked in
   The [GitHub Actions run](https://github.com/MaSOouD69/VanTown/actions/runs/51805744051)
   for `f6815d4` was skipped under the private repository cost guard.
 - [x] Confirm the City's Downtown planning area alone as the study area.
-  The first sample is specified above. Acquisition remains a separate task.
+  The first sample is specified above. LM-003 covers its acquisition.
 
 ## LM-003 — Small Bronze acquisition
 
-Proposed only. Separate approval is required before fetching the
-[sample](source_inventory.md#first-sample-for-lm-003). Preserve the original
-response, source identifiers, retrieval metadata, checksum and licence evidence.
-The meter sample cannot establish confirmed locations or rules.
+Acquisition and local validation complete on `codex/lm-003-bronze-sample`.
+[PR #3](https://github.com/MaSOouD69/VanTown/pull/3) targets the LM-002
+branch at `c60f579` while PR #2 is open. Retarget to `main` after LM-002 lands.
+
+- [x] Capture one [approved page](source_inventory.md#first-sample-for-lm-003)
+  on 2026-12-25 at 15:35:25.300 UTC. The City source was modified 2026-12-21.
+  The filter matched 24 distinct meter IDs. The first five rows each had
+  34 fields, a distinct ID and a valid Point. No parking zone feature IDs
+  were supplied for these rows.
+- [x] Preserve the original 5,735-byte page, catalogue, licence and aggregate
+  response with a [local manifest and offline verifier](../data/bronze/README.md).
+  Git ignores the whole capture. The original records SHA-256 is
+  `767f1bc791f099a2f80fce34ef20c5ea7593e605a5871649ea77b123c1523d3f`.
+- [x] Verify the saved evidence offline and independently reproduce the
+  records checksum. All 82 tests passed, including 13 synthetic acquisition
+  checks. Repeat initialization, database validation and dependency checks
+  passed. All five application tables remain empty.
+- [x] Check the diff and Git exclusions. The PR contains code, synthetic
+  tests and documentation only. No automatic CI ran because the workflow
+  only triggers on pull requests targeting `main`. The
+  [branch workflow history](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-003-bronze-sample)
+  records manual runs separately.
+
+## LM-004 — Silver transformation
+
+Proposed only. Define and test field mapping, null handling, geometry and
+quarantine reasons after separate approval. Preserve meter evidence without
+inferring loading-zone boundaries, access rights or operating hours.
 
 ## Known limits and deferred decisions
 
-- No real loading records, data ingestion, exporter, frontend or deployment.
+- No verified loading records, database import, exporter, frontend or deployment.
 - No automatic observation promotion, comprehensive audit trail, holiday/exception
   evaluator, live availability, study-area validation or source freshness checks.
 - Public views require human evidence/privacy review; they do not verify licenses,

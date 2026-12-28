@@ -1,7 +1,7 @@
 # Architecture and decisions
 
-Status: LM-001 foundation. Decisions implement the approved static-first design;
-they do not authorize subsequent phases.
+The foundation and a single local Bronze acquisition are implemented.
+Subsequent phases require separate approval.
 
 ## System boundary
 
@@ -16,8 +16,9 @@ flowchart LR
 ```
 
 LM-001 implements the directory boundaries, SQLite schema, initialization,
-validation, tests, and documentation. Acquisition, transformations, review tooling,
-exports, and the map in this diagram are planned, not implemented.
+validation, tests, and documentation. LM-003 adds a [single sample capture
+and offline verification](../data/bronze/README.md). It has no database
+writes. Transformation, review tooling, exports and the map remain planned.
 
 ## ADR-001: static first, no application server
 
