@@ -56,8 +56,9 @@ unknown, with that limitation recorded in provenance. Never invent an extent.
 Use GeoPandas to transform into EPSG:26910 for local lengths, proximity, or buffers.
 Never measure metres directly from degree coordinates. Full shape validation uses
 Shapely; range, finiteness, dimensionality, and zero-length lines are also checked.
-There is no downtown boundary filter or positional-accuracy assessment yet. Those
-depend on the approved source inventory and study-area definition in Phase 2.
+The [LM-002 study area](source_inventory.md#downtown-study-area) defines the
+reference polygon and handling of boundary cases. The spatial filter and
+positional-accuracy checks remain future work.
 
 ## ADR-004: evidence and unknown values
 

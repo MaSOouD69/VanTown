@@ -1,7 +1,8 @@
 # Incremental roadmap
 
-Only LM-001 is currently authorized. Later entries are proposals; each needs a
-small acceptance boundary and user approval before implementation.
+LM-001 established the foundation. LM-002 covers the
+[source inventory and study area](source_inventory.md). LM-003 and later
+tasks are proposals requiring separate approval before implementation.
 
 | Phase | Task | Acceptance boundary |
 | --- | --- | --- |
