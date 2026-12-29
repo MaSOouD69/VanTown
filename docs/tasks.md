@@ -1,10 +1,28 @@
 # Project task tracker
 
+## VC-003 — LoadMap v0.2.0
+
+Branch `codex/vc-003-release-0-2-0` starts at `4ffeb8e`. The
+[release record](https://github.com/MaSOouD69/VanTown/releases/tag/v0.2.0)
+tracks the annotated tag, production Pages commit, checks and rollback steps.
+
+- [x] The owner confirmed both features on a phone and approved v0.2.0
+  with pin backup and restore (LM-012) and storage checks (LM-013).
+- [x] Verify that the merged app passed 91 Python tests, 39 frontend tests
+  and [both required checks](https://github.com/MaSOouD69/VanTown/actions/runs/52586750302).
+- [x] Check rollback compatibility. The production files at Pages `1153335`
+  match v0.1.0 at `e086a7a`. Both versions read the same browser drafts.
+  Keep backup files for v0.2.0 or later. Follow the
+  [rollback procedure](architecture.md#release-and-rollback) to preserve Preview.
+
+Only remove task branches whose tips are included in `main`. Keep `main`,
+`gh-pages`, release tags and any unmerged work.
+
 ## LM-013 — Browser storage reliability
 
 Branch `codex/lm-013-browser-storage` starts at `23bf337`. The owner found
 the buildings again. No data loss was confirmed. The
-[pull request history](https://github.com/MaSOouD69/VanTown/pulls?q=is%3Apr+head%3Acodex%2Flm-013-browser-storage)
+[PR #11 record](https://github.com/MaSOouD69/VanTown/pull/11)
 tracks the source revision, checks and Preview deployment.
 
 - [x] Identify the current directory, verify saves, protect unreadable drafts
@@ -16,16 +34,16 @@ tracks the source revision, checks and Preview deployment.
   and two entrances in another tab. Confirm the older tab warns and blocks
   additions. Reload and verify the pins, close both tabs, reopen and confirm
   that the building and both entrances are still present.
-- [ ] Confirm the owner's phone test on [Preview](https://masooud69.github.io/VanTown/preview/).
-  Check Storage, close and reopen in the same browser, and check the last
-  request after downloading a test backup. Wait for confirmation before merge.
-  Production remains on v0.1.0 pending separate release approval.
+- [x] The owner confirmed LM-013 worked on their phone in Preview with
+  [source `df2d367`](https://github.com/MaSOouD69/VanTown/commit/df2d3670fd40bbb710c456fe9cd301e7d1a956f1)
+  at [Pages `1153335`](https://github.com/MaSOouD69/VanTown/commit/1153335373028b38670c18da6141e384f516af52).
+  PR #11 merged into `main` at `4ffeb8e` with the same source tree.
 
 ## LM-012 — Backup and restore
 
 Branch `codex/lm-012-backup-restore` starts at `5c66b73`.
 [PR #10](https://github.com/MaSOouD69/VanTown/pull/10) tracks the required
-checks and merge into `main`. The live map remains on v0.1.0.
+checks and merge into `main` at `23bf337`.
 
 - [x] Add a manual JSON backup of all building and entrance pins and a
   review step that preserves local edits and adds missing pins by ID.
@@ -40,7 +58,7 @@ checks and merge into `main`. The live map remains on v0.1.0.
   All 14 served files matched. A synthetic QR import survived reload and
   the backup dialog showed one building and two entrances.
 - [x] The owner confirmed backup and restore worked on their phone and
-  approved merging LM-012. Production requires separate version and scope approval.
+  approved merging LM-012.
 
 ## VC-002 — GitHub Flow with controlled releases
 
