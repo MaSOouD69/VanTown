@@ -83,6 +83,9 @@ export function commit(store: BrowserStore, previous: Building[], next: Building
   const raw = JSON.stringify(next)
   readBuildings(raw)
   store.setItem(storageKey, raw)
+  if (store.getItem(storageKey) !== raw) {
+    throw new Error('Couldn’t verify the save. Keep this tab open and check browser storage.')
+  }
 }
 
 export function removePlace(all: Building[], picked: Picked) {

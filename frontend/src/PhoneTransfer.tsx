@@ -79,14 +79,14 @@ export function SendToPhone({ building }: { building: Building }) {
 
 type ReceiveProps = {
   all: Building[]
-  blocked: boolean
+  warning: string
   editing: boolean
   accept: (next: Building[], id: string) => string | undefined
 }
 
 type Preview = { building: Building; plan: ReturnType<typeof planTransfer> } | { message: string }
 
-export function ReceiveBuilding({ all, blocked, editing, accept }: ReceiveProps) {
+export function ReceiveBuilding({ all, warning, editing, accept }: ReceiveProps) {
   const [preview, setPreview] = useState<Preview | null>(null)
   const [error, setError] = useState('')
   const close = () => setPreview(null)
@@ -97,7 +97,7 @@ export function ReceiveBuilding({ all, blocked, editing, accept }: ReceiveProps)
       if (!hash.startsWith(transferPrefix)) return
       window.history.replaceState(null, '', window.location.pathname)
       setError('')
-      if (blocked) return setPreview({ message: 'Browser storage is unavailable. Enable site storage and scan again.' })
+      if (warning) return setPreview({ message: warning })
       if (editing) return setPreview({ message: 'Finish editing your pin, then scan the code again.' })
       try {
         const building = readTransfer(hash)
@@ -109,7 +109,7 @@ export function ReceiveBuilding({ all, blocked, editing, accept }: ReceiveProps)
     scan()
     window.addEventListener('hashchange', scan)
     return () => window.removeEventListener('hashchange', scan)
-  }, [all, blocked, editing])
+  }, [all, warning, editing])
 
   if (!preview) return null
   if ('message' in preview) return <Modal title="Can’t add building" close={close}>
