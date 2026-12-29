@@ -21,6 +21,24 @@ export function point(lng: number, lat: number): Point {
   return { type: 'Point', coordinates: [lng, lat] }
 }
 
+// Both QR codes and backup files can come from outside the app.
+export function importLabel(value: unknown, limit: number) {
+  if (typeof value !== 'string' || value.length > limit ||
+      /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(value)) throw new Error('Invalid label')
+  return value.trim()
+}
+
+export function importPin(id: unknown, text: unknown, lng: unknown, lat: unknown, seen: Set<string>) {
+  const name = importLabel(text, 100)
+  if (!name || typeof id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id) ||
+      seen.has(id) || typeof lng !== 'number' || !Number.isFinite(lng) || lng < mapExtent.west || lng > mapExtent.east ||
+      typeof lat !== 'number' || !Number.isFinite(lat) || lat < mapExtent.south || lat > mapExtent.north) {
+    throw new Error('Invalid pin')
+  }
+  seen.add(id)
+  return { id, name, point: point(lng, lat) }
+}
+
 // Only read local drafts in our own format. Never replace unreadable data with an empty list.
 function validSite(value: unknown): value is Site {
   const site = value as Site | null
@@ -53,11 +71,15 @@ export function readBuildings(raw: string | null): Building[] {
 
 type BrowserStore = Pick<Storage, 'getItem' | 'setItem'>
 
-export function commit(store: BrowserStore, previous: Building[], next: Building[]) {
+export function checkSnapshot(store: Pick<BrowserStore, 'getItem'>, previous: Building[]) {
   const current = readBuildings(store.getItem(storageKey))
   if (JSON.stringify(current) !== JSON.stringify(previous)) {
     throw new Error('Another tab changed the map. Reload before saving.')
   }
+}
+
+export function commit(store: BrowserStore, previous: Building[], next: Building[]) {
+  checkSnapshot(store, previous)
   const raw = JSON.stringify(next)
   readBuildings(raw)
   store.setItem(storageKey, raw)

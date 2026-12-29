@@ -1,5 +1,24 @@
 # Project task tracker
 
+## LM-012 — Backup and restore
+
+Branch `codex/lm-012-backup-restore` starts at `5c66b73`. The
+[pull request history](https://github.com/MaSOouD69/VanTown/pulls?q=is%3Apr+head%3Acodex%2Flm-012-backup-restore)
+tracks revisions, CI and Preview results. The live map remains on v0.1.0.
+
+- [x] Add a manual JSON backup of all building and entrance pins and a
+  review step that preserves local edits and adds missing pins by ID.
+  Document [usage and privacy limits](../README.md#backup-and-restore).
+- [x] Pass 91 Python and 31 frontend tests, database and dependency checks,
+  TypeScript and both builds. Test a synthetic 20-building directory, file
+  round trip, repeat restore, conflicts, malformed files and failed writes.
+  Check the empty directory and backup dialog at a phone viewport.
+- [ ] Confirm the owner's test in [Preview](https://masooud69.github.io/VanTown/preview/).
+  Download a synthetic building and entrance, restore in a second browser,
+  reload and repeat without duplicates. Check GPS and QR transfer as well.
+- [ ] Merge after phone confirmation and required checks. Production requires
+  separate approval of a release version and scope.
+
 ## VC-002 — GitHub Flow with controlled releases
 
 Branch `codex/vc-002-github-flow` starts at `719ec08`. The owner selected

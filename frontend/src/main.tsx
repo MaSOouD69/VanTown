@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { StreetMap, type View } from './StreetMap'
 import { Icon } from './Icon'
 import { ReceiveBuilding, SendToPhone } from './PhoneTransfer'
+import { BackupTools } from './BackupTools'
 import {
   commit, matches, preview, readBuildings, removePlace, storageKey,
   type Building, type Entrance, type Picked, type Point,
@@ -259,8 +260,10 @@ function App() {
       {form && <div className="mobile-save">
         <button className="primary wide" type="submit" form="place-editor">{saveLabel}</button>
       </div>}
-      <footer><button onClick={() => help.current?.showModal()}>
-        <Icon name="lock" size={15} />{initial.blocked ? 'Browser storage unavailable' : 'Stored in this browser only'}</button>
+      <footer className={listing ? 'directory-tools' : ''}>
+        <button className="storage-info" onClick={() => help.current?.showModal()}>
+          <Icon name="lock" size={15} />{initial.blocked ? 'Browser storage unavailable' : 'Browser only'}</button>
+        {listing && !initial.blocked && <BackupTools all={all} restore={next => save(next, null)} />}
       </footer>
     </aside>
     <ReceiveBuilding all={all} blocked={initial.blocked} editing={!!form} accept={(data, id) => {
@@ -278,6 +281,8 @@ function App() {
       <p>Open the building and tap the map for each entrance. Drag the pin to adjust it. Select a saved pin to view or edit its details.</p>
       <h2>Send to phone</h2>
       <p>Open a building, choose Send to phone and scan with your camera. Review and save each code. Scanning again can add new entrances. Keep codes private.</p>
+      <h2>Backup &amp; restore</h2>
+      <p>From All buildings, choose Backup &amp; restore. Download all pins or choose a LoadMap JSON file and review the new pins. Backups exclude clients, driver notes and GPS. Keep the file private.</p>
       <h2>See your position</h2>
       <p>Tap the blue arrow and allow location. The dot shows your device’s position. The circle shows its approximate accuracy. Tap the arrow again to re-centre.</p>
       <p>Tap Stop or leave this tab to end updates. LoadMap never saves your position. On a phone, location requires HTTPS.</p>
