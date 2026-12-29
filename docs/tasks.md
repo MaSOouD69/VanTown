@@ -1,5 +1,26 @@
 # Project task tracker
 
+## LM-013 — Browser storage reliability
+
+Branch `codex/lm-013-browser-storage` starts at `23bf337`. The owner found
+the buildings again. No data loss was confirmed. The
+[pull request history](https://github.com/MaSOouD69/VanTown/pulls?q=is%3Apr+head%3Acodex%2Flm-013-browser-storage)
+tracks the source revision, checks and Preview deployment.
+
+- [x] Identify the current directory, verify saves, protect unreadable drafts
+  and keep readable pins available for backup if saving is blocked. Add an
+  opt-in site persistence request and a local record of backup requests.
+- [x] Pass 91 Python and 39 frontend tests, database and dependency checks,
+  TypeScript, both builds and package validation. No draft format change.
+- [x] In an isolated Preview build at phone width, save a synthetic building
+  and two entrances in another tab. Confirm the older tab warns and blocks
+  additions. Reload and verify the pins, close both tabs, reopen and confirm
+  that the building and both entrances are still present.
+- [ ] Confirm the owner's phone test on [Preview](https://masooud69.github.io/VanTown/preview/).
+  Check Storage, close and reopen in the same browser, and check the last
+  request after downloading a test backup. Wait for confirmation before merge.
+  Production remains on v0.1.0 pending separate release approval.
+
 ## LM-012 — Backup and restore
 
 Branch `codex/lm-012-backup-restore` starts at `5c66b73`.

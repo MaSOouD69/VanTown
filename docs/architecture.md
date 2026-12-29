@@ -267,3 +267,23 @@ using the usual snapshot check. Matching IDs keep local values, including
 edits. A missing entrance can be added to an existing building. A deleted
 pin can return from an older file. Names and proximity never merge records.
 Separate Preview and stable storage keys and the v1 draft schema remain intact.
+
+## ADR-013 — Browser storage checks
+
+LM-013 keeps both draft keys and the backup format unchanged. Opening the
+app checks the current directory and tests writing a temporary, unrelated
+key only after a successful read. Unreadable drafts are left untouched.
+Read-only storage still allows downloads. The app reads back each saved
+directory before showing success. It compares saved pins with the current
+list on page return and on [storage events](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event).
+A stale tab asks the user to reload and preserves the open form until then.
+These checks cannot make writes across tabs atomic. Edit in one tab at a time.
+
+The Storage dialog checks [site persistence](https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persisted).
+Only a user action calls [persist()](https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist).
+This request applies to the origin shared by both Pages paths. The browser
+can decline it. Site data removal and [private browsing](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+can still remove pins. The app does not attempt to detect private mode.
+After a download request the app tries to store only its UTC timestamp
+under the current draft key with the suffix `.downloadRequestedAt`.
+This is neither a file receipt nor a check of backup freshness.

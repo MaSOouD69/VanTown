@@ -51,6 +51,24 @@ The [OpenStreetMap basemap](https://www.openstreetmap.org/copyright) needs
 internet access. Search is local and does not look up new street addresses.
 Run `npm run check` in `frontend/` for offline tests, type checking and both builds.
 
+### Find saved buildings
+
+In the local app or [Preview](https://masooud69.github.io/VanTown/preview/),
+open **Storage** below the building list. Check the map address. Reopen the
+same map on the same device in your usual browser profile. The live map,
+Preview and a local development server each have their own directory.
+If a list looks empty, check the map and clear any search before adding a
+duplicate. Avoid private browsing and leave site data intact.
+
+If another tab changed the list, copy any unsaved edits before reloading.
+If the browser allows reads but blocks writes, use **Backup & restore** to
+download readable pins before troubleshooting. The last download request
+time cannot confirm the file was saved. Check Downloads or Files.
+
+**Request persistent storage** asks a supported browser to retain this
+site's data when space runs low. The browser may decline. Keep a separate
+backup even when permission is granted. See [browser storage](docs/architecture.md#adr-013--browser-storage-checks).
+
 ### Send to phone
 
 1. On your computer, open the building in the browser where you saved it.

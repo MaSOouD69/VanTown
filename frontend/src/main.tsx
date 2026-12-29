@@ -4,8 +4,10 @@ import { StreetMap, type View } from './StreetMap'
 import { Icon } from './Icon'
 import { ReceiveBuilding, SendToPhone } from './PhoneTransfer'
 import { BackupTools } from './BackupTools'
+import { StorageInfo } from './StorageInfo'
+import { directoryStatus, openDirectory, storageWarnings } from './storage'
 import {
-  commit, matches, preview, readBuildings, removePlace, storageKey,
+  commit, matches, preview, removePlace, storageKey,
   type Building, type Entrance, type Picked, type Point,
 } from './places'
 import 'leaflet/dist/leaflet.css'
@@ -23,17 +25,11 @@ type Form = {
 
 const blank = { name: '', address: '', clients: '', notes: '' }
 
-function load() {
-  try {
-    return { buildings: readBuildings(localStorage.getItem(storageKey)), blocked: false }
-  } catch {
-    return { buildings: [], blocked: true }
-  }
-}
-
-function App() {
-  const [initial] = useState(load)
+function App({ initial }: { initial: ReturnType<typeof openDirectory> }) {
   const [all, setAll] = useState(initial.buildings)
+  const [status, setStatus] = useState(initial.status)
+  const warning = status === 'ready' ? '' : storageWarnings[status]
+  const blocked = status !== 'ready'
   const [query, setQuery] = useState('')
   const [picked, setPicked] = useState<Picked | null>(null)
   const [form, setForm] = useState<Form | null>(null)
@@ -48,6 +44,23 @@ function App() {
   const filtered = all.filter(item => matches(item, query))
   const listing = !b && !form
   const noun = form?.kind === 'entrance' ? 'entrance' : 'building'
+
+  useEffect(() => {
+    function recheck() {
+      if (!document.hidden) setStatus(directoryStatus(all))
+    }
+    function changed(event: StorageEvent) {
+      if (event.key === storageKey || event.key === null) recheck()
+    }
+    window.addEventListener('storage', changed)
+    window.addEventListener('pageshow', recheck)
+    document.addEventListener('visibilitychange', recheck)
+    return () => {
+      window.removeEventListener('storage', changed)
+      window.removeEventListener('pageshow', recheck)
+      document.removeEventListener('visibilitychange', recheck)
+    }
+  }, [all])
 
   function openPanel() {
     setError('')
@@ -68,7 +81,7 @@ function App() {
   }
 
   function begin(p?: Point) {
-    if (initial.blocked) return
+    if (blocked) return
     openPanel()
     setForm({ ...blank, kind: b ? 'entrance' : 'building', point: p })
     if (b && !p) setView({ points: [b.point], zoom: 19 })
@@ -81,11 +94,15 @@ function App() {
   }
 
   function save(data: Building[], next: Picked | null) {
+    if (warning) return warning
     try {
       commit(localStorage, all, data)
     } catch (ex) {
-      const message = ex instanceof Error && ex.message.startsWith('Another tab') ? ex.message :
-        'Couldn’t save in this browser. Check site storage and available space.'
+      const current = directoryStatus(all)
+      setStatus(current)
+      const message = current !== 'ready' ? storageWarnings[current] :
+        ex instanceof Error && ex.message.startsWith('Couldn’t verify') ? ex.message :
+          'Couldn’t save in this browser. Check site storage and available space.'
       setError(message)
       return message
     }
@@ -131,8 +148,8 @@ function App() {
   const location = form?.point
   const saveLabel = form?.id ? 'Save changes' : 'Save ' + noun
   useEffect(() => {
-    if (error) panel.current?.querySelector('[role="alert"]')?.scrollIntoView({ block: 'nearest' })
-  }, [error])
+    if (error || warning) panel.current?.querySelector('[role="alert"]')?.scrollIntoView({ block: 'nearest' })
+  }, [error, warning])
   return <main>
     <StreetMap buildings={listing ? filtered : all} selected={picked} view={view}
       select={goTo} editing={!!form} draft={location} quickAdd={begin}
@@ -153,10 +170,13 @@ function App() {
       <div ref={panel} className="content" onKeyDown={event => {
         if (event.key === 'Escape' && !listing) cancel()
       }}>
+        {warning && <div className="alert storage-warning" role="alert">{warning}
+          {listing && <button onClick={() => window.location.reload()}>Reload map</button>}
+        </div>}
         {listing && <section className="directory">
           <div className="heading">
-            <h1>Buildings <span className="count">{all.length}</span></h1>
-            <button className="primary" onClick={() => begin()} disabled={initial.blocked}>
+            <h1>Buildings {!warning && <span className="count">{all.length}</span>}</h1>
+            <button className="primary" onClick={() => begin()} disabled={blocked}>
               <Icon name="plus" size={18} /> Add building
             </button>
           </div>
@@ -166,11 +186,10 @@ function App() {
               value={query} onChange={e => setQuery(e.target.value)} />
             {query && <button className="icon-button" aria-label="Clear search" onClick={() => setQuery('')}><Icon name="close" size={17}/></button>}
           </div>
-          {initial.blocked ? <p role="alert" className="alert">Saved places couldn’t be read. Check browser storage and reload. Your existing data has been left alone.</p>
-            : !all.length ? <div className="empty">
+          {!all.length && blocked ? null : !all.length ? <div className="empty">
               <img src="./block.svg" alt="" />
-              <h2>No buildings yet</h2>
-              <p>Tap the map to add your first building, then pin the entrances your drivers use.</p>
+              <h2>{preview ? 'No buildings in Preview' : 'No buildings here'}</h2>
+              <p>Tap the map to add a building. Missing pins? Check Storage below.</p>
             </div> : !filtered.length ? <div className="empty"><h2>No matching buildings</h2>
               <button className="text-button" onClick={() => setQuery('')}>Clear search</button></div>
             : <div className="list">{filtered.map(item =>
@@ -214,24 +233,24 @@ function App() {
             <textarea rows={3} maxLength={600} placeholder="Approach and landmarks. No codes or personal details."
               value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
           </label>}
-          {error && <p role="alert" className="alert">{error}</p>}
-          <button className="primary wide" type="submit">{saveLabel}</button>
+          {error && !warning && <p role="alert" className="alert">{error}</p>}
+          <button className="primary wide" type="submit" disabled={blocked}>{saveLabel}</button>
           {form.id && <div className="danger">
             {form.kind === 'building' && !!b?.entrances.length ?
               <small>Remove the entrances before deleting this building.</small> :
               busyDelete ? <>
                 <p>Delete this {noun} from this browser?</p>
                 <button type="button" className="text-button" onClick={() => setBusyDelete(false)}>Keep</button>
-                <button type="button" className="text-button red" onClick={() => {
+                <button type="button" className="text-button red" disabled={blocked} onClick={() => {
                   if (picked) save(removePlace(all, picked), entrance ? { building: picked.building } : null)
                 }}>Delete {noun}</button>
-              </> : <button type="button" className="text-button red" onClick={() => setBusyDelete(true)}>
+              </> : <button type="button" className="text-button red" disabled={blocked} onClick={() => setBusyDelete(true)}>
                 <Icon name="trash" size={16} />Delete {noun}</button>}
           </div>}
         </form> : b && <section className="details">
           <div className="heading">
             <h1>{entrance?.name ?? b.name}</h1>
-            <button className="text-button" onClick={() => edit(entrance ?? b)}><Icon name="edit" size={16} />Edit</button>
+            <button className="text-button" disabled={blocked} onClick={() => edit(entrance ?? b)}><Icon name="edit" size={16} />Edit</button>
           </div>
           {entrance && <p className="context">{b.name}</p>}
           {b.address && <p className="context">{b.address}</p>}
@@ -253,20 +272,20 @@ function App() {
                 <Icon name="next" size={17} />
               </button>)}
             </div>
-            <button className="primary wide" onClick={() => begin()}><Icon name="plus" />Add entrance</button>
+            <button className="primary wide" disabled={blocked} onClick={() => begin()}><Icon name="plus" />Add entrance</button>
           </>}
         </section>}
       </div>
       {form && <div className="mobile-save">
-        <button className="primary wide" type="submit" form="place-editor">{saveLabel}</button>
+        <button className="primary wide" type="submit" form="place-editor" disabled={blocked}>{saveLabel}</button>
       </div>}
       <footer className={listing ? 'directory-tools' : ''}>
-        <button className="storage-info" onClick={() => help.current?.showModal()}>
-          <Icon name="lock" size={15} />{initial.blocked ? 'Browser storage unavailable' : 'Browser only'}</button>
-        {listing && !initial.blocked && <BackupTools all={all} restore={next => save(next, null)} />}
+        <StorageInfo status={status} />
+        {listing && (!blocked || status === 'readonly') &&
+          <BackupTools all={all} readOnly={blocked} restore={next => save(next, null)} />}
       </footer>
     </aside>
-    <ReceiveBuilding all={all} blocked={initial.blocked} editing={!!form} accept={(data, id) => {
+    <ReceiveBuilding all={all} warning={warning} editing={!!form} accept={(data, id) => {
       if (data !== all) return save(data, { building: id })
       goTo({ building: id })
     }} />
@@ -287,10 +306,11 @@ function App() {
       <p>Tap the blue arrow and allow location. The dot shows your device’s position. The circle shows its approximate accuracy. Tap the arrow again to re-centre.</p>
       <p>Tap Stop or leave this tab to end updates. LoadMap never saves your position. On a phone, location requires HTTPS.</p>
       <h2>Keep your entries local</h2>
+      <p>Choose Storage to check the current directory, storage protection and last backup request. Use the same browser profile and map each time.</p>
       <p>Anyone using this browser profile can see these drafts. They don’t sync to drivers or other devices. Clearing site data removes them. Leave out access codes and personal information.</p>
       <p>Map tiles come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Tile requests reveal the viewed area. QR codes exclude clients and driver notes.</p>
     </dialog>
   </main>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(<App initial={openDirectory()} />)

@@ -23,6 +23,7 @@ Additional data gathering, filters, shared records and wider rollout remain defe
 | 4: release | LM-010 Accessibility, testing and Pages deployment | HTTPS pilot deployed with an empty directory and documented rollback. Owner confirmed phone GPS. Full accessibility review remains open |
 | 4: field validation | LM-011 Send to phone | Copy one building and its entrance pins by QR with confirmation. Keep clients and driver notes on the original device. No automatic sync |
 | 4: field validation | LM-012 Backup and restore | Download all building and entrance pins in one file. Review before adding missing pins. Preserve edits, exclude clients, notes and GPS, and test on a phone in Preview |
+| 4: field validation | LM-013 Browser storage reliability | Identify the current directory, warn about blocked or stale storage, verify saves, show backup request time and test reopening the map |
 | 5: future | Unscheduled | Community contributions, backend/auth, PostgreSQL/PostGIS/Supabase, intelligent logistics only after demonstrated need and architectural approval |
 
 Every task includes documentation, relevant tests, a dedicated branch,

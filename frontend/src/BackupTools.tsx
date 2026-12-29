@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { backupFile, maxBackupBytes, reviewFile } from './backup'
 import { Icon } from './Icon'
 import { checkSnapshot, type Building } from './places'
+import { lastDownload, recordDownload } from './storage'
 
 type Props = {
   all: Building[]
+  readOnly: boolean
   restore: (next: Building[]) => string | undefined
 }
 
@@ -13,13 +15,14 @@ function totals(buildings: number, entrances: number) {
     entrances + (entrances === 1 ? ' entrance' : ' entrances')
 }
 
-function BackupDialog({ all, restore, close }: Props & { close: () => void }) {
+function BackupDialog({ all, readOnly, restore, close }: Props & { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const [plan, setPlan] = useState<Awaited<ReturnType<typeof reviewFile>>>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [previous] = useState(() => lastDownload())
   const [done, setDone] = useState(false)
   useEffect(() => { dialog.current?.showModal() }, [])
 
@@ -27,7 +30,8 @@ function BackupDialog({ all, restore, close }: Props & { close: () => void }) {
     setError('')
     setNotice('')
     try {
-      checkSnapshot(localStorage, all)
+      const store = localStorage
+      checkSnapshot(store, all)
       const file = backupFile(all)
       const url = URL.createObjectURL(file)
       const link = document.createElement('a')
@@ -37,6 +41,7 @@ function BackupDialog({ all, restore, close }: Props & { close: () => void }) {
       link.click()
       link.remove()
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
+      if (!readOnly) recordDownload(store)
       setNotice('Check Downloads or Files for ' + link.download + '.')
     } catch {
       setError('Couldn’t create a backup. Reload to get the latest pins and check their labels and locations.')
@@ -85,7 +90,8 @@ function BackupDialog({ all, restore, close }: Props & { close: () => void }) {
         <p>{plan.skipped > 0 && plan.skipped + (plan.skipped === 1 ? ' saved pin skipped. ' : ' saved pins skipped. ')}
           Your saved pins and edits will stay unchanged.</p>
         {error && <p role="alert" className="alert">{error}</p>}
-        <button className="primary wide" onClick={() => {
+        {readOnly && <p role="alert" className="alert">Saving is unavailable. Check site storage and reload.</p>}
+        <button className="primary wide" disabled={readOnly} onClick={() => {
           const problem = restore(plan.next)
           if (problem) setError(problem)
           else setDone(true)
@@ -102,16 +108,18 @@ function BackupDialog({ all, restore, close }: Props & { close: () => void }) {
       <button className="primary wide" disabled={!all.length || busy} onClick={download}>
         <Icon name="download" />Download backup
       </button>
-      {notice && <small role="status">{notice}</small>}
+      {notice ? <small role="status">{notice}</small> :
+        previous && <small>Last download requested on {previous}. Check Files or Downloads.</small>}
       <div className="detail">
         <h2>Restore from a file</h2>
-        <p>Review new pins before adding them. Your existing pins stay unchanged.</p>
+        <p>{readOnly ? 'Restore is unavailable while storage is read only.' :
+          'Review new pins before adding them. Your existing pins stay unchanged.'}</p>
         <input hidden ref={input} type="file" accept=".json,application/json" onChange={event => {
           const file = event.currentTarget.files?.[0]
           event.currentTarget.value = ''
           if (file) void choose(file)
         }} />
-        <button className="secondary wide" disabled={busy} onClick={() => input.current?.click()}>
+        <button className="secondary wide" disabled={readOnly || busy} onClick={() => input.current?.click()}>
           <Icon name="upload" />{busy ? 'Checking file…' : 'Choose backup file'}
         </button>
         {error && <p role="alert" className="alert">{error}</p>}
