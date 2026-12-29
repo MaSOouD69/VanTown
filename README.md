@@ -53,8 +53,7 @@ Run `npm run check` in `frontend/` for offline tests, type checking and both bui
 
 ### Find saved buildings
 
-In the local app or [Preview](https://masooud69.github.io/VanTown/preview/),
-open **Storage** below the building list. Check the map address. Reopen the
+Open **Storage** below the building list. Check the map address. Reopen the
 same map on the same device in your usual browser profile. The live map,
 Preview and a local development server each have their own directory.
 If a list looks empty, check the map and clear any search before adding a
@@ -88,9 +87,11 @@ when the building still matches. Clearing site data removes the phone copy.
 
 ### Backup and restore
 
-LM-012 is available for testing in the local build and in
-[Preview](https://masooud69.github.io/VanTown/preview/). The live v0.1.0
-map still uses QR transfer. Use synthetic test pins in Preview.
+Starting with [v0.2.0](https://github.com/MaSOouD69/VanTown/releases/tag/v0.2.0),
+you can copy pins between browsers or between Preview and the live map.
+If your pins are in [Preview](https://masooud69.github.io/VanTown/preview/),
+download the backup there and restore it on the [live map](https://masooud69.github.io/VanTown/).
+The two directories stay separate.
 
 1. Open **All buildings** in the browser where you saved your pins. Choose
    **Backup & restore** and **Download backup**. Check Downloads or Files
