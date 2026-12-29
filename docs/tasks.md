@@ -2,9 +2,9 @@
 
 ## LM-012 — Backup and restore
 
-Branch `codex/lm-012-backup-restore` starts at `5c66b73`. The
-[pull request history](https://github.com/MaSOouD69/VanTown/pulls?q=is%3Apr+head%3Acodex%2Flm-012-backup-restore)
-tracks revisions, CI and Preview results. The live map remains on v0.1.0.
+Branch `codex/lm-012-backup-restore` starts at `5c66b73`.
+[PR #10](https://github.com/MaSOouD69/VanTown/pull/10) tracks the required
+checks and merge into `main`. The live map remains on v0.1.0.
 
 - [x] Add a manual JSON backup of all building and entrance pins and a
   review step that preserves local edits and adds missing pins by ID.
@@ -13,11 +13,13 @@ tracks revisions, CI and Preview results. The live map remains on v0.1.0.
   TypeScript and both builds. Test a synthetic 20-building directory, file
   round trip, repeat restore, conflicts, malformed files and failed writes.
   Check the empty directory and backup dialog at a phone viewport.
-- [ ] Confirm the owner's test in [Preview](https://masooud69.github.io/VanTown/preview/).
-  Download a synthetic building and entrance, restore in a second browser,
-  reload and repeat without duplicates. Check GPS and QR transfer as well.
-- [ ] Merge after phone confirmation and required checks. Production requires
-  separate approval of a release version and scope.
+- [x] Verify [Preview](https://masooud69.github.io/VanTown/preview/) built from
+  [`c3f28d6`](https://github.com/MaSOouD69/VanTown/commit/c3f28d6ef22e07f49e8049f89aa8dc0ec604afcf)
+  at [Pages `36e99a2`](https://github.com/MaSOouD69/VanTown/commit/36e99a20134464a8ab2768dd4f33735bd92dc6fe).
+  All 14 served files matched. A synthetic QR import survived reload and
+  the backup dialog showed one building and two entrances.
+- [x] The owner confirmed backup and restore worked on their phone and
+  approved merging LM-012. Production requires separate version and scope approval.
 
 ## VC-002 — GitHub Flow with controlled releases
 

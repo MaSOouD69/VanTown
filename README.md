@@ -70,7 +70,7 @@ when the building still matches. Clearing site data removes the phone copy.
 
 ### Backup and restore
 
-LM-012 is available for testing in the local build and is intended for
+LM-012 is available for testing in the local build and in
 [Preview](https://masooud69.github.io/VanTown/preview/). The live v0.1.0
 map still uses QR transfer. Use synthetic test pins in Preview.
 
