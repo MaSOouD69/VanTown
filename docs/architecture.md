@@ -134,9 +134,10 @@ Each manually placed draft has a UUID, UTC creation and update times, manual
 provenance and its own EPSG:4326 Point. A building pin is a navigation reference.
 An entrance requires independent placement. Drafts stay unverified and separate
 from SQLite and public data. An explicit QR scan can copy one building between
-browsers (ADR-011). There is no automatic sync. The UI refuses to overwrite
+browsers (ADR-011). A manual backup can copy the directory's pins (ADR-012).
+There is no automatic sync. The UI refuses to overwrite
 unreadable drafts or a changed snapshot from another tab. Use one editing
-tab at a time. Browser storage has no encryption or recovery provided by the app.
+tab at a time. The app provides no encryption or automatic recovery.
 
 For local interactive use, the browser requests visible raster tiles from
 `https://tile.openstreetmap.org/{z}/{x}/{y}.png` with normal caching and an
@@ -246,3 +247,23 @@ snapshot check prevents overwriting edits made in another tab. No clients,
 driver notes, GPS readings, database rows or observations are transferred.
 After a rollback to a version predating QR support, that version may refuse
 to read imported drafts. Preserve site data and restore a compatible build.
+
+## ADR-012 — Manual pin backups
+
+LM-012 creates an unencrypted UTF-8 JSON file in the browser. The envelope
+contains `format` (`loadmap-vancouver-pins`), `version` (1), a UTC `savedAt`
+and a nonempty `buildings` array. Each pin has a UUID, display name,
+EPSG:4326 coordinates in longitude and latitude order, original draft source
+and UTC creation and update times. Buildings also carry their address and an
+array of entrances. Only those fields are copied. Client and note fields
+start empty on new drafts. GPS, SQLite and evidence stay outside this flow.
+Files never upload through LoadMap. Labels and addresses remain readable.
+
+The reader limits files to 5 MiB, validates the entire structure, reuses QR
+label and map bounds checks and rejects extra fields, duplicate IDs, unknown
+versions, invalid timestamps and conflicting parent or pin types. Imported
+sources are unverified. A user reviews additions before one storage write
+using the usual snapshot check. Matching IDs keep local values, including
+edits. A missing entrance can be added to an existing building. A deleted
+pin can return from an older file. Names and proximity never merge records.
+Separate Preview and stable storage keys and the v1 draft schema remain intact.

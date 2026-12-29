@@ -5,8 +5,8 @@ LM-001 established the foundation. LM-002 defined the
 [Bronze sample](../data/bronze/README.md). The owner prioritized the working
 map (LM-007) next. Start with the team's 20 Downtown buildings and manually
 pin their entrances. The list can grow. LM-004 through LM-006 are on hold.
-The owner then selected foreground device location, an HTTPS phone pilot
-and a QR code to copy one building to a phone.
+The owner then selected foreground device location, an HTTPS phone pilot,
+QR transfer for one building and manual backup of the full set of pins.
 Additional data gathering, filters, shared records and wider rollout remain deferred.
 
 | Phase | Task | Acceptance boundary |
@@ -22,6 +22,7 @@ Additional data gathering, filters, shared records and wider rollout remain defe
 | 4: field validation | LM-009 Mobile collection workflow | Small private field trial, photo/privacy review, documented corrections and review process |
 | 4: release | LM-010 Accessibility, testing and Pages deployment | HTTPS pilot deployed with an empty directory and documented rollback. Owner confirmed phone GPS. Full accessibility review remains open |
 | 4: field validation | LM-011 Send to phone | Copy one building and its entrance pins by QR with confirmation. Keep clients and driver notes on the original device. No automatic sync |
+| 4: field validation | LM-012 Backup and restore | Download all building and entrance pins in one file. Review before adding missing pins. Preserve edits, exclude clients, notes and GPS, and test on a phone in Preview |
 | 5: future | Unscheduled | Community contributions, backend/auth, PostgreSQL/PostGIS/Supabase, intelligent logistics only after demonstrated need and architectural approval |
 
 Every task includes documentation, relevant tests, a dedicated branch,

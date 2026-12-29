@@ -46,7 +46,7 @@ opens the default browser, which may differ from an in-app preview.
 
 Each browser keeps its own unverified drafts. Anyone using that profile
 can read them. Clearing site data removes them. There is no shared directory
-or backup. Leave out personal details, access codes and confidential instructions.
+or automatic backup. Leave out personal details, access codes and confidential instructions.
 The [OpenStreetMap basemap](https://www.openstreetmap.org/copyright) needs
 internet access. Search is local and does not look up new street addresses.
 Run `npm run check` in `frontend/` for offline tests, type checking and both builds.
@@ -67,6 +67,32 @@ name, address, entrance names and pin locations. The code leaves out the
 Clients and Driver notes fields and your GPS reading. The two copies are
 independent. Scanning again preserves existing edits and can add new doors
 when the building still matches. Clearing site data removes the phone copy.
+
+### Backup and restore
+
+LM-012 is available for testing in the local build and in
+[Preview](https://masooud69.github.io/VanTown/preview/). The live v0.1.0
+map still uses QR transfer. Use synthetic test pins in Preview.
+
+1. Open **All buildings** in the browser where you saved your pins. Choose
+   **Backup & restore** and **Download backup**. Check Downloads or Files
+   for the dated JSON file. It includes all buildings, even during a search.
+2. Keep a private copy outside the browser. To try a restore, open the same
+   app version in another browser and make the file available there.
+   Avoid clearing site data, which also erases the live directory.
+3. Choose **Backup & restore** and **Choose backup file**. Check the names
+   and counts. **Cancel** leaves everything unchanged. **Restore pins** adds
+   missing buildings and entrances. Tap **Show on map** and reload to verify.
+
+The file is **unencrypted**. It includes building names, addresses, entrance
+names, coordinates, identifiers, sources and timestamps. It excludes the
+Clients and Driver notes fields and GPS readings. Those fields cannot be
+recovered from a backup. Keep sensitive details out of names and addresses.
+LoadMap reads the file locally. Only open trusted backups up to 5 MiB.
+
+Existing pins and edits win when IDs match. Restoring the same file again
+adds nothing unless pins were removed. Independently created pins have
+different IDs, even if their names match. Download a fresh copy after edits.
 
 ### Show your position
 

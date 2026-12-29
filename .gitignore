@@ -28,6 +28,8 @@ Thumbs.db
 *.log
 
 # No datasets, databases, observations, or photographs in source control.
+loadmap-pins-*.json
+loadmap-preview-pins-*.json
 # An approved public export path will be introduced in a later task.
 data/**
 !data/**/

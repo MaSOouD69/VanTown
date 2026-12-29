@@ -1,4 +1,4 @@
-import { mapExtent, point, preview, type Building, type Entrance } from './places'
+import { importLabel, importPin, preview, type Building, type Entrance } from './places'
 
 // The version query refreshes the original pilot. Only the fragment carries data.
 const page = preview
@@ -39,11 +39,6 @@ function check(ok: unknown): asserts ok {
   if (!ok) throw new Error('Invalid building transfer')
 }
 
-function label(value: unknown, limit: number) {
-  check(typeof value === 'string' && value.length <= limit && !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(value))
-  return value.trim()
-}
-
 export function readTransfer(hash: string): Building {
   check(hash.startsWith(transferPrefix) && hash.length + page.length <= maxUrlLength)
   const encoded = hash.slice(transferPrefix.length)
@@ -57,16 +52,10 @@ export function readTransfer(hash: string): Building {
   function site(row: unknown) {
     check(Array.isArray(row) && row.length === 4)
     const [id, text, lng, lat] = row
-    check(typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id))
-    check(!seen.has(id))
-    seen.add(id)
-    const name = label(text, 100)
-    check(name && Number.isFinite(lng) && lng >= mapExtent.west && lng <= mapExtent.east &&
-      Number.isFinite(lat) && lat >= mapExtent.south && lat <= mapExtent.north)
-    return { id, name, point: point(lng, lat), source: 'qr_import' as const, createdAt: now, updatedAt: now }
+    return { ...importPin(id, text, lng, lat, seen), source: 'qr_import' as const, createdAt: now, updatedAt: now }
   }
   return {
-    ...site(data[0]), address: label(data[1], 160), clients: '',
+    ...site(data[0]), address: importLabel(data[1], 160), clients: '',
     entrances: data[2].map((row: unknown) => ({ ...site(row), notes: '' })),
   }
 }
