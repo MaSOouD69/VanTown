@@ -31,3 +31,10 @@ Bulk data gathering, filters, shared records and wider rollout remain deferred.
 Every task includes documentation, relevant tests, a dedicated branch,
 Conventional Commit, PR and validation before merge. No provider, paid service,
 or future migration is approved merely by appearing in this roadmap.
+
+## Offline field research
+
+[LM-015 Downtown lanes](lane_inventory.md) maps the City's interior lane
+segments, holds ambiguous boundary cases and supports comparison with local
+LM-014 evidence. Scope ends at an offline field checklist. Building matching,
+access verification and integration with the live demo remain separate work.
