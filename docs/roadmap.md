@@ -7,7 +7,8 @@ map (LM-007) next. Start with the team's 20 Downtown buildings and manually
 pin their entrances. The list can grow. LM-004 through LM-006 are on hold.
 The owner then selected foreground device location, an HTTPS phone pilot,
 QR transfer for one building and manual backup of the full set of pins.
-After v0.2.0, LM-009 tests the existing map at 3 to 5 familiar buildings.
+In LM-009, the owner saved five buildings on a phone using v0.2.0 and
+successfully restored all five on a laptop.
 Bulk data gathering, filters, shared records and wider rollout remain deferred.
 
 | Phase | Task | Acceptance boundary |

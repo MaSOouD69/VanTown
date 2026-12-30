@@ -2,13 +2,14 @@
 
 ## LM-009 — Mobile field trial
 
-**Ready for the private trial.** Branch `codex/lm-009-mobile-field-trial`
-starts at [v0.2.0](https://github.com/MaSOouD69/VanTown/releases/tag/v0.2.0)
-(`8021b29`). Use the existing [live map](https://masooud69.github.io/VanTown/).
+**Owner confirmed the five-building trial and approved the merge.**
+[PR #13](https://github.com/MaSOouD69/VanTown/pull/13) documents the workflow
+tested on [v0.2.0](https://github.com/MaSOouD69/VanTown/releases/tag/v0.2.0)
+(`8021b29`).
 
 - [x] Prepare the [driver checklist and blank scorecard](field_trial.md).
   Define [privacy checks and correction review](data_collection.md#review-a-trial-correction).
-  Keep the trial photo-free and store no field results in the repository.
+  Keep photos, completed scorecards, backups and site details private.
 - [x] Rehearse at 390 x 844 in an isolated browser directory with the same
   app files as production. Add one synthetic building and two doors, search
   by door, show the pin, edit one door, close and reopen the tab, and find
@@ -16,11 +17,13 @@ starts at [v0.2.0](https://github.com/MaSOouD69/VanTown/releases/tag/v0.2.0)
   This exercise checks the UI only.
 - [x] Pass 91 Python and 39 frontend tests, database and dependency checks,
   TypeScript, both builds and both package checks. No app or schema change.
-- [ ] Try 3 to 5 distinct Downtown buildings on a phone. Record first attempts
-  for search, door match and reopening. Gather one driver improvement request.
-- [ ] Have the owner review privacy, resolve or assign discrepancies and
-  retest accepted corrections. Confirm the anonymized totals and remaining
-  issues before closing LM-009. Keep site-level evidence private.
+- [x] The owner saved five buildings and their entrances on a phone,
+  downloaded a backup and confirmed that all five restored successfully
+  on a laptop. The owner reported no problems.
+
+The trial confirms the phone-to-laptop workflow. First-attempt scores,
+individual door accuracy and the outcome of any private review were not
+reported. All pins remain unverified browser drafts.
 
 ## VC-003 — LoadMap v0.2.0
 
