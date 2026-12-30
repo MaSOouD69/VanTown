@@ -1,7 +1,7 @@
 # Architecture and decisions
 
-The first map supports manual drafts in one browser. The data pipeline
-below is separate and remains paused after the first Bronze acquisition.
+The first map supports manual drafts in one browser. The City data pipeline
+is separate. LM-014 adds an offline review before any database import.
 
 ## System boundary
 
@@ -9,6 +9,7 @@ below is separate and remains paused after the first Bronze acquisition.
 flowchart LR
     A[Open data and field evidence] --> B[Bronze: original sources]
     B --> C[Python validation and standardization]
+    C --> H[Local field review only]
     C --> D[Silver: normalized SQLite]
     D --> E[Human verification and publication review]
     E --> F[Gold: approved GeoJSON and JSON]
@@ -18,7 +19,10 @@ flowchart LR
 LM-001 implements the directory boundaries, SQLite schema, initialization,
 validation, tests, and documentation. LM-003 adds a [single sample capture
 and offline verification](../data/bronze/README.md). It has no database
-writes. Transformation, review tooling and public exports remain planned.
+writes. The [LM-014 review](loading_inventory.md) also stops before SQLite.
+Its local HTML includes the existing Leaflet library and selected City fields.
+There is no link to browser drafts, the app build or the publication pipeline.
+Canonical imports and public exports remain planned.
 
 ## ADR-001: static first, no application server
 
@@ -58,8 +62,8 @@ Use GeoPandas to transform into EPSG:26910 for local lengths, proximity, or buff
 Never measure metres directly from degree coordinates. Full shape validation uses
 Shapely; range, finiteness, dimensionality, and zero-length lines are also checked.
 The [LM-002 study area](source_inventory.md#downtown-study-area) defines the
-reference polygon and handling of boundary cases. The spatial filter and
-positional-accuracy checks remain future work.
+reference polygon and handling of boundary cases. LM-014 checks it for the
+local inventory. Database-wide study-area and accuracy checks remain future work.
 
 ## ADR-004: evidence and unknown values
 

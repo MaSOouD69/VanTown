@@ -12,6 +12,9 @@ including generated public candidates. Do not force-add them to Git.
 
 LM-003 captured a [local Bronze sample](bronze/README.md) of five City meter
 records. They have not been imported into SQLite or approved for publication.
+The separate [LM-014 review](../docs/loading_inventory.md) keeps its original
+City responses in `bronze/lm-014/` and offline review files in `silver/lm-014/`.
+Keep both folders out of Git, the app build and Pages.
 
 These folders are not encryption or access controls. Use appropriate local
 permissions and backups. A synced workspace may sync ignored files too; review

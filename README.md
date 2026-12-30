@@ -139,11 +139,12 @@ from OpenStreetMap. Confirm the actual entrance separately before saving a pin.
 
 ## Separate data tools
 
-Python and SQLite are optional for using the map. The five City meter records
-in [local Bronze storage](data/bronze/README.md) remain separate and Git-ignored.
-The [source inventory](docs/source_inventory.md) explains why meter points
-cannot establish loading-zone extents or access. The database still contains
-zero real records. Silver transformation and publication of records remain on hold.
+Python and SQLite are optional for using the map. The [Downtown loading
+review](docs/loading_inventory.md) uses public City records to shortlist blocks
+for field checks. Open the locally generated `data/silver/lm-014/review.html`
+offline. All access is unknown. The review and the earlier [five-meter
+sample](data/bronze/README.md) stay out of the app, SQLite and Git.
+The [source inventory](docs/source_inventory.md) covers study limits and licensing.
 See the [HTTPS release and rollback guide](docs/architecture.md#adr-010--https-phone-pilot).
 
 Use Python **3.13** (the tested baseline) with SQLite **3.38+** and JSON support.
@@ -213,24 +214,30 @@ VanTown/
 │   ├── architecture.md
 │   ├── data_dictionary.md
 │   ├── data_collection.md
+│   ├── loading_inventory.md
 │   ├── source_inventory.md
 │   ├── roadmap.md
 │   └── tasks.md
 ├── loadmap/
 │   ├── __init__.py
 │   ├── db.py
+│   ├── loading_review.py
 │   ├── schema.sql
 │   └── validation.py
 ├── scripts/
 │   ├── __init__.py
 │   ├── bronze_sample.py
 │   ├── init_db.py
+│   ├── loading_inventory.py
+│   ├── loading_map.html
+│   ├── loading_sources.py
 │   └── validate_db.py
 └── tests/
     ├── conftest.py
     ├── test_bronze_sample.py
     ├── test_database.py
     ├── test_environment.py
+    ├── test_loading_review.py
     ├── test_publication.py
     └── test_validation.py
 ```

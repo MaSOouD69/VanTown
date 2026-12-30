@@ -5,6 +5,10 @@ with an explicit `LOADING ZONE` restriction. They can help a reviewer
 find blocks to investigate. A meter point cannot establish the limits of a
 loading zone, a dock entrance, or permission to stop.
 
+The [LM-014 field checklist](loading_inventory.md) adds a separate capture
+of City ticket aggregates, meter records, streets and the Downtown boundary.
+The LM-002 findings and LM-003 sample selection below describe the earlier work.
+
 ## What the City publishes
 
 The [City of Vancouver catalogue][catalogue] and [VanMap][vanmap] searches

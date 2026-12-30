@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Downtown Vancouver · Loading review</title>
+<style>
+$css
+</style>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3b;--muted:#506571;--green:#00675b;--line:#d9e2e5;--orange:#bd4c19}
+body{margin:0;background:white;color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:0;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2084af;outline-offset:-3px}
+header,.brand,.bar,.key,.pair{display:flex;align-items:center;gap:10px}
+header{border-bottom:1px solid var(--line);padding:12px 22px;justify-content:space-between}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.6px}
+.brand span{font-size:12px;letter-spacing:1.1px;color:var(--green);border-left:1px solid var(--line);padding-left:14px;margin-left:4px}
+.info,#back{font-size:14px;color:var(--green);font-weight:650;padding:8px 0}
+main{display:grid;grid-template-columns:clamp(350px,31vw,440px) 1fr;min-height:0;flex:1}
+aside,#results{min-height:0;display:flex;flex-direction:column}
+aside{border-right:1px solid var(--line)}
+[hidden]{display:none!important}
+.intro,#detail{padding:20px 22px 14px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:25px;line-height:1.2;letter-spacing:-.8px}
+p{margin-top:8px;color:var(--muted);font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:17px 0 12px}
+.tabs button{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600}
+.tabs button:hover,.row:hover{background:#eff6f4}
+.tabs button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+input{width:100%;padding:10px 12px;border:1px solid #b8c9cd;border-radius:8px}
+.bar{justify-content:space-between;line-height:18px;font-size:12px;color:var(--muted);margin-top:10px}
+#list,#detail,dialog{overflow:auto}
+#list{border-top:1px solid var(--line);flex:1}
+.row{display:flex;width:100%;align-items:center;text-align:left;gap:12px;padding:13px 22px;border-bottom:1px solid #e5ecee}
+.row b{display:block;font-weight:650}
+.row small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.row:after{content:"›";margin-left:auto;font-size:23px;color:#537880}
+.rank{font-weight:700;color:var(--green);min-width:30px;text-align:center;background:#e3f3ed;padding:5px;border-radius:7px;font-size:13px}
+.stage{position:relative;isolation:isolate;min-height:0;background:#dbeaec}
+#map{height:100%;background:#dbeaec;z-index:0;font-family:inherit}
+.legend{position:absolute;top:15px;left:15px;background:white;border-radius:9px;box-shadow:0 2px 10px #233e5026;display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;font-weight:600;font-size:12px}
+.key{gap:6px}
+.key:before{content:"";height:10px;width:10px;border-radius:50%;background:#007367}
+.key.other:before{background:#6651a8}
+.key.line:before{height:0;width:19px;border-radius:0;background:none;border-top:4px dashed var(--orange)}
+.warning{position:absolute;bottom:14px;left:14px;right:54px;max-width:max-content;padding:7px 12px;font-weight:600;color:#68391d;background:#fff6de;border:1px solid #e8cd99;border-radius:7px;font-size:13px}
+#fit{position:absolute;top:15px;right:15px;font-weight:650;padding:10px 14px;box-shadow:0 2px 8px #233e5026;border-radius:8px;font-size:13px}
+.leaflet-control-zoom{margin-bottom:15px!important;margin-right:15px!important}
+.street{pointer-events:none;white-space:nowrap;font-size:11px;line-height:14px;font-weight:600;color:#516873;text-shadow:0 0 2px white,0 0 4px white,1px 1px 0 white}
+.street span{display:block;width:max-content;transform-origin:center}
+.tip{font:600 13px "Segoe UI",sans-serif;background:var(--ink);color:white;border:0;box-shadow:none;padding:7px 10px}
+.tip:before{display:none}
+#detail{flex:1}
+#back{margin-bottom:14px}
+h3{margin:18px 0 4px;font-size:16px}
+dl{margin:15px 0 0}
+.pair{justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+dt{color:var(--muted)}
+dd{font-weight:600;text-align:right;margin:0;max-width:64%;overflow-wrap:anywhere}
+#detail .row{padding-left:0;padding-right:0}
+dialog{border:none;border-radius:16px;max-width:min(92vw,580px);max-height:85dvh;padding:24px;color:inherit}
+dialog::backdrop{background:#13293788}
+dialog button{float:right;color:var(--green);font-weight:700;padding:4px}
+pre{white-space:pre-wrap;font-size:11px}
+a{color:var(--green)}
+@media(max-width:790px){
+  header{padding:6px 14px}.brand{font-size:17px}.brand span{font-size:10px;padding-left:9px;margin:0}
+  .info{font-size:13px}main{display:flex;flex-direction:column-reverse}
+  .stage{height:42%;min-height:170px}aside{flex:1;border-right:0}
+  .intro,#detail{padding:12px 15px 7px}.intro p{font-size:13px;margin-top:4px}
+  h1,h2{font-size:20px}.tabs{margin:9px 0 7px;gap:4px}.tabs button{padding:6px 10px;font-size:13px}
+  input{padding:7px 9px;font-size:16px}.row{padding:11px 15px}.bar{margin-top:5px}
+  .legend{left:7px;top:7px;max-width:calc(100% - 80px);font-size:11px;gap:6px 10px;padding:7px}
+  .key{gap:4px}#fit{right:7px;top:7px;padding:7px 9px;font-size:12px}.warning{font-size:11px;left:7px;bottom:6px;padding:4px 6px}
+  #back{margin-bottom:5px}.leaflet-control-zoom{margin-right:7px!important;margin-bottom:7px!important}
+}
+@media(max-height:670px){body{min-height:670px}}
+</style>
+<header>
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#00675b"/>
+      <path d="M5 11L12 8L20 11L27 8V23L20 26L12 23L5 26Z" fill="white"/>
+      <path d="M12 8V23L20 26V11Z" fill="#9bd5c4"/>
+      <path d="M16 19Q10 13 10 10A6 6 0 0 1 22 10Q22 13 16 19" fill="#ec6b36"/>
+      <circle cx="16" cy="10" r="2.4" fill="white"/>
+    </svg>LoadMap <span>FIELD REVIEW</span>
+  </div>
+  <button class="info" onclick="document.querySelector('dialog').showModal()">Sources &amp; limits</button>
+</header>
+<main>
+  <aside>
+    <div id="results">
+      <div class="intro">
+        <h1>Downtown Vancouver</h1>
+        <p id="explain"></p>
+        <div class="tabs" aria-label="Evidence filters"></div>
+        <input type="search" placeholder="Find a street, block or meter" aria-label="Search evidence">
+        <div class="bar"><span id="count" role="status"></span><span id="sort"></span></div>
+      </div>
+      <div id="list"></div>
+    </div>
+    <div id="detail" hidden>
+      <button id="back">← Back to list</button>
+      <div id="content"></div>
+    </div>
+  </aside>
+  <div class="stage">
+    <div id="map" aria-label="Downtown evidence map"></div>
+    <div class="legend">
+      <span class="key line">Ticket block</span>
+      <span class="key">CVLZ</span>
+      <span class="key other">Loading zone</span>
+    </div>
+    <button id="fit">Fit map</button>
+    <div class="warning">Unverified leads only · No permission to stop</div>
+  </div>
+</main>
+<dialog>
+  <button onclick="this.closest('dialog').close()">Close</button>
+  <h2>Reading the map</h2>
+  <p>Dashed lines are street centrelines for entire hundred-blocks. Neither a line nor a meter point tells you the curb side, signed limits, space count, hours, availability or right to stop.</p>
+  <h3>First checks</h3>
+  <p>These blocks have both ticket history and a nearby meter labelled CVLZ. A post must be within 20 m of a Downtown street centreline and at least 5 m closer to it than to the next block. This is a search hint. The two records may refer to different curbs or dates.</p>
+  <h3>City of Vancouver open data</h3>
+  <p><a href="https://opendata.vancouver.ca/explore/assets/parking-tickets/">Parking tickets</a> · January through September 2026. Issued commercial loading zone tickets only. Counts reflect enforcement activity. Only exact, fully interior street blocks appear. Warnings and voids are excluded.</p>
+  <p><a href="https://opendata.vancouver.ca/explore/assets/parking-meters/">Parking meters</a> · Points grouped by post and position. The City labels CVLZ and LOADING ZONE are distinct. CVLZ is retained as a source code. Neither is an access decision.</p>
+  <p><a href="https://opendata.vancouver.ca/explore/assets/public-streets/">Public streets</a> and <a href="https://opendata.vancouver.ca/explore/assets/local-area-boundary/">Local area boundary</a> · Downtown only. Roads crossing the boundary are omitted. Grey streets provide context. This review is incomplete and excludes private buildings.</p>
+  <p id="dates"></p>
+  <p>$notice <a href="https://opendata.vancouver.ca/pages/licence/">Licence</a></p>
+  <details><summary>Leaflet 1.9.4</summary><pre>$license</pre></details>
+</dialog>
+<script>$leaflet</script>
+<script type="application/json" id="evidence">$payload</script>
+<script>
+"use strict"
+const el = selector => document.querySelector(selector)
+const data = JSON.parse(el('#evidence').textContent)
+const {blocks,posts,streets,held} = data
+const primary = blocks.filter(b => b.nearby_cvlz_posts)
+const map = L.map('map',{zoomControl:false,attributionControl:false,zoomSnap:.25,maxZoom:20,minZoom:12})
+L.control.zoom({position:'bottomright'}).addTo(map)
+const outline = L.geoJSON(data.boundary,{color:'#71999d',weight:1.5,fillColor:'#f7f6f0',fillOpacity:1,interactive:false}).addTo(map)
+const streetLayer = L.geoJSON(Object.values(streets).flat(),{color:'#c7d0d1',weight:2,interactive:false}).addTo(map)
+const names = L.layerGroup().addTo(map)
+const evidence = L.featureGroup().addTo(map)
+function node(tag,txt,cls=''){
+  const n=document.createElement(tag)
+  n.textContent=txt
+  n.className=cls
+  return n
+}
+function title(s){
+  return s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase())
+}
+function drawNames(){
+  names.clearLayers()
+  const z=map.getZoom(), size=map.getSize()
+  streetLayer.setStyle({weight:z>16?5:2})
+  const used=[], seen=new Set()
+  const toPixel = xy=>map.latLngToContainerPoint([xy[1],xy[0]])
+  const choices=[]
+  for(const [key,features] of Object.entries(streets)){
+    const name=title(key.replace(/^[\d-]+ /,''))
+    for(const g of features){
+      for(const line of g.type==='LineString'?[g.coordinates]:g.coordinates){
+        const a=toPixel(line[0]), b=toPixel(line.at(-1))
+        const p=a.add(b).divideBy(2), length=a.distanceTo(b)
+        if(p.x<25||p.y<30||p.x>size.x-25||p.y>size.y-18||length<25)continue
+        choices.push({name,p,length,angle:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})
+      }
+    }
+  }
+  for(const {name,p,angle} of choices.sort((a,b)=>b.length-a.length)){
+    if(seen.has(name)||used.some(q=>q.distanceTo(p)<(z>16?78:94)))continue
+    seen.add(name);used.push(p)
+    const label=node('span',name)
+    const rotation=angle>90?angle-180:angle< -90?angle+180:angle
+    label.style.transform='translate(-50%, -50%) rotate('+rotation+'deg) translateY(-10px)'
+    const icon=L.divIcon({className:'street',html:label,iconSize:[0,0]})
+    L.marker(map.containerPointToLatLng(p),{icon,interactive:false,keyboard:false}).addTo(names)
+  }
+}
+map.on('moveend',drawNames)
+const modes=[
+  ['First checks',primary,'Ticket blocks with a nearby CVLZ meter. Check the signs and curb limits in person.'],
+  ['Ticket blocks',blocks,'Commercial loading tickets, Jan–Sep 2026. Lines show street centrelines. Curb limits are unknown.'],
+  ['Meter posts',posts,'Meter points grouped by post. CVLZ and LOADING ZONE are distinct City labels.'],
+  ['On hold',held,'These blocks could not be isolated inside Downtown. No location is plotted.']
+]
+const list=el('#list'), search=el('input'), results=el('#results'), detail=el('#detail')
+let mode=0, selected=null, savedScroll=0, trigger=null
+function displayName(r){
+  if(!r.post)return title(r.block)
+  return r.near_block?'Near '+title(r.near_block):'Meter post '+r.post
+}
+function row(r,rank){
+  const button=node('button','','row')
+  const text=node('span','')
+  const n=r.nearby_cvlz_posts
+  const sub=r.post?r.label+' · Post '+r.post+(r.flags?' · Check flags':''):
+    r.tickets+' issued'+(r.reason?' · '+r.reason:n?' · '+n+' nearby CVLZ '+(n===1?'post':'posts'):' tickets')
+  text.append(node('b',displayName(r)),node('small',sub))
+  if(rank)button.append(node('span',String(rank).padStart(2,'0'),'rank'))
+  button.append(text)
+  button.onclick=()=>inspect(r,button)
+  return button
+}
+function plot(r){
+  if(r.reason)return
+  const layer=r.post?L.circleMarker([r.latitude,r.longitude],{
+    radius:7,weight:2,color:'white',fillColor:r.label==='CVLZ'?'#007367':'#6651a8',fillOpacity:1
+  }):L.geoJSON(streets[r.block],{color:'#bd4c19',weight:6,dashArray:'8 6',lineCap:'round'})
+  layer.bindTooltip(node('span',displayName(r)+' · '+(r.post?r.label:r.tickets+' tickets')),{className:'tip'})
+  layer.on('click',()=>inspect(r))
+  layer.addTo(evidence)
+}
+function fit(){
+  const bounds=evidence.getBounds()
+  map.fitBounds(bounds.isValid()?bounds:outline.getBounds(),{
+    paddingTopLeft:[35,55],paddingBottomRight:[45,48],maxZoom:18,animate:false})
+}
+function related(r){
+  if(r.reason)return []
+  return r.post?blocks.filter(b=>b.block===r.near_block):posts.filter(p=>p.near_block===r.block)
+}
+function render(){
+  const [name,rows,description]=modes[mode]
+  el('#explain').textContent=description
+  const term=search.value.toLowerCase().trim()
+  const shown=rows.filter(r=>[r.block,r.near_block,r.label,r.meter_ids,r.post,r.reason,r.street_range]
+    .join(' ').toLowerCase().includes(term))
+  el('#count').textContent=shown.length+' of '+rows.length+' results'
+  el('#sort').textContent=mode<2?'Most tickets first':mode===2?'By post ID':'Excluded from map'
+  evidence.clearLayers()
+  list.replaceChildren()
+  for(const r of shown){
+    list.append(row(r,mode===0?rows.indexOf(r)+1:0))
+    plot(r)
+  }
+  if(mode===0){
+    const keys=new Set(shown.map(b=>b.block))
+    posts.filter(p=>keys.has(p.near_block)&&p.label==='CVLZ'&&!p.flags).forEach(plot)
+  }
+  if(!shown.length)list.append(node('p','No matches in this list. Try another filter.','intro'))
+  fit()
+}
+function inspect(r,button){
+  if(!selected){savedScroll=list.scrollTop;trigger=button}
+  selected=r
+  const content=el('#content'), fields=node('dl','')
+  content.replaceChildren(node('h2',displayName(r)),fields)
+  function add(k,v){
+    const line=node('div','','pair')
+    line.append(node('dt',k),node('dd',v));fields.append(line)
+  }
+  if(r.post){
+    add('City label',r.label);add('Post',r.post);add('Meter IDs',r.meter_ids)
+    add('Longitude',r.longitude.toFixed(6));add('Latitude',r.latitude.toFixed(6))
+    add('Nearest block',r.near_block?r.centreline_m+' m to centreline':'Unassigned')
+    if(r.flags)add('Review flags',r.flags)
+  }else{
+    add('Issued tickets',r.tickets)
+    if(r.reason){add('Held for review',r.reason);if(r.street_range)add('City street range',r.street_range)}
+    else{add('First ticket',r.first);add('Last ticket',r.last);add('Nearby CVLZ posts',r.nearby_cvlz_posts)}
+  }
+  add('Access','Unknown')
+  content.append(node('h3','Field check'),node('p',r.reason?'Resolve the block extent before mapping.':
+    'Check the actual signs, arrows, curb side, limits and vehicle conditions. Keep private notes separate.'))
+  const near=related(r)
+  if(near.length){
+    content.append(node('h3',r.post?'Nearby ticket block':'Nearby meter posts'),
+      node('p','Proximity only. Locations may describe different curbs.'))
+    near.forEach(item=>content.append(row(item)))
+  }
+  results.hidden=true;detail.hidden=false;detail.scrollTop=0
+  evidence.clearLayers()
+  ;[r,...near].sort((a,b)=>Number(!!a.post)-Number(!!b.post)).forEach(plot)
+  fit();el('#back').focus({preventScroll:true})
+}
+function back(){
+  selected=null;detail.hidden=true;results.hidden=false
+  render();list.scrollTop=savedScroll
+  const target=trigger?[...list.children].find(x=>x.textContent===trigger.textContent):search
+  if(target)target.focus({preventScroll:true})
+}
+function change(i){
+  mode=i;search.value=''
+  ;[...el('.tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===mode)))
+  render();list.scrollTop=0
+}
+modes.forEach(([label,rows],i)=>{
+  const b=node('button',label);b.append(node('b',rows.length));b.onclick=()=>change(i)
+  el('.tabs').append(b)
+})
+el('#dates').textContent='City updates · '+Object.entries(data.modified).map(([k,v])=>k+' '+v.slice(0,10)).join(' · ')
+el('#fit').onclick=fit
+el('#back').onclick=back
+search.oninput=()=>{render();list.scrollTop=0}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&selected&&!el('dialog').open)back()
+})
+change(0)
+</script>
+</html>
