@@ -28,6 +28,11 @@ Bulk data gathering, filters, shared records and wider rollout remain deferred.
 | 4: field validation | LM-013 Browser storage reliability | Identify the current directory, warn about blocked or stale storage, verify saves, show backup request time and test reopening the map |
 | 5: future | Unscheduled | Community contributions, backend/auth, PostgreSQL/PostGIS/Supabase, intelligent logistics only after demonstrated need and architectural approval |
 
+The [LM-016 commercial building review](building_inventory.md) is a separate
+offline field list. It compares City address records with Downtown lanes,
+meter posts and historical outlines. Verification of delivery entrances,
+changes to the team's directory and app integration remain separate decisions.
+
 Every task includes documentation, relevant tests, a dedicated branch,
 Conventional Commit, PR and validation before merge. No provider, paid service,
 or future migration is approved merely by appearing in this roadmap.

@@ -137,6 +137,14 @@ LoadMap keeps the current reading in memory only. It creates no pins or
 route history. Centring on you requests tiles for the surrounding area
 from OpenStreetMap. Confirm the actual entrance separately before saving a pin.
 
+## Offline commercial building review
+
+The [LM-016 research guide](docs/building_inventory.md) explains how to
+open the local map, inspect the 20-address shortlist and search nearby
+commercial addresses. This review uses City records and the earlier lane
+and meter research. All loading access remains unknown. The map has no
+connection to saved buildings, the database or either published site.
+
 ## Separate data tools
 
 Python and SQLite are optional for using the map. The five City meter records

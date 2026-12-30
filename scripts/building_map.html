@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Downtown buildings · LoadMap research</title>
+<style>$css</style>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e3c;--line:#dae3ea;--muted:#4d6374;--blue:#175aba;--teal:#006e62}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;font:15px/1.43 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+button,input{font:inherit;color:inherit}
+button{border:0;background:white;cursor:pointer;font-weight:600;padding:8px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #00837f;outline-offset:-3px}
+header,.brand,.stats,.tools,.key,.row,.end,.line{display:flex;align-items:center;gap:10px}
+header,.stats,.tools,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:10px 18px}
+.brand{font-size:20px;letter-spacing:-.6px;font-weight:720}
+.brand span{border-left:1px solid #bbcbd6;padding-left:14px;margin-left:4px;font-size:12px;color:var(--teal);letter-spacing:1.2px}
+#sources,#back,a{color:var(--teal);font-size:14px}
+main{display:grid;grid-template-columns:clamp(375px,32vw,450px) 1fr;flex:1;min-height:0}
+aside,#results{display:flex;flex-direction:column;min-height:0}
+aside{border-right:1px solid var(--line)}
+[hidden]{display:none!important}
+.intro,#detail,.tools{padding:18px 20px 14px}
+h1,h2,h3,p,dl{margin:0}
+h1,h2{font-size:25px;letter-spacing:-.8px;line-height:1.25}
+h3{font-size:16px;margin-top:18px}
+p{font-size:14px;color:var(--muted);margin-top:5px}
+#search{width:100%;padding:10px 12px;margin-top:16px;border:1px solid #b4c5d1;border-radius:9px}
+.stats{color:var(--muted);font-size:12px;margin-top:11px}
+#list,#detail,dialog{overflow:auto}
+#list{border-top:1px solid var(--line);flex:1}
+.row{padding:14px 20px;width:100%;text-align:left;border-bottom:1px solid var(--line)}
+.row:hover,#fit:hover{background:#eff7ff}
+.row b,.row small{display:block}
+.row b{font-size:15px;letter-spacing:-.2px}
+.row small{font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
+.row .length{margin-left:auto;color:var(--blue);white-space:nowrap;font-size:13px}
+.row:after{content:"›";font-size:21px;color:#708899}
+#detail{flex:1;padding-top:9px}
+#back{padding-left:0;margin-bottom:8px}
+.line{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:600;text-align:right}
+.stage{position:relative;isolation:isolate;min-height:0;background:#dceef3}
+#map{height:100%;background:#dceef3;z-index:0;font-family:inherit}
+.legend,#fit{position:absolute;top:14px;left:14px;padding:10px 13px;background:white;border-radius:10px;box-shadow:0 2px 12px #14394e24;font-size:13px;font-weight:600}
+.legend,.legend div{display:flex;gap:12px;flex-wrap:wrap}
+.legend{max-width:calc(100% - 118px);pointer-events:none}
+.key{gap:6px}
+.key:before{content:"";width:20px;height:4px;border-radius:3px;background:#216ece}
+.street:before{background:#b5c5ce;height:3px}
+#fit{left:auto;right:14px;color:var(--blue)}
+.warning{position:absolute;bottom:14px;left:14px;max-width:calc(100% - 75px);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;color:#71390c;background:#fff6e3;border:1px solid #e6cc9d;pointer-events:none}
+.street-name{white-space:nowrap;pointer-events:none;font-weight:500;color:#435867;text-shadow:0 0 3px white,0 0 3px white,1px 1px white}
+.street-name span{display:block;width:max-content}
+.leaflet-control-zoom{margin-right:14px!important;margin-bottom:14px!important}
+dialog{border:0;border-radius:16px;max-width:min(94vw,560px);max-height:85dvh;color:inherit;padding:24px;box-shadow:0 10px 40px #0e2f4044}
+dialog::backdrop{background:#112a3f70}
+dialog button{float:right;color:var(--teal)}
+pre{white-space:pre-wrap;font-size:12px}
+details{margin-top:12px;font-size:14px}
+@media(max-width:790px){
+ header{padding:6px 12px}.brand{gap:6px;font-size:17px}.brand span{font-size:10px;padding-left:8px;letter-spacing:.6px}
+ #sources{font-size:13px;padding-inline:2px}
+ main{display:flex;flex-direction:column-reverse}.stage{height:44%;min-height:175px}aside{flex:1;border-right:0}
+ .intro,#detail{padding:12px 15px 9px}.tools{padding:8px 15px}
+ h1,h2{font-size:21px}#search{padding:8px 10px;font-size:16px;margin-top:10px}.stats{margin-top:7px}
+ .row{padding:11px 15px}.legend,#fit{top:9px;left:9px;font-size:11px;padding:7px 9px}
+ .legend,.legend div{gap:5px 10px}.legend{max-width:calc(100% - 90px)}
+ #fit{right:9px;left:auto}.key{gap:4px}.warning{bottom:9px;left:9px;font-size:11px;padding:5px 8px}
+ .leaflet-control-zoom{margin-right:9px!important;margin-bottom:9px!important}
+ #back{margin:0;padding-top:0}.end{margin:8px 0}.line{padding:7px 0}
+}
+@media(max-height:580px){body{min-height:580px}}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:16px 0 10px}
+.tabs button{border:1px solid #c9d7df;color:#425967;border-radius:9px;font-size:12px;padding:8px 2px}
+.tabs b{display:block;font-size:20px;line-height:1.15;color:var(--ink)}
+.tabs button[aria-pressed="true"]{background:var(--teal);color:white;border-color:var(--teal)}
+.tabs button[aria-pressed="true"] b{color:white}
+.tabs button:hover{box-shadow:inset 0 0 0 2px #80b8b1}
+#search,select{font:inherit;font-size:14px;padding:9px 10px;border:1px solid #b4c5d1;border-radius:8px;background:white;color:var(--ink);width:100%;margin:0}
+select{margin-top:7px}
+.row{padding:13px 19px;gap:11px}
+.row:after{margin-left:auto}
+.row .rank,.pin{display:grid;place-items:center;background:#d9f3ec;color:#07564f;font-size:13px;font-weight:700;border-radius:50%;min-width:31px;height:31px}
+.pin{background:#006c60;border:2px solid white;color:white;box-shadow:0 2px 5px #153b4255}
+.pin.group{background:#163d54;box-shadow:0 0 0 2px #7cabc4,0 2px 6px #153b4255}
+.row .note{font-size:12px;color:var(--teal);font-weight:550}
+.key.address:before{width:11px;height:11px;background:var(--teal);border-radius:50%}
+.key.post:before{height:10px;width:10px;border-radius:50%;background:#8050ae}
+.key.old:before{height:10px;width:15px;border:1px solid #b87a23;background:#ffe2aa}
+.key.ticket:before{height:0;border-top:3px dashed #c7551e;background:none}
+.legend{max-width:calc(100% - 115px)}
+.legend,.legend div{gap:6px 13px}
+.line{gap:10px}
+#content dd{max-width:68%}
+.context{display:flex;align-items:center;gap:7px;padding:12px 19px;font-size:14px;font-weight:600;border-top:1px solid var(--line)}
+.context input{width:17px;height:17px;accent-color:var(--teal);margin:0}
+h3{margin:16px 0 4px}
+@media(max-width:790px){
+ .stage{height:41%;min-height:185px}
+ .tabs{margin:9px 0 8px}.tabs b{font-size:16px}.tabs button{padding:4px 1px}
+ #search,select{font-size:16px;padding:6px 9px}
+ .row{padding:10px 14px}.stats{margin-top:6px}
+ .context{padding:9px 14px}
+ .legend{max-width:calc(100% - 92px);gap:5px 9px}
+}
+</style>
+<header>
+  <div class="brand">
+    <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#006e62"/>
+      <path d="M5 11L12 8L20 11L27 8V23L20 26L12 23L5 26Z" fill="white"/>
+      <path d="M12 8V23M20 11V26" stroke="#8bcbbb" stroke-width="1.6"/>
+    </svg>LoadMap <span>RESEARCH</span>
+  </div>
+  <button id="sources">Sources &amp; limits</button>
+</header>
+<main>
+ <aside>
+  <div id="results">
+   <div class="intro">
+    <h1>Commercial buildings</h1>
+    <p id="summary"></p>
+    <div class="tabs" aria-label="Review lists"></div>
+    <input type="search" id="search" aria-label="Search by address" placeholder="Search by address">
+    <select id="category" aria-label="Business activity"><option value="">All business activities</option></select>
+    <div class="stats"><span id="count" role="status"></span><span id="order"></span></div>
+   </div>
+   <div id="list"></div>
+  </div>
+  <div id="detail" hidden>
+    <button id="back">← Back to results</button>
+    <div id="content"></div>
+  </div>
+  <label class="context"><input type="checkbox" id="tickets">Show historical ticket blocks</label>
+ </aside>
+ <div class="stage">
+  <div id="map" aria-label="Commercial address map of Downtown Vancouver"></div>
+  <div class="legend">
+    <span class="key address">Address</span><span class="key">Lane</span><span class="key post">Meter post</span>
+    <span class="key old" id="shape" hidden>2015 outline</span>
+    <span class="key ticket" id="ticketKey" hidden>Ticket block</span>
+  </div>
+  <button id="fit">Fit map</button>
+  <div class="warning">Address points only · Loading access unknown</div>
+ </div>
+</main>
+<dialog id="info">
+ <button id="close">Close</button>
+ <h2>How to read this map</h2>
+ <p>Each dot is a City property address with selected commercial licence activity. A building may have several addresses or a mix of commercial and residential uses. Verify its current use and delivery entrance in person.</p>
+ <h3>Choosing the shortlist</h3>
+ <p id="rules"></p>
+ <p>Tap a dark circle marked × to zoom in on nearby addresses. Each number in a green circle is a shortlist rank.</p>
+ <p>One address per historical outline ID appears on the shortlist. Higher selected licence counts come first. Ties favour the smaller maximum distance to the two features, then the address. Licence counts do not establish tenant counts or delivery demand.</p>
+ <p>Distances are straight lines from the address point. A nearby meter or lane may serve a different property. CVLZ and LOADING ZONE are separate City labels. Neither confirms a legal loading spot, clearance or hours.</p>
+ <h3>City of Vancouver data</h3>
+ <p><a href="https://opendata.vancouver.ca/explore/assets/business-licences/">2026 business licences</a> · <a href="https://opendata.vancouver.ca/explore/assets/property-addresses/">Primary property addresses</a> · <a href="https://opendata.vancouver.ca/explore/assets/building-footprints-2015/">2015 footprints</a></p>
+ <p id="dates"></p>
+ <p>Earlier research supplies the <a href="https://opendata.vancouver.ca/explore/assets/local-area-boundary/">Downtown boundary</a>, <a href="https://opendata.vancouver.ca/explore/assets/public-streets/">street labels</a>, <a href="https://opendata.vancouver.ca/explore/assets/lanes/">lanes</a>, <a href="https://opendata.vancouver.ca/explore/assets/parking-meters/">meter posts</a> without review flags and <a href="https://opendata.vancouver.ca/explore/assets/parking-tickets/">issued commercial loading tickets</a> from January to September 2026. The dashed lines show entire blocks for context only.</p>
+ <p>$notice <a href="https://opendata.vancouver.ca/pages/licence/">Licence</a></p>
+ <details><summary>Leaflet 1.9.4</summary><pre>$license</pre></details>
+</dialog>
+<script>$js</script>
+<script type="application/json" id="model">$data</script>
+<script>
+"use strict"
+const el=id=>document.getElementById(id)
+const data=JSON.parse(el('model').textContent)
+const {rows,counts,radius,modified}=data
+const {streets,lanes,meters,blocks,boundary}=data.layers
+const node=(tag,text,cls='')=>{
+  const n=document.createElement(tag)
+  n.textContent=text
+  n.className=cls
+  return n
+}
+const title=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase())
+const toLatLng=xy=>[xy[1],xy[0]]
+el('summary').textContent='Downtown · Within '+radius+' m of a lane or meter post'
+el('rules').textContent='All nearby includes addresses within '+radius+' m of either feature. Both nearby requires both. The shortlist also requires a matching 2015 outline. These outlines are historical and can cross multiple parcels.'
+el('dates').textContent='Licence records updated '+modified['business-licences'].slice(0,10)+
+  ' · Addresses '+modified['property-addresses'].slice(0,10)+'. Only exact matches to one primary address appear.'
+el('sources').onclick=()=>el('info').showModal()
+el('close').onclick=()=>el('info').close()
+const map=L.map('map',{attributionControl:false,zoomControl:false,minZoom:12,maxZoom:21,zoomSnap:0.25})
+L.control.zoom({position:'bottomright'}).addTo(map)
+const outline=L.geoJSON(boundary,{color:'#7295a3',weight:1.5,fillColor:'#f8faf8',fillOpacity:1,interactive:false}).addTo(map)
+const roads=L.geoJSON(streets.map(r=>r.geometry),{color:'#c4d0d9',weight:2,interactive:false}).addTo(map)
+const names=L.layerGroup().addTo(map)
+const hints=L.featureGroup().addTo(map)
+const points=L.featureGroup().addTo(map)
+function labelStreets(){
+  names.clearLayers()
+  const size=map.getSize(), z=map.getZoom(), choices=[], taken=[], seen=new Set()
+  roads.setStyle({weight:z>17?6:z>15?4:2})
+  for(const r of streets){
+    const g=r.geometry
+    for(const path of g.type==='LineString'?[g.coordinates]:g.coordinates){
+      const a=map.latLngToContainerPoint(toLatLng(path[0])), b=map.latLngToContainerPoint(toLatLng(path.at(-1)))
+      const p=a.add(b).divideBy(2), len=a.distanceTo(b)
+      if(len<30||p.x<20||p.y<30||p.x>size.x-20||p.y>size.y-18)continue
+      choices.push({name:r.name,p,len,angle:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})
+    }
+  }
+  for(const {name,p,angle} of choices.sort((a,b)=>b.len-a.len)){
+    if(seen.has(name)||taken.some(q=>q.distanceTo(p)<(z>16?80:94)))continue
+    seen.add(name)
+    taken.push(p)
+    const span=node('span',title(name))
+    const angleDeg=angle>90?angle-180:angle< -90?angle+180:angle
+    span.style.transform='translate(-50%,-50%) rotate('+angleDeg+'deg) translateY(-10px)'
+    const icon=L.divIcon({className:'street-name',html:span,iconSize:[0,0]})
+    L.marker(map.containerPointToLatLng(p),{icon,interactive:false,keyboard:false}).addTo(names)
+  }
+}
+map.on('moveend',labelStreets)
+
+const postIndex=new Map(meters.map(m=>[m.id,m]))
+const laneIndex=new Map(lanes.map(l=>[l.id,l]))
+const ticketLayer=L.geoJSON(blocks.map(b=>b.geometry),{
+  color:'#c7551e',dashArray:'6 6',weight:3,interactive:false
+})
+el('tickets').onchange=()=>{
+  el('ticketKey').hidden=!el('tickets').checked
+  if(el('tickets').checked){
+    ticketLayer.addTo(map)
+    hints.bringToFront()
+    points.bringToFront()
+  }else ticketLayer.remove()
+}
+const modes=[
+  ['Shortlist',rows.filter(r=>r.rank)],
+  ['Both nearby',rows.filter(r=>r.lane&&r.meter)],
+  ['All nearby',rows]
+]
+const list=el('list'), search=el('search'), category=el('category')
+let mode=counts.shortlist?0:2,selected=null,scroll=0,origin=null
+let visible=[]
+function fit(){
+  const bounds=L.latLngBounds(visible.map(r=>toLatLng(r.point.coordinates)))
+  if(selected)bounds.extend(hints.getBounds())
+  map.fitBounds(bounds.isValid()?bounds:outline.getBounds(),{
+    paddingTopLeft:[40,76],paddingBottomRight:[55,54],maxZoom:18.5,animate:false})
+}
+function plot(matches){
+  points.clearLayers()
+  hints.clearLayers()
+  const footprint=selected?.outline
+  el('shape').hidden=!footprint
+  if(footprint)L.geoJSON(footprint,{
+    color:'#ad7524',weight:2,fillColor:'#ffc462',fillOpacity:0.42,interactive:false
+  }).addTo(hints)
+  const refs=field=>new Set(matches.filter(r=>r[field]).map(r=>r[field].id))
+  for(const id of refs('lane')){
+    const l=laneIndex.get(id)
+    L.geoJSON(l.geometry,{color:'#216ece',weight:selected?5:3,opacity:selected?1:0.78})
+      .bindTooltip(node('span','Lane · '+title(l.label))).addTo(hints)
+  }
+  for(const id of refs('meter')){
+    const m=postIndex.get(id)
+    L.circleMarker(toLatLng(m.geometry.coordinates),{
+      radius:selected?8:5,color:'white',weight:1.5,fillColor:'#8050ae',fillOpacity:1
+    }).bindTooltip(node('span',m.label+' · Meter post')).addTo(hints)
+  }
+  visible=matches
+  fit()
+  drawPoints()
+}
+function drawPoints(){
+  points.clearLayers()
+  const groups=[]
+  for(const r of visible){
+    const xy=toLatLng(r.point.coordinates), pixel=map.latLngToLayerPoint(xy)
+    const near=mode===0&&!selected&&map.getZoom()<map.getMaxZoom()
+      ?groups.find(g=>g.pixel.distanceTo(pixel)<36):null
+    if(near)near.items.push(r)
+    else groups.push({xy,pixel,items:[r]})
+  }
+  for(const {xy,items} of groups){
+    if(items.length>1){
+      const message='Zoom to '+items.length+' addresses'
+      const icon=L.divIcon({className:'numbered',html:node('span','×'+items.length,'pin group'),iconSize:[31,31]})
+      L.marker(xy,{icon,title:message,alt:message,zIndexOffset:9999})
+        .on('click',()=>map.setView(xy,Math.min(map.getMaxZoom(),map.getZoom()+2),{animate:false}))
+        .addTo(points)
+      continue
+    }
+    const r=items[0]
+    let marker
+    if(r.rank&&(mode===0||selected)){
+      const icon=L.divIcon({className:'numbered',html:node('span',r.rank,'pin'),iconSize:[31,31]})
+      marker=L.marker(xy,{icon,keyboard:false,zIndexOffset:9999,title:title(r.address)})
+    }else{
+      marker=L.circleMarker(xy,{radius:selected?10:6,weight:1.6,color:'white',fillColor:'#006c60',fillOpacity:1})
+    }
+    marker.bindTooltip(node('span',title(r.address)))
+    marker.on('click',()=>inspect(r))
+    marker.addTo(points)
+  }
+}
+map.on('zoomend',drawPoints)
+function distance(ref){return ref.metres+' m'}
+function row(r){
+  const b=node('button','','row'), text=node('span','')
+  b.id='addr-'+rows.indexOf(r)
+  if(r.rank)b.append(node('span',r.rank,'rank'))
+  const uses=Object.keys(r.uses)
+  const summary=uses.slice(0,2).join(' · ')+(uses.length>2?' +'+(uses.length-2):'')
+  const nearby=[]
+  if(r.lane)nearby.push('Lane '+distance(r.lane))
+  if(r.meter)nearby.push('Post '+distance(r.meter))
+  text.append(node('b',title(r.address)),node('small',summary),
+    node('small',nearby.join(' · '),'note'))
+  b.append(text)
+  b.onclick=()=>inspect(r)
+  return b
+}
+function render(){
+  const term=search.value.trim().replace(/\s+/g,' ').toUpperCase()
+  const matches=modes[mode][1].filter(r=>r.address.includes(term)&&(!category.value||r.uses[category.value]))
+  if(mode!==0)matches.sort((a,b)=>a.address.localeCompare(b.address,'en',{numeric:true}))
+  el('count').textContent=matches.length+' of '+modes[mode][1].length+' addresses'
+  el('order').textContent=mode?'By civic number':'By licence count'
+  list.replaceChildren(...matches.map(row))
+  if(!matches.length)list.append(node('p','No matching addresses in this list. Try All nearby or clear the filters.','intro'))
+  list.scrollTop=0
+  plot(matches)
+}
+function inspect(r){
+  if(selected)return
+  selected=r
+  scroll=list.scrollTop
+  origin=el('addr-'+rows.indexOf(r))
+  const content=el('content'), fields=node('dl','')
+  content.replaceChildren(node('h2',title(r.address)),
+    node('p',(r.rank?'Shortlist #'+r.rank+' · ':'')+'City property address'))
+  function add(k,v){
+    const pair=node('div','','line')
+    pair.append(node('dt',k),node('dd',v))
+    fields.append(pair)
+  }
+  const absent='None within '+radius+' m'
+  add('Nearest lane',r.lane?title(r.lane.label)+' · '+distance(r.lane):absent)
+  add('Meter post',r.meter?r.meter.label+' · '+distance(r.meter):absent)
+  add('2015 outline',r.outline?'Parcel match':'No clear match')
+  add('Loading access','Unknown')
+  content.append(fields,node('h3',r.licences+' selected licence'+(r.licences===1?'':'s')+' in 2026'),
+    node('p',Object.entries(r.uses).map(([k,v])=>k+' ('+v+')').join(' · ')),
+    node('h3','Check in person'),
+    node('p','Confirm the current building, delivery door, lane signs and vehicle restrictions. Distances are straight lines from the address point.'))
+  el('results').hidden=true
+  el('detail').hidden=false
+  el('detail').scrollTop=0
+  plot([r])
+  el('back').focus({preventScroll:true})
+}
+function back(){
+  selected=null
+  el('results').hidden=false
+  el('detail').hidden=true
+  render()
+  list.scrollTop=scroll
+  const previous=el(origin.id)
+  if(previous){
+    previous.focus({preventScroll:true})
+    previous.scrollIntoView({block:'nearest'})
+  }
+}
+function switchMode(i){
+  mode=i
+  document.querySelectorAll('.tabs button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)))
+  render()
+}
+modes.forEach(([name,items],i)=>{
+  const button=node('button',name)
+  button.prepend(node('b',items.length))
+  button.onclick=()=>switchMode(i)
+  document.querySelector('.tabs').append(button)
+})
+for(const name of [...new Set(rows.flatMap(r=>Object.keys(r.uses)))].sort()){
+  category.append(new Option(name,name))
+}
+el('fit').onclick=fit
+el('back').onclick=back
+search.oninput=render
+category.onchange=render
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&selected&&!el('info').open)back()
+})
+switchMode(mode)
+el('tickets').onchange()
+</script>
+</html>
