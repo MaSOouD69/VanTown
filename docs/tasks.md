@@ -1,5 +1,27 @@
 # Project task tracker
 
+## LM-009 — Mobile field trial
+
+**Ready for the private trial.** Branch `codex/lm-009-mobile-field-trial`
+starts at [v0.2.0](https://github.com/MaSOouD69/VanTown/releases/tag/v0.2.0)
+(`8021b29`). Use the existing [live map](https://masooud69.github.io/VanTown/).
+
+- [x] Prepare the [driver checklist and blank scorecard](field_trial.md).
+  Define [privacy checks and correction review](data_collection.md#review-a-trial-correction).
+  Keep the trial photo-free and store no field results in the repository.
+- [x] Rehearse at 390 x 844 in an isolated browser directory with the same
+  app files as production. Add one synthetic building and two doors, search
+  by door, show the pin, edit one door, close and reopen the tab, and find
+  the revised label alongside the unchanged door. Remove all synthetic pins.
+  This exercise checks the UI only.
+- [x] Pass 91 Python and 39 frontend tests, database and dependency checks,
+  TypeScript, both builds and both package checks. No app or schema change.
+- [ ] Try 3 to 5 distinct Downtown buildings on a phone. Record first attempts
+  for search, door match and reopening. Gather one driver improvement request.
+- [ ] Have the owner review privacy, resolve or assign discrepancies and
+  retest accepted corrections. Confirm the anonymized totals and remaining
+  issues before closing LM-009. Keep site-level evidence private.
+
 ## VC-003 — LoadMap v0.2.0
 
 Branch `codex/vc-003-release-0-2-0` starts at `4ffeb8e`. The

@@ -19,6 +19,10 @@ Use [Send to phone](#send-to-phone) to copy one saved building and its
 entrances from another browser. No directory or location history is
 published. Use nonconfidential test entries.
 
+For the private v0.2.0 trial, follow the [driver checklist](docs/field_trial.md)
+at 3 to 5 familiar Downtown buildings. Keep completed sheets and backup files
+private.
+
 ## Start the map
 
 For local development, use Node.js 22.12+ on the Node 22 line (tested with 22.23.2) and npm.
