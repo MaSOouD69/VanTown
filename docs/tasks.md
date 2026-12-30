@@ -218,6 +218,29 @@ branch at `c60f579` while PR #2 is open. Retarget to `main` after LM-002 lands.
 On hold by owner request. Prioritize known Downtown buildings and entrances.
 Public data work can resume separately after the team supplies its locations.
 
+## LM-016 — Commercial buildings near lanes and loading evidence
+
+**Offline map ready for review.** See the [method and field guide](building_inventory.md)
+and [branch checks](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-016-commercial-buildings).
+This branch starts at `170de40`. It reads the earlier City research files
+locally, leaving both earlier branches and maps intact.
+
+- [x] Preserve the December 30, 2026 UTC City sample with checksums, selected
+  licence fields, property addresses and historical 2015 outlines.
+- [x] Check all 254 mapped address points and licence counts and independently
+  recalculate distances to lanes and meter posts. Of 31 addresses within 50 m
+  of both features, 26 match 20 historical outline IDs. Shortlist one per ID.
+- [x] Verify the standalone map file against the tested HTML. Exercise map
+  and list selection, category and address filters, empty results, ticket
+  context, grouped pins and a simulated 390 × 844 browser layout.
+- [x] Pass 115 Python tests including 24 new synthetic cases, 39 frontend
+  tests, database and dependency checks, TypeScript and both web packages.
+  Verify previous research file hashes and keep all datasets out of Git.
+- [ ] Owner review and merge decision. Building use, actual delivery
+  entrances and loading permissions still need field verification.
+
+No application changes, personal building access, imports or Pages deployment.
+
 ## LM-007 — First working map
 
 Implemented on `codex/lm-007-driver-map`. [PR #4](https://github.com/MaSOouD69/VanTown/pull/4)
