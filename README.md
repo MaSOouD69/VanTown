@@ -189,6 +189,14 @@ To check an existing LM-003 capture offline, run
 `python -m scripts.bronze_sample verify` with the project interpreter. A
 fresh clone has no sample. Setup and tests do not contact the City.
 
+### Offline lane review
+
+The [Downtown lane inventory](docs/lane_inventory.md) generates a searchable
+local map at `data/silver/lm-015/review.html`. Select a lane to see its
+approximate length and nearby streets. A matching LM-014 capture enables
+the optional loading evidence overlay. Commercial access remains unknown.
+This tool is independent of saved buildings, SQLite and both web builds.
+
 ## Repository layout
 
 ```text

@@ -25,6 +25,26 @@ The trial confirms the phone-to-laptop workflow. First-attempt scores,
 individual door accuracy and the outcome of any private review were not
 reported. All pins remain unverified browser drafts.
 
+## LM-015 — Downtown lanes
+
+**Offline map ready for review.** See the [lane guide](lane_inventory.md)
+and [branch checks](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-015-downtown-lanes).
+The branch starts from `170de40` independently of the open LM-014 review.
+
+- [x] Verify the City capture and Downtown polygon. Of 406 lane segments
+  in the query window, map 143 (about 14.6 km), hold two boundary cases
+  and exclude 261 outside Downtown. Commercial access remains unknown.
+- [x] Build a local searchable map, CSV, original line geometry and audit.
+  Check all 143 geometries and preserve every LM-014 file. Include the
+  matching loading evidence in the local map with visibility off by default.
+- [x] Test search, selection, wider tap targets, endpoint details, holds,
+  the overlay, sources and the independent lane-only view in a browser.
+  Check the 390 × 844 layout. This is a simulated phone screen.
+- [x] Pass 109 Python tests including 18 synthetic lane cases, 39 frontend
+  tests, database and dependency checks, TypeScript and both builds and
+  package checks. No changes to the app, private records or Pages.
+- [ ] Owner review and merge decision. Field verification remains open.
+
 ## VC-003 — LoadMap v0.2.0
 
 Branch `codex/vc-003-release-0-2-0` starts at `4ffeb8e`. The
