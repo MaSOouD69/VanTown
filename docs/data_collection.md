@@ -25,7 +25,43 @@ Do not infer curb geometry or access from a nearby meter or address.
    explicitly supports another state. Source authority is evidence, not permission
    to disclose all fields or a guarantee of current street conditions.
 
-## Manual field observations (future collection task)
+## Review a trial correction
+
+Use the [LM-009 driver guide](field_trial.md) for a small private trial of
+v0.2.0. Keep the scorecard and the key linking stop codes to buildings
+separate. Use a private, unsynced location outside the repository. The
+project workspace may sync to cloud storage. If no suitable storage is
+available, use paper and keep it with the owner.
+
+1. **Record the discrepancy.** Keep the first score. In a separate private
+   log, record the stop code, door reference, observation time with Vancouver
+   offset, source (direct sight or driver report), expected and observed
+   behaviour, uncertainty and proposed change. Separate a confusing control
+   from a misplaced pin. Leave an unconfirmed door or access rule unknown.
+2. **Check privacy.** Take no photos and collect no access instructions,
+   codes, personal details or client names for this trial. If someone offers
+   an existing image, keep it out of the trial and flag it for the separate
+   rights and privacy review below. Do not attach evidence to a PR or issue.
+3. **Decide.** The owner compares the report with direct observation or
+   independent confirmation. Log the review date, reviewer role, reason and
+   outcome (accept, reject or revisit). For a conflict or weak evidence,
+   leave the pin unchanged and assign a recheck. Track app issues separately.
+4. **Retest.** For an accepted pin correction, back up the directory. Open
+   the exact building or entrance, tap **Edit**, adjust the label or pin
+   and **Save changes**. Reopen, search and check that the intended door
+   changed and other doors stayed intact. Record the retest separately,
+   including any failure, and save a fresh backup. Restore adds missing
+   pins and cannot undo edits. Other browser copies need their own review.
+
+The owner closes the trial after 3 to 5 distinct building attempts, a
+privacy check and a decision or assigned follow-up for each problem.
+Review the three sets of counts against the number of stops. Keep skipped
+checks explicit. Ask which step cost the most effort and what was missing.
+Only share anonymized totals and general feedback. After review, dispose of
+unneeded private notes and the code key. The trial changes no canonical
+records, verifies no access rights and authorizes no publication.
+
+## Manual field observations
 
 Record observation time (with original time-zone context), a source/evidence
 reference, location/entrance geometry and its accuracy, visible sign wording,
@@ -62,5 +98,6 @@ can wait in private Bronze notes until the location is reliably identified.
 - Record correction/withdrawal evidence and withdraw outdated records. A static
   release needs regeneration to remove previously published information.
 
-LM-001 implements schema gates and tests only. No permission evaluator, data-entry
-UI, promotion service, export command, or photo-processing tool exists yet.
+LM-001 implements schema gates and tests only. The map edits browser drafts.
+There is no field observation entry screen for the database, permission
+evaluator, promotion service, public export command or photo-processing tool.

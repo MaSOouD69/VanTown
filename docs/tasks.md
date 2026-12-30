@@ -1,5 +1,30 @@
 # Project task tracker
 
+## LM-009 — Mobile field trial
+
+**Owner confirmed the five-building trial and approved the merge.**
+[PR #13](https://github.com/MaSOouD69/VanTown/pull/13) documents the workflow
+tested on [v0.2.0](https://github.com/MaSOouD69/VanTown/releases/tag/v0.2.0)
+(`8021b29`).
+
+- [x] Prepare the [driver checklist and blank scorecard](field_trial.md).
+  Define [privacy checks and correction review](data_collection.md#review-a-trial-correction).
+  Keep photos, completed scorecards, backups and site details private.
+- [x] Rehearse at 390 x 844 in an isolated browser directory with the same
+  app files as production. Add one synthetic building and two doors, search
+  by door, show the pin, edit one door, close and reopen the tab, and find
+  the revised label alongside the unchanged door. Remove all synthetic pins.
+  This exercise checks the UI only.
+- [x] Pass 91 Python and 39 frontend tests, database and dependency checks,
+  TypeScript, both builds and both package checks. No app or schema change.
+- [x] The owner saved five buildings and their entrances on a phone,
+  downloaded a backup and confirmed that all five restored successfully
+  on a laptop. The owner reported no problems.
+
+The trial confirms the phone-to-laptop workflow. First-attempt scores,
+individual door accuracy and the outcome of any private review were not
+reported. All pins remain unverified browser drafts.
+
 ## VC-003 — LoadMap v0.2.0
 
 Branch `codex/vc-003-release-0-2-0` starts at `4ffeb8e`. The
