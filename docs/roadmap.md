@@ -9,7 +9,8 @@ The owner then selected foreground device location, an HTTPS phone pilot,
 QR transfer for one building and manual backup of the full set of pins.
 In LM-009, the owner saved five buildings on a phone using v0.2.0 and
 successfully restored all five on a laptop.
-Bulk data gathering, filters, shared records and wider rollout remain deferred.
+LM-014 uses City records for a separate Downtown field checklist.
+App integration, shared records and wider rollout remain deferred.
 
 | Phase | Task | Acceptance boundary |
 | --- | --- | --- |
@@ -26,6 +27,7 @@ Bulk data gathering, filters, shared records and wider rollout remain deferred.
 | 4: field validation | LM-011 Send to phone | Copy one building and its entrance pins by QR with confirmation. Keep clients and driver notes on the original device. No automatic sync |
 | 4: field validation | LM-012 Backup and restore | Download all building and entrance pins in one file. Review before adding missing pins. Preserve edits, exclude clients, notes and GPS, and test on a phone in Preview |
 | 4: field validation | LM-013 Browser storage reliability | Identify the current directory, warn about blocked or stale storage, verify saves, show backup request time and test reopening the map |
+| 4: field validation | [LM-014 Downtown loading inventory](loading_inventory.md) | Compare City meter labels and issued tickets within Downtown, shortlist blocks for sign checks and review evidence on an offline map. No access inference, app import or publication |
 | 5: future | Unscheduled | Community contributions, backend/auth, PostgreSQL/PostGIS/Supabase, intelligent logistics only after demonstrated need and architectural approval |
 
 Every task includes documentation, relevant tests, a dedicated branch,

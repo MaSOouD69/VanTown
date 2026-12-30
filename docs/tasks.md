@@ -1,5 +1,27 @@
 # Project task tracker
 
+## LM-014 — Downtown loading inventory
+
+**Local review ready.** See the [field checklist and method](loading_inventory.md)
+and [branch checks](https://github.com/MaSOouD69/VanTown/actions/workflows/ci.yml?query=branch%3Acodex%2Flm-014-downtown-loading-inventory).
+
+- [x] Preserve and verify the 2026-12-30 UTC City capture separately from
+  LM-003. Limit the map to the Downtown planning area.
+- [x] Compare meter posts with Jan–Sep 2026 issued ticket aggregates. Keep
+  28 first checks within 88 ticket blocks, 56 posts and five holds. All
+  leads remain unverified with unknown access.
+- [x] Build an offline review map, CSVs, evidence geometry and source audit.
+  Exercise search, filters, map selection, related records and holds in a
+  desktop browser and check the 390 × 844 layout. Verify file hashes,
+  shortlist membership and the original LM-003 capture.
+- [x] Pass 113 Python tests including 22 new synthetic cases, 39 app tests,
+  database and dependency checks, TypeScript, both builds and package checks.
+- [ ] Owner review of the offline checklist and merge decision. Check signs
+  and resolve ambiguous evidence separately before relying on any lead.
+
+No app changes, Pages deployment, private building access, database import
+or publication. The generated review stays out of Git and both web builds.
+
 ## LM-009 — Mobile field trial
 
 **Owner confirmed the five-building trial and approved the merge.**
@@ -314,7 +336,7 @@ records the Python checks. Backup and automatic sync remain separate work.
 
 - No verified loading records, database import, exporter or shared directory.
 - No automatic observation promotion, comprehensive audit trail, holiday/exception
-  evaluator, live availability, study-area validation or source freshness checks.
+  evaluator, live availability, database-wide study-area validation or source freshness checks.
 - Public views require human evidence/privacy review; they do not verify licenses,
   public text, actual photo sanitization, asset existence, or accuracy.
 - Direct dependencies are pinned; transitive versions are not fully locked.
