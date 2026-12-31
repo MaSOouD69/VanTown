@@ -22,6 +22,7 @@ Bulk data gathering, filters, shared records and wider rollout remain deferred.
 | 3: map | LM-007 First working map | React/TypeScript/Vite, Leaflet, mobile layout, manual building and entrance pins, local search, browser storage, attribution and error handling |
 | 3: map | LM-008 Filters and GPS | Opt-in live position, accuracy, stop and recovery controls. Loading-type and status filters remain deferred |
 | 4: field validation | [LM-009 Mobile collection workflow](field_trial.md) | Private trial at 3 to 5 Downtown buildings. Check search, door accuracy and reopening. Review privacy, corrections and driver feedback |
+| 4: field validation | [LM-018 Driver checks](driver_checks.md) | Use the separate LM-017 shortlist to check 20 addresses, entrances, lanes and signs. Keep reports private and review evidence before any further action. Fieldwork pending. |
 | 4: release | LM-010 Accessibility, testing and Pages deployment | HTTPS pilot deployed with an empty directory and documented rollback. Owner confirmed phone GPS. Full accessibility review remains open |
 | 4: field validation | LM-011 Send to phone | Copy one building and its entrance pins by QR with confirmation. Keep clients and driver notes on the original device. No automatic sync |
 | 4: field validation | LM-012 Backup and restore | Download all building and entrance pins in one file. Review before adding missing pins. Preserve edits, exclude clients, notes and GPS, and test on a phone in Preview |

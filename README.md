@@ -257,6 +257,14 @@ Read the [architecture decisions](docs/architecture.md),
 [data dictionary](docs/data_dictionary.md), [collection protocol](docs/data_collection.md),
 [roadmap](docs/roadmap.md), and [task tracker](docs/tasks.md).
 
+## Offline driver checks
+
+Open the local `data/silver/lm-018/review.html` to check the 20 shortlisted
+addresses with a driver or print a blank sheet. The [field guide](docs/driver_checks.md)
+explains the four questions, private browser history and separate owner review.
+The tool keeps all loading rights unknown. It leaves the live map, Preview,
+saved pins and database unchanged.
+
 ## Development and validation
 
 Follow [GitHub Flow with controlled releases](AGENTS.md#github-flow-with-controlled-releases).
