@@ -43,6 +43,27 @@ tracks the annotated tag, production Pages commit, checks and rollback steps.
 Only remove task branches whose tips are included in `main`. Keep `main`,
 `gh-pages`, release tags and any unmerged work.
 
+## LM-017 — Combined Downtown research map
+
+Branch `codex/lm-017-research-map` starts at `170de40`. The
+[offline review guide](research_map.md) covers the map and its local inputs.
+
+- [x] Join the three earlier research packs without changing them. Validate
+  hashes, links, study area, geometry, attribution and totals. Keep access
+  unknown and omit private, held and unresolved records.
+- [x] Build a local map with seven switches. Start with the 20-address
+  shortlist. Allow all 254 addresses, 143 lanes, 56 posts, 88 ticket blocks
+  and 211 historical parcel shapes. Keep streets as optional context.
+- [x] Exercise layer switches, search, filters, related records, selection
+  clearing and reset in a desktop browser. Check grouped pins, selection,
+  Show all and reset at 390 × 844. Match the tested HTML digest to the
+  generated file. No physical phone test or deployment.
+- [x] Pass 125 Python and 39 frontend tests, database and dependency checks,
+  TypeScript, both builds and both Pages package checks. Verify that neither
+  package includes the research files.
+- [ ] Owner review of the local map. Keep the pull request in draft.
+  Field verification, database import and publication remain out of scope.
+
 ## LM-013 — Browser storage reliability
 
 Branch `codex/lm-013-browser-storage` starts at `23bf337`. The owner found

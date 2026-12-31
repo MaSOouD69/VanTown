@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Downtown Vancouver · LoadMap research</title>
+<style>$css</style>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f3e;--muted:#4e6473;--teal:#00685c;--pale:#e1f4ef;--line:#dce5ea}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0;font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;font-weight:600;border:0;background:white;padding:8px}
+button:hover{background:#eff8f6}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #058b91;outline-offset:-3px}
+button:disabled{color:#70818c;cursor:default;background:none}
+[hidden]{display:none!important}
+header,.brand,.actions,nav,.toggle,.row,.pair,.toolbar,.mode,.detailTitle,.top{display:flex;align-items:center;gap:10px}
+header,.pair,.toolbar,.top,.detailTitle{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:10px 20px}
+.brand{font-weight:720;font-size:20px;letter-spacing:-.6px}
+.brand span{border-left:1px solid #bacad2;padding-left:14px;margin-left:4px;font-size:12px;letter-spacing:1.2px;color:var(--teal)}
+.actions{gap:16px;font-size:14px}
+.actions span{font-size:12px;background:var(--pale);color:var(--teal);padding:4px 9px;border-radius:6px;font-weight:600}
+.actions button,a,.toolbar button,#back{color:var(--teal)}
+main{display:grid;grid-template-columns:clamp(360px,31vw,426px) 1fr;flex:1;min-height:0}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
+h1,h2,h3,p,dl{margin:0}
+h1,h2{font-size:23px;letter-spacing:-.65px;line-height:1.25}
+h3{font-size:16px;margin:18px 0 3px}
+p{margin-top:6px;color:var(--muted);font-size:14px}
+.top{padding:18px 20px 10px}
+nav{padding:0 20px;gap:12px;border-bottom:1px solid var(--line)}
+nav button{padding:10px 5px 11px;font-size:14px;color:var(--muted);border-bottom:3px solid transparent}
+nav button[aria-pressed="true"]{border-bottom-color:var(--teal);color:var(--teal)}
+#total{font-size:12px;padding:2px 6px;background:#e9f1f3;border-radius:5px}
+#layers,#details,#list,dialog{overflow:auto}
+#layers,#details,#browse{min-height:0;flex:1}
+#layers{padding:0 20px 8px}
+.toolbar{padding:10px 0 6px}
+.toolbar button{padding:5px 0;font-size:13px}
+.toolbar button:hover{text-decoration:underline;background:white}
+.mode{gap:16px}
+.toggle{cursor:pointer;font-weight:600;min-height:47px}
+.toggle>span:nth-child(2){flex:1}
+.count{font-weight:500;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.layer{border-bottom:1px solid var(--line)}
+.layer:last-child{border-bottom:none}
+.toggle input{appearance:none;background:#a6b7c1;width:38px;height:22px;border-radius:14px;cursor:pointer;position:relative;margin:0 1px 0 4px;flex:none}
+.toggle input:before{content:"";width:16px;height:16px;background:white;border-radius:50%;position:absolute;top:3px;left:3px;box-shadow:0 1px 3px #16364d48}
+.toggle input:checked{background:var(--teal)}
+.toggle input:checked:before{left:19px}
+.toggle input:focus-visible{outline-offset:3px}
+.key{display:grid;place-items:center;width:22px;flex:none}
+.key:before{content:"";display:block}
+.addresses:before{width:13px;height:13px;border-radius:50%;background:#006456;border:2px solid white;box-shadow:0 0 0 1px #006456}
+.lanes:before,.streets:before{width:21px;height:4px;border-radius:5px;background:#216ece;transform:rotate(-20deg)}
+.streets:before{background:#aec0cb}
+.tickets:before{width:21px;border-top:4px dashed #c04d14;transform:rotate(-20deg)}
+.cvlz:before,.general:before{width:12px;height:12px;background:#119667}
+.general:before{background:#8650af}
+.outlines:before{width:16px;height:13px;border:1.5px solid #b07626;background:#ffe0a9}
+select,input[type=search]{background:white;border:1px solid #c0cfd6;border-radius:8px;padding:8px 10px;font-size:14px;min-width:0;width:100%}
+.layer select{width:calc(100% - 32px);margin:0 0 11px 32px;padding:6px 8px;color:#23465a}
+.layer select:disabled{background:#f4f6f7;color:#72828d}
+#layers p{font-size:13px;margin:13px 0}
+#browse{display:flex;flex-direction:column}
+.filters{padding:15px 19px 10px;border-bottom:1px solid var(--line)}
+.filters .mode{gap:6px;margin:7px 0}
+.filters #kind{flex:1.1}
+.filters #activity{flex:1}
+#matches,.muted{font-size:13px;color:var(--muted)}
+.row{width:100%;border-bottom:1px solid var(--line);padding:12px 19px;text-align:left;line-height:1.38}
+.row b,.row small{display:block;overflow-wrap:anywhere}
+.row small{font-size:13px;color:var(--muted);font-weight:400;margin-top:3px}
+.row:after{content:"›";margin-left:auto;color:#6a8291;font-size:20px}
+.empty{padding:10px 20px}
+#details{padding:9px 20px 20px}
+#back{padding:7px 0}
+#details .mode{margin:8px 0;gap:7px;color:var(--muted);font-size:13px;font-weight:600}
+.pair{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:600;max-width:65%;text-align:right;overflow-wrap:anywhere}
+#details .row{padding:10px 0;font-size:14px}
+#details .alert{background:#fff4dd;padding:8px;font-size:13px;color:#77430c;border-radius:7px}
+#focus{font-size:13px;color:var(--teal)}
+.stage{position:relative;isolation:isolate;min-height:0;background:#dceef3}
+#map{height:100%;background:#dceef3;z-index:0;font-family:inherit}
+#fit,.warning{position:absolute;border-radius:9px;box-shadow:0 2px 12px #14394e24;font-size:13px;font-weight:600}
+#fit{right:15px;top:14px;color:#164b62;display:flex;gap:6px;align-items:center;padding:10px 13px}
+.warning{background:#fff6e3;color:#71390c;left:14px;bottom:14px;padding:7px 11px;pointer-events:none;border:1px solid #e6cc9d;max-width:calc(100% - 74px)}
+.street-name{white-space:nowrap;pointer-events:none;font-weight:500;color:#465e6b;text-shadow:0 0 3px white,0 0 3px white,1px 1px white}
+.street-name span{display:block;width:max-content}
+.pin,.endpoint{display:grid;place-items:center;height:30px;width:30px;font-weight:700;font-size:13px;color:white;border:2px solid white;border-radius:50%;background:#006456;box-shadow:0 2px 6px #16374f55}
+.symbol .key{height:22px}
+.symbol .key:before{box-shadow:0 0 0 1.5px white,0 1px 5px #192b3866}
+.selectedPost .key:before{box-shadow:0 0 0 2px white,0 0 0 4px #172d40}
+.pin.small{height:19px;width:19px;font-size:10px;border-width:1px}
+.group{background:#163d54;box-shadow:0 0 0 2px #8ab3cc,0 2px 5px #153b4255}
+.chosen{box-shadow:0 0 0 3px #172d40,0 2px 5px #153b4255}
+.endpoint{background:#175aba;height:25px;width:25px}
+.leaflet-control-zoom{margin-right:14px!important;margin-bottom:14px!important}
+dialog{border:0;border-radius:16px;max-width:min(94vw,590px);max-height:85dvh;color:inherit;padding:22px;box-shadow:0 10px 40px #0e2f4044}
+dialog::backdrop{background:#112a3f70}
+dialog button{float:right;color:var(--teal)}
+pre{white-space:pre-wrap;font-size:12px}
+details{margin-top:12px;font-size:14px}
+@media(max-width:780px){
+ header{padding:6px 12px}.brand{gap:6px;font-size:17px}.brand span{font-size:10px;padding-left:8px;letter-spacing:.6px}
+ .actions button{font-size:13px;padding-inline:2px}.actions span{display:none}
+ main{display:flex;flex-direction:column-reverse}.stage{height:40%;min-height:164px}aside{flex:1;border-right:0}
+ .top{padding:11px 15px 2px}h1,h2{font-size:20px}
+ nav{padding:0 15px}nav button{padding:7px 3px}
+ #layers,#details{padding-inline:15px}
+ .toolbar{padding:4px 0 0}.toggle{min-height:41px;font-size:14px}
+ .layer select{padding:5px 7px;margin-bottom:7px}
+ .filters{padding:10px 14px 7px}.filters select,.filters input{font-size:16px;padding:7px}
+ .row{padding:10px 14px}
+ #fit{top:9px;right:9px;padding:7px 9px;font-size:12px}
+ .warning{left:9px;bottom:9px;padding:5px 8px;font-size:11px}
+ .leaflet-control-zoom{margin-right:9px!important;margin-bottom:9px!important}
+ #back{padding:0}#details .mode{margin:6px 0}.pair{padding:7px 0}
+}
+@media(max-height:545px){body{min-height:545px}}
+</style>
+<header>
+  <div class="brand">
+    <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#006e62"/>
+      <path d="M5 11L12 8L20 11L27 8V23L20 26L12 23L5 26Z" fill="white"/>
+      <path d="M12 8V23M20 11V26" stroke="#8bcbbb" stroke-width="1.6"/>
+    </svg>LoadMap <span>RESEARCH</span>
+  </div>
+  <div class="actions"><span>Offline map</span><button id="sources">Sources &amp; limits</button></div>
+</header>
+<main>
+ <aside>
+  <div class="top"><h1>Downtown Vancouver</h1></div>
+  <nav aria-label="Research view">
+   <button id="layersTab" aria-controls="layers">Layers</button>
+   <button id="browseTab" aria-controls="browse">Browse <span id="total"></span></button>
+   <button id="detailsTab" aria-controls="details" disabled>Details</button>
+  </nav>
+  <div id="layers">
+   <div class="toolbar">
+    <div class="mode"><button id="all">Show all</button><button id="none">Hide all</button></div>
+    <button id="reset">Reset view</button>
+   </div>
+   <div id="switches"></div>
+   <p id="hint" role="status"></p>
+  </div>
+  <div id="browse" hidden>
+   <div class="filters">
+    <input type="search" id="search" aria-label="Search visible layers" placeholder="Find an address, street or meter ID">
+    <div class="mode">
+     <select id="kind" aria-label="Browse layer"></select>
+     <select id="activity" aria-label="Business activity"><option value="">All activities</option></select>
+    </div>
+    <div id="matches" role="status"></div>
+   </div>
+   <div id="list"></div>
+  </div>
+  <div id="details" hidden>
+   <div class="detailTitle"><button id="back">← Back</button><button id="focus">Centre on map</button></div>
+   <div id="content"></div>
+  </div>
+ </aside>
+ <div class="stage">
+  <div id="map" aria-label="Downtown Vancouver research map"></div>
+  <button id="fit"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+   <path d="M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10" fill="none" stroke="currentColor" stroke-width="1.7"/>
+  </svg>Fit map</button>
+  <div class="warning">Research only · Loading access unknown</div>
+ </div>
+</main>
+<dialog id="info">
+ <button id="close">Close</button>
+ <h2>Reading the map</h2>
+ <p>Choose layers and subsets, then use Browse to search visible records. Tap a dark × circle to separate nearby addresses. Green numbers show shortlist ranks. Tap an item for evidence and related records.</p>
+ <h3>Commercial addresses</h3>
+ <p>Selected 2026 <a href="https://opendata.vancouver.ca/explore/assets/business-licences/">business licences</a> match one <a href="https://opendata.vancouver.ca/explore/assets/property-addresses/">primary address</a> within 50 m of a lane or unflagged meter post. Both nearby requires both features. The shortlist favours more licence records and keeps one address per matching <a href="https://opendata.vancouver.ca/explore/assets/building-footprints-2015/">2015 outline</a>. Historical shapes may be split across parcels and may have changed.</p>
+ <h3>Lanes and curb evidence</h3>
+ <p>Blue lines show approximate <a href="https://opendata.vancouver.ca/explore/assets/lanes/">lane centrelines</a>. A and B identify the ends of a selected segment. The travel direction is unknown. Squares show the City's two distinct <a href="https://opendata.vancouver.ca/explore/assets/parking-meters/">meter labels</a>. CVLZ is retained as a source code.</p>
+ <p>Orange dashes represent whole blocks with <a href="https://opendata.vancouver.ca/explore/assets/parking-tickets/">issued commercial loading tickets</a> from January through September 2026. First checks also have a nearby unflagged CVLZ post. Each block counts once. Grey lines show <a href="https://opendata.vancouver.ca/explore/assets/public-streets/">streets</a> within the City's <a href="https://opendata.vancouver.ca/explore/assets/local-area-boundary/">Downtown area</a>.</p>
+ <p id="held"></p>
+ <h3>Before relying on a location</h3>
+ <p>Distances are straight lines. Check the actual entrance, signs, curb limits, hours, vehicle restrictions and clearance on site. This offline map contains no private buildings from your directory and gives no permission to stop.</p>
+ <p>$notice <a href="https://opendata.vancouver.ca/pages/licence/">City of Vancouver licence</a></p>
+ <details><summary>Leaflet 1.9.4</summary><pre>$license</pre></details>
+</dialog>
+<script>$js</script>
+<script type="application/json" id="model">$data</script>
+<script>
+"use strict"
+const el=id=>document.getElementById(id)
+const {items,streets,boundary,counts,held}=JSON.parse(el('model').textContent)
+const byId=new Map(items.map(r=>[r.id,r]))
+const node=(tag,text,cls='')=>{
+  const n=document.createElement(tag)
+  n.textContent=text
+  n.className=cls
+  return n
+}
+const title=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase())
+const xy=coords=>[coords[1],coords[0]]
+const numbered=(cls,text,size)=>L.divIcon({className:'symbol',html:node('span',text,cls),iconSize:[size,size]})
+const labels={addresses:'Building addresses',lanes:'Lanes',cvlz:'CVLZ posts',general:'Loading zone posts',
+              tickets:'Ticket blocks',outlines:'2015 outlines',streets:'Streets & names'}
+const subsets={
+  addresses:[['Shortlist',counts.shortlist,r=>r.rank],['Both nearby',counts.both,r=>r.lane&&r.post],
+             ['All nearby',counts.addresses,()=>true]],
+  tickets:[['All blocks',counts.tickets,()=>true],['First checks',counts.first_checks,r=>r.nearby]]
+}
+const defaults=['addresses','lanes','cvlz','general','streets']
+const checks={},filters={},totals={}
+const enabled=k=>checks[k].checked
+const current=r=>!filters[r.kind]||subsets[r.kind][filters[r.kind].selectedIndex][2](r)
+const map=L.map('map',{attributionControl:false,zoomControl:false,minZoom:12,maxZoom:21,zoomSnap:0.25})
+L.control.zoom({position:'bottomright'}).addTo(map)
+const area=L.geoJSON(boundary,{color:'#7295a3',weight:1.5,fillColor:'#f8faf8',fillOpacity:1,interactive:false}).addTo(map)
+const roads=L.geoJSON(streets.map(r=>r.geometry),{color:'#c4d0d9',weight:2,interactive:false})
+const names=L.layerGroup().addTo(map)
+const marks=L.layerGroup().addTo(map)
+const emphasis=L.featureGroup().addTo(map)
+let visible=[],activeIds=new Set(),selected=null,tab='layers',returnTo='layers',drawn=[]
+const list=el('list'),search=el('search'),kind=el('kind'),activity=el('activity')
+function updateTab(next){
+  tab=next
+  for(const id of ['layers','browse','details']){
+    el(id).hidden=next!==id
+    el(id+'Tab').setAttribute('aria-pressed',String(id===next))
+  }
+  el('detailsTab').disabled=!selected
+}
+function glyph(key){return node('span','','key '+key)}
+function addSwitch(key,label){
+  const box=node('div','','layer'),toggle=node('label','','toggle')
+  const input=checks[key]=document.createElement('input')
+  input.type='checkbox'
+  input.checked=defaults.includes(key)
+  input.setAttribute('aria-label',label)
+  input.onchange=refresh
+  totals[key]=node('span',counts[key],'count')
+  toggle.append(glyph(key),node('span',label),totals[key],input)
+  box.append(toggle)
+  if(subsets[key]){
+    const filter=filters[key]=document.createElement('select')
+    filter.setAttribute('aria-label',label+' subset')
+    for(const [name,n] of subsets[key])filter.append(new Option(name+' · '+n,name))
+    filter.onchange=refresh
+    box.append(filter)
+  }
+  el('switches').append(box)
+}
+for(const [key,label] of Object.entries(labels))addSwitch(key,label)
+for(const name of [...new Set(items.flatMap(r=>Object.keys(r.uses||{})))].sort()){
+  activity.append(new Option(name,name))
+}
+el('held').textContent='Held for review · '+held.blocks+' ticket blocks, '+held.lanes+
+  ' lane segments and '+held.addresses.toLocaleString('en-CA')+' unresolved addresses.'
+el('sources').onclick=()=>el('info').showModal()
+el('close').onclick=()=>el('info').close()
+function labelStreets(){
+  names.clearLayers()
+  if(!enabled("streets")||!map.getZoom())return
+  const size=map.getSize(), z=map.getZoom(), choices=[], taken=[], seen=new Set()
+  roads.setStyle({weight:z>17?6:z>15?4:2})
+  for(const r of streets){
+    const g=r.geometry
+    for(const path of g.type==='LineString'?[g.coordinates]:g.coordinates){
+      const a=map.latLngToContainerPoint(xy(path[0])), b=map.latLngToContainerPoint(xy(path.at(-1)))
+      const p=a.add(b).divideBy(2), len=a.distanceTo(b)
+      if(len<30||p.x<20||p.y<30||p.x>size.x-20||p.y>size.y-18)continue
+      choices.push({name:r.name,p,len,angle:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})
+    }
+  }
+  for(const {name,p,angle} of choices.sort((a,b)=>b.len-a.len)){
+    if(seen.has(name)||taken.some(q=>q.distanceTo(p)<(z>16?80:94)))continue
+    seen.add(name)
+    taken.push(p)
+    const span=node('span',title(name))
+    const angleDeg=angle>90?angle-180:angle< -90?angle+180:angle
+    span.style.transform='translate(-50%,-50%) rotate('+angleDeg+'deg) translateY(-10px)'
+    const icon=L.divIcon({className:'street-name',html:span,iconSize:[0,0]})
+    L.marker(map.containerPointToLatLng(p),{icon,interactive:false,keyboard:false}).addTo(names)
+  }
+}
+map.on('moveend',labelStreets)
+
+function describe(r){
+  switch(r.kind){
+    case 'addresses':return (r.rank?'#'+r.rank+' · ':'')+Object.keys(r.uses).join(' · ')
+    case 'lanes':return 'Lane · '+r.length+' m · Row '+r.row
+    case 'tickets':return r.tickets+' issued tickets'+(r.nearby?' · First checks':'')
+    case 'outlines':return '2015 outline · Historical only'
+    default:return r.label+(r.block?' · Near '+title(r.block):'')+(r.flags?' · Check flags':'')
+  }
+}
+function interactive(layer,r){
+  layer.bindTooltip(node('span',title(r.name)+' · '+labels[r.kind]))
+  layer.on('click',()=>inspect(r))
+  return layer
+}
+const styles={
+  outlines:{weight:1.4,color:'#b47b29',fillColor:'#ffd189',fillOpacity:0.46},
+  tickets:{color:'#c04d14',weight:4,dashArray:'7 6'},
+  lanes:{color:'#216ece',weight:3.5}
+}
+const vectors=new Map()
+for(const r of items){
+  if(styles[r.kind])vectors.set(r.id,interactive(L.geoJSON(r.geometry,styles[r.kind]),r))
+  if(r.kind==='general'||r.kind==='cvlz'){
+    const icon=L.divIcon({className:'symbol',html:glyph(r.kind),iconSize:[22,22]})
+    const pin=L.marker(xy(r.geometry.coordinates),{icon,keyboard:false,title:r.name})
+    vectors.set(r.id,interactive(pin,r))
+  }
+}
+const network=L.layerGroup().addTo(map)
+function redraw(){
+  network.clearLayers()
+  roads.remove()
+  if(enabled('streets'))roads.addTo(map)
+  for(const key of ['outlines','tickets','lanes','general','cvlz']){
+    const layer=visible.filter(r=>r.kind===key)
+    if(key==='lanes'||key==='tickets'){
+      for(const r of layer){
+        L.geoJSON(r.geometry,{weight:14,opacity:0}).on('click',()=>inspect(r)).addTo(network)
+      }
+    }
+    for(const r of layer)network.addLayer(vectors.get(r.id))
+  }
+  labelStreets()
+  drawPoints()
+  highlight()
+}
+function drawPoints(){
+  marks.clearLayers()
+  if(!enabled('addresses')||!map.getZoom())return
+  const groups=[]
+  const ranked=filters.addresses.selectedIndex===0
+  for(const r of drawn){
+    if(selected===r)continue
+    const at=xy(r.geometry.coordinates),pixel=map.latLngToLayerPoint(at)
+    const group=map.getZoom()<20&&groups.find(g=>g.pixel.distanceTo(pixel)<(ranked?36:17))
+    if(group)group.items.push(r)
+    else groups.push({at,pixel,items:[r]})
+  }
+  for(const g of groups){
+    const r=g.items[0],n=g.items.length
+    if(n>1){
+      const small=!ranked
+      const icon=numbered(small?'pin group small':'pin group','×'+n,small?19:30)
+      const msg='Zoom to '+n+' addresses'
+      L.marker(g.at,{icon,title:msg,alt:msg,zIndexOffset:5000,keyboard:false})
+        .on('click',()=>map.setView(g.at,map.getZoom()+2,{animate:false})).addTo(marks)
+    }else{
+      const icon=ranked?numbered('pin',r.rank,30):L.divIcon({className:'symbol',html:glyph('addresses'),iconSize:[22,22]})
+      interactive(L.marker(g.at,{icon,zIndexOffset:5000,keyboard:false,title:title(r.name)}),r).addTo(marks)
+    }
+  }
+}
+map.on('zoomend',drawPoints)
+function highlight(){
+  emphasis.clearLayers()
+  if(!selected)return
+  const r=selected
+  if(r.geometry.type==='Point'){
+    const icon=r.kind==='addresses'?numbered('pin chosen',r.rank||'●',30)
+      :L.divIcon({className:'symbol selectedPost',html:glyph(r.kind),iconSize:[22,22]})
+    L.marker(xy(r.geometry.coordinates),{icon,interactive:false,keyboard:false,zIndexOffset:12000}).addTo(emphasis)
+  }else{
+    L.geoJSON(r.geometry,{...styles[r.kind],weight:r.kind==='outlines'?3:7,interactive:false}).addTo(emphasis)
+  }
+  if(r.kind==='lanes'){
+    const path=r.geometry.coordinates
+    for(const [k,pt] of [['A',path[0]],['B',path.at(-1)]]){
+      L.marker(xy(pt),{icon:numbered('endpoint',k,25),interactive:false,keyboard:false,zIndexOffset:11000}).addTo(emphasis)
+    }
+  }
+}
+function extent(r){
+  return r.geometry.type==='Point'?xy(r.geometry.coordinates):vectors.get(r.id).getBounds()
+}
+function fit(records,limit=18){
+  const bounds=L.latLngBounds([])
+  for(const r of records)bounds.extend(extent(r))
+  map.fitBounds(bounds.isValid()?bounds:area.getBounds(),{
+    paddingTopLeft:[37,55],paddingBottomRight:[52,51],maxZoom:limit,animate:false})
+}
+function centre(){
+  const refs=[selected.lane?.id,selected.post?.id,'shape-'+selected.id]
+  fit([selected,...refs.filter(id=>activeIds.has(id)).map(id=>byId.get(id))],18.5)
+}
+function link(r,subtitle){
+  const b=node('button','','row'),text=node('span','')
+  text.append(node('b',title(r.name)),node('small',subtitle||describe(r)))
+  b.append(glyph(r.kind),text)
+  b.onclick=()=>inspect(r)
+  return b
+}
+function showList(resetScroll=true){
+  const term=search.value.trim().toLowerCase().replace(/\s+/g,' ')
+  const results=visible.filter(r=>{
+    if(kind.value&&r.kind!==kind.value)return false
+    if(activity.value&&!r.uses?.[activity.value])return false
+    return [r.name,r.block,r.meters,r.label,r.row?'row '+r.row:'',...(r.ends||[])]
+      .some(value=>value?.toLowerCase().includes(term))
+  })
+  const scroll=list.scrollTop
+  el('matches').textContent=results.length+' of '+visible.length+' visible records'
+  list.replaceChildren(...results.map(r=>link(r)))
+  if(!results.length)list.append(node('p',visible.length?'No matches. Check your search, filters and visible layers.':
+    'Turn on a research layer to browse records.','empty'))
+  list.scrollTop=resetScroll?0:scroll
+}
+function browseFilters(){
+  const value=kind.value
+  kind.replaceChildren(new Option('All visible layers',''))
+  for(const k of Object.keys(labels)){
+    if(k!=='streets'&&enabled(k))kind.append(new Option(labels[k],k))
+  }
+  if(value&&enabled(value))kind.value=value
+  updateActivity()
+}
+function updateActivity(){
+  const available=enabled('addresses')&&(!kind.value||kind.value==='addresses')
+  activity.hidden=!available
+  if(!available)activity.value=''
+  if(activity.value)kind.value='addresses'
+}
+function showDetails(){
+  const r=selected,content=el('content'),fields=node('dl','')
+  const head=node('div','','mode')
+  head.append(glyph(r.kind),node('span',labels[r.kind]))
+  content.replaceChildren(head,node('h2',title(r.name)),fields)
+  const add=(k,v)=>{
+    const pair=node('div','','pair')
+    pair.append(node('dt',k),node('dd',v))
+    fields.append(pair)
+  }
+  const related=new Map()
+  function relate(id,description){
+    if(activeIds.has(id))related.set(id,description)
+  }
+  if(r.kind==='addresses'){
+    if(r.rank)add('Shortlist','#'+r.rank)
+    add('2026 licences',r.licences)
+    for(const [key,ref] of [['Lane',r.lane],['Meter post',r.post]]){
+      const target=ref&&byId.get(ref.id)
+      add(key,target?(target.label||title(target.name))+' · '+ref.metres+' m':'None within 50 m')
+      if(target)relate(ref.id,labels[target.kind]+' · '+ref.metres+' m')
+    }
+    add('2015 outline',byId.has('shape-'+r.id)?'Parcel match':'No clear match')
+    relate('shape-'+r.id,'Matching 2015 outline')
+    content.append(node('h3','Business activity'),
+      node('p',Object.entries(r.uses).map(([k,v])=>k+' ('+v+')').join(' · ')),
+      node('p','Distances are measured from the City address point. Verify the building and entrance on site.'))
+  }else if(r.kind==='lanes'){
+    add('Centreline',r.length+' m')
+    add('Source row',r.row)
+    r.ends.forEach((s,i)=>add(i?'B':'A',s?'Near '+title(s):'No clear reference'))
+    content.append(node('p','A and B mark line endpoints. Travel direction, gates and clearance are unknown.'))
+  }else if(r.kind==='tickets'){
+    add('Issued tickets',r.tickets)
+    add('First ticket',r.first)
+    add('Last ticket',r.last)
+    add('Nearby CVLZ posts',r.nearby)
+    content.append(node('p','The dashed line shows a whole block. Curb side, hours and signed limits remain unknown.'))
+    for(const post of visible)if(post.block===r.name)relate(post.id,post.label+' · '+post.metres+' m to centreline')
+  }else if(r.kind==='outlines'){
+    add('Imagery year','2015')
+    content.append(node('p','Historical parcel outline only. Verify the current structure and its entrances.'))
+    relate(r.address,'Matched commercial address')
+  }else{
+    add('City label',r.label)
+    add('Meter IDs',r.meters)
+    add('Nearby block',r.block?title(r.block):'Unassigned')
+    if(r.block)add('To centreline',r.metres+' m')
+    if(r.flags)content.append(node('p',r.flags,'alert'))
+    for(const b of visible)if(b.kind==='tickets'&&b.name===r.block)relate(b.id,'Ticket block · '+b.tickets+' issued')
+  }
+  add('Loading access','Unknown')
+  if(['lanes','cvlz','general'].includes(r.kind)){
+    for(const a of drawn){
+      const ref=r.kind==='lanes'?a.lane:a.post
+      if(ref?.id===r.id)relate(a.id,'Address · '+ref.metres+' m')
+    }
+  }
+  if(related.size){
+    content.append(node('h3','Related on this map'))
+    for(const [key,note] of related)content.append(link(byId.get(key),note))
+  }
+}
+function inspect(r){
+  if(!activeIds.has(r.id))return
+  if(tab!=='details')returnTo=tab
+  selected=r
+  showDetails()
+  updateTab('details')
+  el('details').scrollTop=0
+  drawPoints()
+  highlight()
+  centre()
+  el('back').focus({preventScroll:true})
+}
+function clearSelection(){
+  selected=null
+  drawPoints()
+  highlight()
+  updateTab(returnTo)
+}
+function refresh(){
+  for(const k of Object.keys(filters)){
+    filters[k].disabled=!enabled(k)
+    totals[k].textContent=subsets[k][filters[k].selectedIndex][1]
+  }
+  visible=items.filter(r=>enabled(r.kind)&&current(r))
+  drawn=visible.filter(r=>r.kind==='addresses')
+  activeIds=new Set(visible.map(r=>r.id))
+  if(selected&&!activeIds.has(selected.id))selected=null
+  if(!selected&&tab==='details')tab='layers'
+  updateTab(tab)
+  el('total').textContent=visible.length
+  el('hint').textContent=visible.length?'Use Browse to search visible records. Tap a dark × circle to zoom in.':
+    'Turn on a research layer to see records.'
+  browseFilters()
+  showList(false)
+  redraw()
+  if(selected)showDetails()
+}
+function setLayers(action){
+  for(const [k,input] of Object.entries(checks))input.checked=action==='reset'?defaults.includes(k):action==='all'
+  if(action==='reset'||action==='all'){
+    if(action==='reset')selected=null
+    search.value=activity.value=kind.value=''
+    filters.addresses.value=action==='all'?'All nearby':'Shortlist'
+    filters.tickets.value='All blocks'
+  }
+  refresh()
+  if(action==='reset')fit(visible)
+}
+for(const action of ['all','none','reset'])el(action).onclick=()=>setLayers(action)
+el('layersTab').onclick=()=>updateTab('layers')
+el('browseTab').onclick=()=>updateTab('browse')
+el('detailsTab').onclick=()=>updateTab('details')
+el('back').onclick=clearSelection
+el('fit').onclick=()=>fit(visible)
+el('focus').onclick=centre
+search.oninput=()=>showList()
+kind.onchange=()=>{activity.value='';updateActivity();showList()}
+activity.onchange=()=>{updateActivity();showList()}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&tab==='details'&&!el('info').open)clearSelection()
+})
+setLayers('reset')
+</script>
+</html>

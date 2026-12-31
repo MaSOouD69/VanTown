@@ -1,5 +1,10 @@
 # Incremental roadmap
 
+**Separate research track.** [LM-017](research_map.md) brings the local
+LM-014 loading evidence, LM-015 lanes and LM-016 commercial addresses
+together for comparison. Field verification and any use in the live map
+remain separate decisions.
+
 LM-001 established the foundation. LM-002 defined the
 [sources and study area](source_inventory.md). LM-003 captured the first
 [Bronze sample](../data/bronze/README.md). The owner prioritized the working

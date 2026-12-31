@@ -242,6 +242,12 @@ Choose appropriate storage before collecting private observations or photographs
 
 ## Data and architecture
 
+The [combined Downtown research map](docs/research_map.md) is a separate,
+read-only tool. Open the local `data/silver/lm-017/review.html` to compare
+commercial address candidates, lanes, meter labels, ticket blocks and historical
+outlines. Loading access remains unknown. The research files stay outside
+the app, both Pages packages and Git.
+
 The future public data flow is **raw sources → Bronze → validated Silver/SQLite →
 reviewed Gold GeoJSON/JSON → static React map**. WGS 84 (`EPSG:4326`) is used for exchange,
 and `EPSG:26910` for local measurements. Dock entrances use Points; street zones
