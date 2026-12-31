@@ -64,6 +64,27 @@ tracks the source revision, checks and Preview deployment.
   at [Pages `1153335`](https://github.com/MaSOouD69/VanTown/commit/1153335373028b38670c18da6141e384f516af52).
   PR #11 merged into `main` at `4ffeb8e` with the same source tree.
 
+## LM-018 — Verify shortlisted locations with drivers
+
+Branch `codex/lm-018-driver-checks` starts at `170de40`. The
+[offline checklist and guide](driver_checks.md) are ready for the field.
+The [LM-017 snapshot](https://github.com/MaSOouD69/VanTown/pull/17)
+remains unchanged. No field reports have been supplied for these checks.
+
+- [x] Validate 20 ranked addresses, 18 distinct lane segments and 17 distinct
+  posts. Recalculate distances and preserve the original evidence links.
+- [x] Keep structured local checks separate from owner decisions. Include
+  a blank print view and preserve history when a stop needs another visit.
+- [x] Check synthetic reports, review restrictions, a revisit and reload in
+  the browser. Inspect the 390 × 844 layout. Match the tested HTML hash and
+  confirm zero reports on the real list. No physical phone test.
+- [x] Pass 106 Python tests, 7 checklist tests and 39 frontend tests, database
+  validation, dependency checks, TypeScript, both builds and package checks.
+  Both site packages exclude the checklist. No deployment.
+- [ ] Collect actual driver checks. All 20 stops await field evidence.
+- [ ] Owner review of findings, discrepancies and privacy. Keep access unknown
+  and leave database integration and publication outside this task.
+
 ## LM-012 — Backup and restore
 
 Branch `codex/lm-012-backup-restore` starts at `5c66b73`.

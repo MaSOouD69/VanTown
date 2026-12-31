@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Driver checks · LoadMap Vancouver</title>
+<style>$css</style>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153443;--soft:#526876;--teal:#00665c;--pale:#e5f5f0;--line:#dae4e5}
+body{margin:0;color:var(--ink);background:#f4f7f7;font:15px/1.42 "Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select,label{cursor:pointer}
+button{padding:9px 13px;background:white;font-weight:620;border:1px solid var(--line);border-radius:8px}
+button:hover{background:#edf7f5}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible,select:focus-visible,label:has(input:focus-visible){outline:3px solid #087eae;outline-offset:2px}
+[hidden],#paper{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px;line-height:1.22;letter-spacing:-.7px}
+h2{font-size:19px;letter-spacing:-.4px}h3{font-size:15px}
+p{color:var(--soft);font-size:14px}
+header,.brand,.tools,.row,.status,.tabs,.legend,.save,.progress{display:flex;align-items:center;gap:12px}
+header,.row,.save{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line);padding:10px 22px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.6px;gap:9px}
+.brand span{font-size:12px;color:var(--teal);text-transform:uppercase;letter-spacing:1.2px;margin-left:4px;padding-left:14px;border-left:1px solid var(--line)}
+.tools{font-size:14px;color:var(--teal)}
+.tools button{border:0}
+.tools span{font-size:13px;background:var(--pale);padding:5px 10px;border-radius:7px}
+main{display:grid;grid-template-columns:minmax(280px,24vw) 1fr;height:calc(100dvh - 60px);min-height:540px}
+aside{min-height:0;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line)}
+.intro{padding:20px 18px 12px;border-bottom:1px solid var(--line)}
+.progress{font-size:13px;color:var(--soft);margin:8px 0 12px}
+progress{accent-color:var(--teal);width:40%;height:10px;flex:1}
+input[type=search],select{width:100%;padding:8px 10px;border:1px solid #bccdce;border-radius:8px;background:white;min-width:0;font-size:14px}
+.intro select{margin-top:8px}
+#list{overflow-y:auto;min-height:0}
+#list button{border:0;text-align:left;border-radius:0;border-bottom:1px solid #ebf0f0;width:100%;display:flex;align-items:center;gap:11px;padding:11px 17px;font-weight:600}
+#list button[aria-current=true]{background:#e5f5f0;box-shadow:inset 4px 0 var(--teal)}
+.rank{border:1px solid var(--line);font-size:13px;border-radius:9px;height:34px;min-width:34px;display:grid;place-items:center;background:#f3f7f7}
+[aria-current=true] .rank,.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover{background:#004d45}
+#list small{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:1px}
+#list p{margin:18px}
+#list [data-state=pending],#list [data-state=revisit]{color:#924209}
+#list [data-state=corroborated]{color:var(--teal)}
+article{padding:20px clamp(18px,2vw,36px);min-width:0;overflow:auto}
+.wrap{max-width:1180px;margin:auto}
+.status{font-size:13px;font-weight:650;color:var(--teal);gap:9px;margin:0 0 4px}
+#badge{padding:2px 8px;border-radius:6px;color:#415967;background:#e6edef}
+.layout{display:grid;grid-template-columns:minmax(300px,1fr) minmax(382px,1.18fr);gap:18px;margin-top:17px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.mapbox{height:clamp(246px,40vh,490px);position:relative;isolation:isolate}
+#map{height:100%;background:#f6f6ee;z-index:0;font-family:inherit}
+#fit{position:absolute;top:10px;right:10px;font-size:13px;color:var(--teal);box-shadow:0 1px 5px #1632401a}
+.road{pointer-events:none;white-space:nowrap;color:#42555c;font-weight:600;text-shadow:0 0 4px white,0 0 3px white}
+.road span{display:block;width:max-content}
+.dot,.meter,.stripe{display:inline-grid;place-items:center;flex-shrink:0;color:white;font-weight:700}
+.dot,.meter{border:2px solid white;box-shadow:0 1px 4px #192f4773}
+.dot{background:#00665c;border-radius:50%;width:30px;height:30px;font-size:14px}
+.meter{background:#af4c0c;border-radius:5px;width:23px;height:23px}
+.stripe{width:23px;height:5px;transform:rotate(-24deg);background:#246ad1;border-radius:8px}
+.labels{padding:5px 17px}
+.legend{padding:11px 0;gap:10px}
+.legend+.legend{border-top:1px solid var(--line)}
+.icon{display:grid;place-items:center;width:30px;flex-shrink:0}
+.legend b{font-size:14px}
+.legend p{font-size:13px;overflow-wrap:anywhere}
+.caution{font-size:13px;padding:11px 16px;color:#754310;background:#fff4dc}
+.tabs{gap:18px;border-bottom:1px solid var(--line);padding:0 18px}
+.tabs button{border:0;border-radius:0;padding:13px 1px;font-size:14px;color:var(--soft);border-bottom:3px solid transparent}
+.tabs [aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}
+form,#timeline{padding:15px 18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset+fieldset{margin-top:13px}
+legend{font-size:14px;font-weight:630;padding:0;margin-bottom:5px}
+.choices{display:flex;gap:6px}
+label{position:relative;flex:1;border:1px solid #c9d6d7;border-radius:8px;padding:8px 3px;text-align:center;font-size:14px;font-weight:550;color:#334f61}
+label input{position:absolute;opacity:0;width:1px;height:1px}
+label:hover{border-color:var(--teal)}
+label:has(:checked){background:var(--pale);border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px}
+label:has([value=no]:checked){background:#fff4dc;border-color:#944507;color:#944507}
+.save{margin-top:16px;gap:8px}
+.save p{font-size:12px;max-width:57%}
+.save button{flex-shrink:0}
+#message,#failure{margin-top:11px;font-weight:600;font-size:14px;color:var(--teal)}
+#failure{padding:10px;background:#fff0df;color:#82390a}
+#timeline section{border-bottom:1px solid var(--line);padding:12px 0}
+#timeline h3{margin-bottom:4px}
+#timeline time{font-size:13px;font-weight:400;color:var(--soft)}
+#timeline .pair{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+#timeline form{padding:15px 0 0}
+#timeline select,#timeline button,#timeline p{margin-top:9px}
+#timeline button{width:100%}
+dialog{width:min(94vw,540px);max-height:86dvh;border:none;border-radius:16px;padding:21px;color:var(--ink)}
+dialog::backdrop{background:#162f3e7d}
+dialog button{float:right}
+dialog p,dialog details{margin-top:14px}
+dialog a{color:var(--teal)}
+pre{white-space:pre-wrap;font-size:12px}
+#mobile{display:none}
+@media(max-width:1010px){
+ main{grid-template-columns:257px 1fr}
+ .layout{display:block}.card+.card{margin-top:14px}.mapbox{height:245px}
+ .legend{padding:6px 0}
+}
+@media(max-width:720px){
+ main{display:block;height:auto;min-height:0}
+ header{padding:7px 12px}.brand{font-size:17px;gap:6px}.brand span{font-size:10px;padding-left:8px;letter-spacing:.6px}
+ .tools{gap:3px}.tools button{padding:8px 5px;font-size:13px}.tools span{display:none}
+ aside{border:0}aside h2,#list,#find,#filter{display:none}
+ .intro{padding:8px 13px 10px}.progress{margin:0}
+ #mobile{display:block;font-size:16px}
+ article{padding:13px;overflow:visible}
+ h1{font-size:22px}.row button{font-size:13px;padding:7px 9px}
+ .layout{margin-top:10px}.mapbox{height:220px}.labels{padding:3px 12px}
+ .legend b,.legend p{font-size:13px}
+ form,#timeline{padding:13px}label{padding:10px 2px}
+ .save{align-items:flex-start;flex-direction:column}.save p{max-width:none}.save button{width:100%}
+ .tabs{gap:15px;padding-inline:13px}.tabs button{font-size:14px}
+}
+@media print{
+ @page{margin:12mm}
+ body{background:white}header,main,dialog{display:none!important}#paper{display:block!important}
+ #paper section+section{break-before:page}
+ #paper p{font-size:10pt;margin:8pt 0}
+ table{width:100%;border-collapse:collapse;font-size:10pt}
+ td,th{border:1px solid #778;text-align:left;padding:5pt}
+ th{white-space:nowrap}td:first-child{width:45%}tr{break-inside:avoid}
+ td small{display:block;font-size:9pt}
+}
+</style>
+<header>
+ <div class="brand">
+  <svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true">
+   <rect width="32" height="32" rx="9" fill="#00685c"/>
+   <path d="M5 11L12 8L20 11L27 8V23L20 26L12 23L5 26Z" fill="white"/>
+   <path d="M12 8V23M20 11V26" stroke="#8bcbbb" stroke-width="1.6"/>
+  </svg>LoadMap<span>Driver checks</span>
+ </div>
+ <div class="tools"><span>Offline · Private</span><button id="print">Print blank</button><button id="help">Guide</button></div>
+</header>
+<main>
+ <aside>
+  <div class="intro">
+   <h2>Downtown Vancouver</h2>
+   <div class="progress"><span id="count"></span><progress aria-label="Stops with a report" id="bar"></progress></div>
+   <input type="search" id="find" aria-label="Find a stop" placeholder="Find an address or meter">
+   <select id="filter" aria-label="Filter stops"></select>
+   <select id="mobile" aria-label="Choose a stop"></select>
+  </div>
+  <div id="list"></div>
+ </aside>
+ <article>
+  <div class="wrap">
+   <div class="row">
+    <div><div class="status"><span id="number"></span><span id="badge"></span></div><h1 id="address"></h1></div>
+    <button id="next">Next stop →</button>
+   </div>
+   <p id="failure" role="alert" hidden></p>
+   <div class="layout">
+    <div class="card">
+     <div class="mapbox">
+      <div id="map" aria-label="Address, lane and meter post" role="region"></div>
+      <button id="fit">Fit stop</button>
+     </div>
+     <div class="labels" id="labels"></div>
+     <div class="caution">Access unknown. Check signs and restrictions on site. Use only while safely parked.</div>
+    </div>
+    <div class="card">
+     <div class="tabs">
+      <button id="checkTab" aria-controls="form">Record check</button>
+      <button id="reviewTab" aria-controls="timeline">History &amp; review</button>
+     </div>
+     <form id="form" autocomplete="off">
+      <div id="fields"></div>
+      <div class="save">
+       <p>Private to this browser. Storage can be cleared. Use paper for a lasting copy.</p>
+       <button class="primary" id="save">Save check locally</button>
+      </div>
+     </form>
+     <div id="timeline" hidden></div>
+    </div>
+   </div>
+   <p id="message" role="status"></p>
+  </div>
+ </article>
+</main>
+<dialog id="guide">
+ <button id="close">Close</button>
+ <h2>Checking a stop</h2>
+ <p>Pick a familiar address. Ask the driver to point out the actual delivery door, the lane serving it and the posted curb sign. The green point is a City address. No entrance has been mapped here. A nearby post or lane cannot establish loading rights.</p>
+ <p>Choose <b>On site</b> for your own observation or <b>Driver report</b> for a driver's account. Select <b>Unknown</b> for anything unclear or unsafe to check. The timestamp records entry time in Vancouver. Keep actual visit times and any additional evidence privately on paper.</p>
+ <p><b>Owner review.</b> Compare reports and resolve discrepancies before recording a decision. Corroboration requires all four answers to be Yes and direct observation or independent confirmation. A new report starts another review. No decision verifies access or changes the live map.</p>
+ <p>Use a private browser on one device. Open the same file in the same browser to return. Moving files, private mode or cleared storage can hide or erase checks. Print a <b>blank</b> sheet first if you need a durable record. Keep completed sheets private. No names, codes, photos or client details.</p>
+ <p>Source · LM-017 shortlist, Downtown Vancouver. Straight-line distances from the address. Labels reflect the City snapshot. <a href="$licence">$notice</a></p>
+ <details><summary>Leaflet 1.9.4 licence</summary><pre>$copyright</pre></details>
+</dialog>
+<div id="paper" aria-hidden="true"></div>
+<script>$leaflet</script>
+<script type="application/json" id="pack">$data</script>
+<script>
+'use strict'
+$logic
+$ui
+</script>
+</html>
